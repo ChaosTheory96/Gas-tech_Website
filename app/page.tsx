@@ -6,8 +6,10 @@ import { siteGraph, breadcrumbSchema } from "@/lib/schema";
 import { Icon } from "@/components/icons";
 import { SectionHead, JsonLd } from "@/components/blocks";
 import type { ConveyorItem } from "@/components/CapabilityConveyor";
-import { CapabilityConveyor } from "@/components/CapabilityConveyor";
-import { HomeHero, type HeroCard } from "@/components/HomeHero";
+/* To bring the moving belt back: import CapabilityConveyor and render <CapabilityConveyor items={CAPABILITIES} />. */
+import { CapabilitySpotlight, type SpotlightItem } from "@/components/CapabilitySpotlight";
+import { HomeHero } from "@/components/HomeHero";
+import { GasTrain } from "@/components/gas-train/GasTrain";
 import { EnquiryButton } from "@/components/enquiry";
 
 export const metadata = buildMetadata({
@@ -37,6 +39,28 @@ const CAPABILITIES = [
   { idx: "06", img: `${IMG}/Gasvigil/Stand%20Alone.png`, alt: "Gas leak detection and shutoff", href: toRoute("gasvigil"), title: "Gas Leak Detection & Shutoff", desc: `${BRAND.gasvigil.name} leak detection with automatic shutoff to protect people and plant.`, specs: ["Continuous sensing", "Auto shutoff", "Alarm & interlock"] },
 ] satisfies ConveyorItem[];
 
+/* Spotlight slides in brand priority: Pietro Fiorentini, Gastech, Electrogas, then the rest.
+   Wording and links come from CAPABILITIES above. */
+const CUT = `${IMG}/cutouts`;
+const [TRAINS, REGULATION, METERING, GAS_BURNERS, OIL_BURNERS, LEAK] = CAPABILITIES;
+const slide = (c: (typeof CAPABILITIES)[number], short: string, brand: string, img: string, plate = false): SpotlightItem =>
+  ({ short, brand, title: c.title, desc: c.desc, specs: c.specs, href: c.href, alt: c.alt, img: `${CUT}/${img}`, plate });
+const PF_BRAND = `${BRAND.pf.name} · Gastech`;
+const SPOTLIGHT: SpotlightItem[] = [
+  slide(REGULATION, "Regulation", PF_BRAND, "cat-reflux-819.webp", true),
+  slide(METERING, "Metering", PF_BRAND, "cat-turbine-meters.webp", true),
+  slide(TRAINS, "Gas trains", "Gastech", "train-compact-monoblock.webp"),
+  {
+    short: "Valves", brand: BRAND.electrogas.name, title: "Valves & Actuation",
+    desc: `${BRAND.electrogas.name} solenoid, motorised, butterfly and port valves for gas lines, specified with regulation and burners on a Gastech gas train.`,
+    specs: ["Solenoid", "Motorised", "Butterfly", "Port"], href: toRoute("valves"),
+    types: ["Solenoid valves", "Motorised valves", "Butterfly valves", "Port valves"],
+  },
+  slide(GAS_BURNERS, "Gas burners", BRAND.riello.name, "burner-gas-burner-modulating.webp"),
+  slide(OIL_BURNERS, "Oil burners", BRAND.riello.name, "burner-light-oil-burner-02-stage.webp"),
+  slide(LEAK, "Leak detection", BRAND.gasvigil.name, "cat-gv-108-gas-detector.webp"),
+];
+
 /* One entry per brand, in registry order. Names and roles come from lib/site.ts. */
 const BRAND_CARDS = [
   { id: "pf", img: `${IMG}/brochure/PF_APERFLUX101.png`, alt: "Pietro Fiorentini gas equipment", desc: `Founded in ${PF_FACTS.foundedCity} in ${PF_FACTS.foundedYear}, with ${PF_FACTS.yearsProse} across the natural gas supply chain: regulators, safety valves, flow meters and EVC.` },
@@ -45,12 +69,6 @@ const BRAND_CARDS = [
   { id: "riello", img: `${IMG}/brochure/burners/gas-01.jpeg`, alt: "Riello burners", desc: "Industrial burners for gas, light oil and dual fuel." },
   { id: "gasvigil", img: `${IMG}/Gasvigil/GV%20108%20Gas%20Detector.jpg`, alt: "Gasvigil leak detection", desc: "Gas leak detection and automatic shutoff safety systems." },
 ] satisfies { id: BrandId; img: string | null; alt: string; desc: string }[];
-
-/* Hero side cards: details appear on hover. Destinations come from the product data. */
-const HERO_CARDS: HeroCard[] = [
-  { side: "left", img: `${IMG}/gas-train/genset-dual-fuel-kit.jpg`, alt: "Gastech gas train on a skid", title: "Gastech Gas Trains", detail: "Complete skid-mounted gas trains with filters, regulators, valves and meters, configured to your duty and built in Pune.", cta: "Explore gas trains", href: toRoute("gas-trains") },
-  { side: "right", img: `${IMG}/brochure/PF_STAFLUX185.png`, alt: "Pietro Fiorentini gas regulator", title: `${BRAND.pf.name} Regulation`, detail: "Regulators, safety valves and flow meters, with a hydrogen-ready meter range.", cta: "Explore regulation", href: toRoute("pressure-regulators") },
-];
 
 /* Retired by sheet-conformance decision (Phase 2, row P01): the home graph is
    Organization + LocalBusiness + WebSite + BreadcrumbList, with no ItemList.
@@ -66,20 +84,7 @@ export default function HomePage() {
             reduced-motion bails out). Wires the existing data-reveal / data-stagger
             hooks plus subtle media parallax. */}
         {/* HERO */}
-        <HomeHero cards={HERO_CARDS} />
-
-        {/* STATEMENT */}
-        <section className="sec statement" aria-labelledby="statement-h">
-          <div className="wrap">
-            <p className="eyebrow">Who we are</p>
-            <h2 id="statement-h" className="statement-h" data-reveal>
-              We are a Pune-based supplier and integrator of <u>industrial combustion, gas regulation, metering and gas-safety systems</u>, backed by the global brands we represent.
-            </h2>
-            <div className="ind-foot" data-reveal>
-              <Link className="btn btn--ghost fx-magnetic" href="/about-us/">About Gastech Combustions <Icon name="arrow" /></Link>
-            </div>
-          </div>
-        </section>
+        <HomeHero />
 
         {/* CAPABILITIES */}
         <section className="sec sec--dark" id="capabilities" aria-labelledby="cap-h">
@@ -90,12 +95,15 @@ export default function HomePage() {
               <p className="sub" data-reveal>Gas trains, gas regulation and metering, burners and leak detection, with hydrogen solutions, supplied and serviced by Gastech.</p>
             </header>
           </div>
-          <CapabilityConveyor items={CAPABILITIES} />
+          <CapabilitySpotlight items={SPOTLIGHT} />
           <div className="wrap cap-foot">
             <p>A complete range of combustion and gas-safety equipment. See every product family for models, capacities and options.</p>
             <Link className="btn btn--ghost-light fx-magnetic" href="/products/">View all products <Icon name="arrow" /></Link>
           </div>
         </section>
+
+        {/* GAS TRAIN walkthrough */}
+        <GasTrain cta={<EnquiryButton className="btn btn--primary fx-magnetic gtx-cta" type="sales" product="Gas train">Get a Quote</EnquiryButton>} />
 
         {/* BRANDS */}
         <section className="sec" id="industries" aria-labelledby="ind-h">

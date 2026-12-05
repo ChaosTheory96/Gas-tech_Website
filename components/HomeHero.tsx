@@ -1,11 +1,10 @@
 "use client";
 /* ---------------------------------------------------------------------------
-   Home hero: centred copy over a gas-train photograph, two tilt cards on the
-   empty sides, a brand strip along the bottom.
+   Home hero: centred copy over a gas-train photograph, a brand strip along the
+   bottom.
 
    Parallax: ONE rAF loop eases (lerp) scroll progress and pointer position and
-   writes a single transform per layer: the photo (deepest, slowest), the two
-   cards (nearer, opposite drift). The copy is never transformed, so its text
+   writes one transform, on the photo. The copy is never transformed, so its text
    stays crisp. The loop idles when nothing moves, pauses off-screen, is
    skipped for reduced motion, and pointer drift only runs on fine pointers.
    --------------------------------------------------------------------------- */
@@ -16,21 +15,10 @@ import { BrandMark } from "./BrandLockup";
 import { EnquiryButton } from "./enquiry";
 import { Icon } from "./icons";
 
-export type HeroCard = {
-  side: "left" | "right";
-  img: string;
-  alt: string;
-  title: string;
-  detail: string;
-  cta: string;
-  href: string;
-};
-
-/* Parallax tuning: depth is how far a layer drifts (px) at full pointer
+/* Parallax tuning: depth is how far the photo drifts (px) at full pointer
    deflection / full scroll through the hero. */
 const DEPTH = {
   photo: { x: 18, y: 12, scroll: 190, ease: 0.075 },
-  card: { x: 22, y: 14, scroll: 130 },
   scrollEase: 0.12,
   idle: 0.0006,
 } as const;
@@ -41,10 +29,9 @@ const BRAND_LOOP = [...BRAND_IDS, ...BRAND_IDS];
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 
-export function HomeHero({ cards }: { cards: HeroCard[] }) {
+export function HomeHero() {
   const rootRef = useRef<HTMLElement>(null);
   const photoRef = useRef<HTMLImageElement>(null);
-  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -52,7 +39,6 @@ export function HomeHero({ cards }: { cards: HeroCard[] }) {
     if (!root || !photo) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const wraps = cardRefs.current.filter(Boolean) as HTMLDivElement[];
 
     const s = { px: 0, py: 0, tx: 0, ty: 0, sp: 0, tp: 0, visible: true, raf: 0 };
 
@@ -69,10 +55,6 @@ export function HomeHero({ cards }: { cards: HeroCard[] }) {
 
       const f = (n: number) => Math.round(n * 100) / 100;
       photo.style.transform = `translate3d(${f(-s.px * DEPTH.photo.x)}px, ${f(s.sp * DEPTH.photo.scroll - s.py * DEPTH.photo.y)}px, 0) scale(1.04)`;
-      wraps.forEach((w, i) => {
-        const dir = i === 0 ? 1 : -1; // the two cards drift against each other
-        w.style.transform = `translate3d(${f(-s.px * DEPTH.card.x * dir)}px, ${f(-s.sp * DEPTH.card.scroll - s.py * DEPTH.card.y)}px, 0)`;
-      });
 
       const moving =
         Math.abs(s.tx - s.px) > DEPTH.idle || Math.abs(s.ty - s.py) > DEPTH.idle || Math.abs(s.tp - s.sp) > DEPTH.idle;
@@ -147,24 +129,6 @@ export function HomeHero({ cards }: { cards: HeroCard[] }) {
           <Link className="btn btn--primary fx-magnetic" href="/products/">View products <Icon name="arrow" /></Link>
           <EnquiryButton className="btn btn--outline fx-magnetic" type="technical" product="Engineer enquiry" icon="chat">Talk to an engineer</EnquiryButton>
         </div>
-      </div>
-
-      <div className="hh-cards">
-        {cards.map((c, i) => (
-          <div key={c.side} ref={(el) => { cardRefs.current[i] = el; }} className={`hh-wrap hh-wrap--${c.side}`}>
-            <article className="hh-card">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="hh-card-img" src={c.img} alt={c.alt} loading="lazy" decoding="async" />
-              <div className="hh-card-top">
-                <h2 className="hh-card-t">{c.title}</h2>
-              </div>
-              <div className="hh-card-more">
-                <p>{c.detail}</p>
-                <Link href={c.href} className="hh-card-cta">{c.cta} <Icon name="arrow" /></Link>
-              </div>
-            </article>
-          </div>
-        ))}
       </div>
       </div>
 

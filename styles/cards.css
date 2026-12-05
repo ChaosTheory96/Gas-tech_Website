@@ -1,6 +1,6 @@
 /* ---- stage ---- */
 .stage{position:relative;overflow:hidden;aspect-ratio:1/.92;border-radius:var(--r-lg);background:var(--bg-elevated);box-shadow:inset 0 0 0 1px var(--border-subtle)}
-.stage--red{background:var(--plate);box-shadow:none}
+.stage--red{background:var(--surface-shade),var(--plate);box-shadow:none}
 .stage-img{position:absolute;inset:14% 9% 13%;width:82%;height:73%;object-fit:contain;opacity:0;transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out);user-select:none}
 .stage-img.is-on{opacity:1}
 .stage-img--cut{filter:drop-shadow(0 18px 16px color-mix(in srgb,var(--text-default) 22%,transparent))}
@@ -45,7 +45,7 @@
 .pc:hover .pc-go .i,.pc-go:hover .i{transform:rotate(-45deg)}
 /* the link covers the whole card; photo dots stay above it */
 a.pc-go::after{content:"";position:absolute;inset:0;z-index:var(--z-1);border-radius:var(--r-card)}
-.pc--usp{border-color:transparent;background:var(--plate);color:var(--brand-fg)}
+.pc--usp{border-color:transparent;background:var(--surface-shade),var(--plate);color:var(--brand-fg)}
 .pc--usp .pc-body :is(h3,p,.pc-sub){color:var(--brand-fg)}
 .pc--usp :is(.pc-fact,.pc-chips li){box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brand-fg) 55%,transparent)}
 .pc--usp .pc-go{background:var(--bg-elevated);color:var(--brand);box-shadow:var(--depth-1)}
@@ -93,12 +93,12 @@ a.pc-go::after{content:"";position:absolute;inset:0;z-index:var(--z-1);border-ra
 .sc p{color:var(--text-secondary);line-height:1.55;transition:color var(--dur-mid)}
 .sc-shot{height:190px;margin:auto -12px 0;padding:14px;overflow:hidden;border-radius:var(--r-lg);background:var(--bg-elevated);box-shadow:inset 0 0 0 1px var(--border-subtle)}
 .sc-shot img{display:block;width:100%;height:100%;object-fit:contain;transition:transform var(--dur-slow) var(--ease-out)}
-.sc article:focus-visible,.sc.is-lit article{transform:translateY(var(--lift-card));border-color:transparent;background:var(--plate);color:var(--brand-fg);box-shadow:var(--depth-2)}
+.sc article:focus-visible,.sc.is-lit article{transform:translateY(var(--lift-card));border-color:transparent;background:var(--surface-shade),var(--plate);color:var(--brand-fg);box-shadow:var(--depth-2)}
 .sc article:focus-visible :is(h3,p),.sc.is-lit :is(h3,p){color:var(--brand-fg)}
 .sc article:focus-visible .sc-ic,.sc.is-lit .sc-ic{background:var(--bg-elevated);color:var(--brand)}
 .sc article:focus-visible .sc-shot img,.sc.is-lit .sc-shot img{transform:scale(1.08)}
 @media (hover:hover){
-  .sc article:hover{transform:translateY(var(--lift-card));border-color:transparent;background:var(--plate);color:var(--brand-fg);box-shadow:var(--depth-2)}
+  .sc article:hover{transform:translateY(var(--lift-card));border-color:transparent;background:var(--surface-shade),var(--plate);color:var(--brand-fg);box-shadow:var(--depth-2)}
   .sc article:hover :is(h3,p){color:var(--brand-fg)}
   .sc article:hover .sc-ic{background:var(--bg-elevated);color:var(--brand)}
   .sc article:hover .sc-shot img{transform:scale(1.08)}

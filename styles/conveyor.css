@@ -14,7 +14,7 @@
 .gt-conv-media{position:relative;aspect-ratio:16/11;overflow:hidden;background:var(--bg-sunken)}
 .gt-conv-media img{width:100%;height:100%;object-fit:cover;display:block;
   filter:var(--photo-filter);transition:transform calc(var(--dur-800)*var(--motion)) var(--ease-out),filter calc(var(--dur-slow)*var(--motion)) var(--ease-out)}
-.gt-conv-media img[src*="/images/brochure/"]{object-fit:contain;padding:12px;background:var(--bg-elevated)}
+.gt-conv-media img:is([src*="/images/brochure/"],[src*="/images/Gasvigil/"]){object-fit:contain;padding:12px;background:var(--bg-elevated)}
 .gt-conv-card:hover .gt-conv-media img,
 .gt-conv-card.is-active .gt-conv-media img{filter:grayscale(0) contrast(1.02) brightness(1)}
 

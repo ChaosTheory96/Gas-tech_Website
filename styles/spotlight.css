@@ -1,0 +1,51 @@
+/* Capability Spotlight. Black and brand red, lit from the top left. Scoped to .gts. */
+.gts{position:relative}
+.gts ul,.gts ol{list-style:none;margin:0;padding:0}
+.gts-stage{display:grid;overflow:hidden;border-radius:var(--r-card);color:var(--brand-fg);touch-action:pan-y;user-select:none;box-shadow:0 34px 60px -38px rgba(40,4,2,.8);
+  background:radial-gradient(95% 130% at -4% -8%,var(--brand-bright),color-mix(in srgb,var(--brand) 85%,transparent) 24%,color-mix(in srgb,var(--brand) 45%,transparent) 48%,transparent 82%),radial-gradient(110% 120% at 34% 30%,color-mix(in srgb,var(--brand) 40%,transparent),transparent 70%),linear-gradient(135deg,#2a0a0c,#160709 50%,#0b0a0c)}
+.gts-slide{grid-area:1/1;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:24px;min-height:clamp(420px,58vh,500px);padding:clamp(24px,3.6vw,56px);opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+.gts-slide.on{opacity:1;visibility:visible;transition:opacity .3s}
+.gts-copy>*,.gts-visual{translate:28px 0;transition:translate .38s var(--ease-out)}
+.gts-slide.past .gts-copy>*,.gts-slide.past .gts-visual{translate:-28px 0}
+.gts-slide.on .gts-copy>*,.gts-slide.on .gts-visual{translate:0 0}
+.gts-slide.on .gts-copy>:nth-child(n+3),.gts-slide.on .gts-visual{transition-delay:.04s}
+.gts-brand{font:600 12px var(--font-mono);letter-spacing:var(--tracking-caps);text-transform:uppercase;color:color-mix(in srgb,var(--brand-fg) 82%,var(--brand-bright))}
+.gts-copy h3{font-size:clamp(1.8rem,3.2vw,2.9rem);line-height:1.08;letter-spacing:var(--tracking-display);margin:14px 0 16px;color:inherit}
+.gts-copy .gts-desc{max-width:48ch;color:color-mix(in srgb,var(--brand-fg) 90%,transparent)}
+.gts .gts-copy ul{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px}
+.gts-copy li{padding:5px 13px;border-radius:var(--r-pill);border:1px solid color-mix(in srgb,var(--brand-fg) 28%,transparent);background:color-mix(in srgb,var(--brand-fg) 8%,transparent);font-size:var(--fs-xs)}
+.gts-cta{display:inline-flex;align-items:center;gap:8px;min-height:var(--target-min);padding:0 24px;border-radius:var(--r-pill);background:var(--brand-fg);color:var(--brand-active);font-weight:var(--fw-bold);font-size:var(--fs-sm)}
+.gts-cta .i{width:18px;height:18px}
+.gts-visual{display:grid;place-items:center;min-width:0}
+.gts-visual img{display:block;width:100%;height:100%;object-fit:contain}
+.gts-plate{width:min(100%,500px);aspect-ratio:4/3;padding:26px;border-radius:var(--r-lg);background:var(--bg-elevated);box-shadow:0 34px 50px -26px rgba(0,0,0,.65);overflow:hidden}
+.gts-float{width:100%;height:340px}
+.gts-float img{filter:drop-shadow(0 22px 22px rgba(0,0,0,.55))}
+.gts .gts-types{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(100%,500px)}
+.gts-types li{display:flex;flex-direction:column;justify-content:space-between;min-height:128px;padding:18px;border-radius:var(--r-md);background:var(--bg-elevated);color:var(--text-default);font-weight:var(--fw-bold)}
+.gts-types b{font:600 12px var(--font-mono);color:var(--brand)}
+
+/* controls sit on the red section */
+.gts-controls{display:flex;align-items:center;gap:24px;margin-top:22px;color:var(--brand-fg)}
+.gts .gts-index{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;flex:1}
+.gts-index button{display:block;width:100%;min-height:var(--target-min);padding:6px 0;border:0;background:none;cursor:pointer;text-align:left;font:600 11px var(--font-mono);letter-spacing:var(--tracking-label);text-transform:uppercase;color:color-mix(in srgb,var(--brand-fg) 72%,transparent)}
+.gts-index i{display:block;position:relative;height:4px;border-radius:4px;margin-bottom:9px;overflow:hidden;background:color-mix(in srgb,var(--brand-fg) 26%,transparent)}
+.gts-index i::after{content:"";position:absolute;inset:0;background:var(--brand-fg);transform-origin:left;transform:scaleX(var(--fill,0))}
+.gts-index .on button{color:var(--brand-fg)}
+.gts-count{font:500 13px var(--font-mono);white-space:nowrap}.gts-count b{font-size:17px}
+.gts-arrows{display:flex;gap:8px}
+.gts-arrows button{width:var(--target-min);height:var(--target-min);display:grid;place-items:center;border-radius:var(--r-circle);border:1px solid color-mix(in srgb,var(--brand-fg) 34%,transparent);background:none;color:inherit;cursor:pointer;transition:background var(--dur-hover),color var(--dur-hover)}
+.gts-arrows button:hover{background:var(--brand-fg);color:var(--brand-active)}
+.gts-arrows .i{width:18px;height:18px}
+.gts-arrows .flip{transform:scaleX(-1)}
+.gts :focus-visible{outline:var(--focus-w) solid var(--brand-fg);outline-offset:var(--focus-offset)}
+.gts .gts-cta:focus-visible{outline-color:var(--brand-fg)}
+
+@media (max-width:900px){
+  .gts-slide{grid-template-columns:1fr;min-height:0}
+  .gts-float{height:220px}
+  .gts-controls{flex-wrap:wrap;justify-content:space-between}
+  .gts .gts-index{flex-basis:100%}
+  .gts-index span{display:none}
+}
+@media (prefers-reduced-motion:reduce){.gts *{transition:none!important}}

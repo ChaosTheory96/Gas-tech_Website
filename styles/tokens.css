@@ -23,6 +23,7 @@
   --r-sm:.75rem; --r-md:1rem; --r-lg:1.25rem;
   --r-card:28px; --r-pill:9999px; --r-circle:50%;
   --grad-brand: radial-gradient(90% 70% at 100% 0%, var(--brand-bright), transparent 62%), radial-gradient(70% 55% at 100% 100%, var(--brand-bright), transparent 60%), linear-gradient(var(--brand), var(--brand));
+  --surface-shade: radial-gradient(75% 90% at 0% 0%, color-mix(in srgb, var(--brand-bright) 38%, transparent), transparent 70%), linear-gradient(135deg, transparent 52%, color-mix(in srgb, color-mix(in srgb, var(--brand) 42%, #000) 62%, transparent));
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:18px; --sp-6:24px;
   --ease-out: cubic-bezier(.16,1,.3,1);
   --ease-glide: cubic-bezier(.22,.61,.36,1);
