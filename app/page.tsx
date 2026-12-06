@@ -103,7 +103,7 @@ export default function HomePage() {
         </section>
 
         {/* GAS TRAIN walkthrough */}
-        <GasTrain cta={<EnquiryButton className="btn btn--primary fx-magnetic gtx-cta" type="sales" product="Gas train">Get a Quote</EnquiryButton>} />
+        <GasTrain cta={<EnquiryButton className="btn btn--primary fx-magnetic gtx-cta" type="sales" product="Gas train">Request a quote</EnquiryButton>} />
 
         {/* BRANDS */}
         <section className="sec" id="industries" aria-labelledby="ind-h">
@@ -157,7 +157,7 @@ export default function HomePage() {
                 <p className="sub" data-reveal>Send us your gas type, flow and pressure. We come back with a recommended gas train, regulator or burner and a quotation.</p>
               </div>
               <div className="cta-actions" data-reveal>
-                <EnquiryButton className="btn btn--primary fx-magnetic" type="sales" product="General enquiry">Get a Quote</EnquiryButton>
+                <EnquiryButton className="btn btn--primary fx-magnetic" type="sales" product="General enquiry">Request a quote</EnquiryButton>
               </div>
             </div>
             <div className="contact-grid" data-stagger>

@@ -185,7 +185,7 @@ export function Navbar() {
             type="button"
             onClick={() => open({ type: "sales", product: "General enquiry" })}
           >
-            Get a Quote <Icon name="arrow" />
+            Request a quote <Icon name="arrow" />
           </button>
         </nav>
 
