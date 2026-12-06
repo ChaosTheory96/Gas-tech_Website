@@ -48,7 +48,7 @@ export const PF_FACTS = {
 export const SERVICE_LINES = [
   { num: "S / 01", icon: "chat", title: "Technical Consultancy", desc: "Sizing, layout and gas-strategy guidance from application through to commissioning." },
   { num: "S / 02", icon: "wrench", title: "Installation & Commissioning", desc: "Expert installation, then detailed testing and calibration of every parameter, configuration and connection." },
-  { num: "S / 03", icon: "calendar", title: "Annual Maintenance Contracts", desc: "Planned AMC cover so uptime is protected and surprises are engineered out." },
+  { num: "S / 03", icon: "calendar", title: "Annual Maintenance Contract", desc: "Planned AMC cover so uptime is protected and surprises are engineered out." },
 ];
 
 /* Gastech's scope on every product, stated once and rendered by the product
