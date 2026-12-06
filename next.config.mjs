@@ -126,6 +126,21 @@ const nextConfig = {
       */
     ];
   },
+
+  /* ---- Security headers (task A1) ------------------------------------
+     Production only: the dev server needs eval and websockets that these
+     would block. Applied to every route. Content-Security-Policy is its own
+     block (task A2) so it can be removed alone. */
+  async headers() {
+    if (process.env.NODE_ENV !== "production") return [];
+    const basic = [
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+      { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+    ];
+    return [{ source: "/:path*", headers: [...basic] }];
+  },
 };
 
 export default nextConfig;
