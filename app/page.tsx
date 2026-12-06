@@ -13,7 +13,7 @@ import { GasTrain } from "@/components/gas-train/GasTrain";
 import { EnquiryButton } from "@/components/enquiry";
 
 export const metadata = buildMetadata({
-  title: "Gas Trains, PF Regulators & Riello Burners | Gastech",
+  title: "Gas Trains, Pietro Fiorentini & Riello Burners | Gastech",
   description:
     `Pune gas train maker and authorised reseller of ${REPRESENTED_BRAND_LIST}: regulators, valves, burners, meters, leak detection.`,
   path: "/",
