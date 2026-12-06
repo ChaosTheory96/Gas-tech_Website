@@ -331,7 +331,7 @@ const ALL_PRODUCTS: Product[] = [
     related: ["gas-trains", "pressure-regulators", "safety-valves", "gasvigil"],
     faq: [
       { q: "Which meter type should I choose?", a: "RPD meters run from 0.5 to 1,000 m3/h and turbine meters from 8 to 6,500 m3/h. Selection depends on the application." },
-      { q: "Are the meters hydrogen-ready?", a: "Yes. A hydrogen-ready rotary and turbine range is available." },
+      { q: "Are the meters hydrogen-ready?", a: "Yes. Hydrogen versions of the IM-RM rotary and IM-TM turbine meters are available." },
       { q: "Can the meter come as a complete skid?", a: "Yes. We build flow-meter bypass assemblies with electronic volume correction and RS485 communication." },
     ],
   },
