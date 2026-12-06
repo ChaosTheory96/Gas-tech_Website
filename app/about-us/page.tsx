@@ -26,7 +26,7 @@ import FaqAccordion from "@/components/FaqAccordion";
        people, awards, client counts or testimonials are invented in their place.
    --------------------------------------------------------------------------- */
 
-const ABOUT_DESCRIPTION = `Gastech Combustions designs and manufactures gas trains in Pune and distributes ${REPRESENTED_BRAND_LIST}. Meet the team and see how we work.`;
+const ABOUT_DESCRIPTION = `Gastech Combustions designs and manufactures gas trains in Pune and is an authorised reseller of ${REPRESENTED_BRAND_LIST}. Meet the team and see how we work.`;
 
 export const metadata = buildMetadata({
   title: "About Gastech Combustions | Gas Train Manufacturer, Pune",
@@ -314,7 +314,7 @@ export default function AboutUsPage() {
             <SectionHead
               eyebrow="Brands"
               title={<>The brands behind <u>our systems.</u></>}
-              sub={`Authorised distributor of ${REPRESENTED_BRAND_LIST}, and the maker of Gastech gas trains.`}
+              sub={`Authorised reseller of ${REPRESENTED_BRAND_LIST}, and the maker of Gastech gas trains.`}
             />
             <div className="var-grid var-grid--5" data-stagger>
               {BRAND_ORDER.map((id) => {

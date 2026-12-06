@@ -10,7 +10,7 @@ import { EnquiryButton } from "@/components/enquiry";
 import { PageHero } from "@/components/PageHero";
 import { BrandBento } from "@/components/BrandLockup";
 
-const BRANDS_DESCRIPTION = `Gastech Combustions is the authorised distributor of ${REPRESENTED_BRAND_LIST} in India, and builds its own gas trains in Pune. See each range.`;
+const BRANDS_DESCRIPTION = `Gastech Combustions is an authorised reseller of ${REPRESENTED_BRAND_LIST}, and builds its own gas trains in Pune. See each range.`;
 
 export const metadata = buildMetadata({
   title: `Authorised Brands: ${REPRESENTED_BRAND_NAMES.join(", ")}`,

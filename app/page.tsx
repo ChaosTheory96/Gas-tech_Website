@@ -15,7 +15,7 @@ import { EnquiryButton } from "@/components/enquiry";
 export const metadata = buildMetadata({
   title: "Gas Trains, PF Regulators & Riello Burners | Gastech",
   description:
-    `Pune gas train maker and authorised distributor of ${REPRESENTED_BRAND_LIST}: regulators, valves, burners, meters, leak detection.`,
+    `Pune gas train maker and authorised reseller of ${REPRESENTED_BRAND_LIST}: regulators, valves, burners, meters, leak detection.`,
   path: "/",
   image: "/assets/og-image.png",
   keywords: [

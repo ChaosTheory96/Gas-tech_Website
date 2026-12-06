@@ -19,7 +19,7 @@ export function Footer() {
             <span className="brand-word"><b>GAS</b><span>TECH</span></span>
           </Link>
           <p className="foot-tag">{SITE.tagline}</p>
-          <p className="foot-iso"><Icon name="award" /> Authorised distributor: {REPRESENTED_BRAND_LIST}</p>
+          <p className="foot-iso"><Icon name="award" /> Authorised reseller: {REPRESENTED_BRAND_LIST}</p>
         </div>
 
         {FOOTER_COLUMNS.map((col) => (
