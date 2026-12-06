@@ -166,8 +166,8 @@ const ALL_PRODUCTS: Product[] = [
     ],
     related: ["gas-trains", "gas-burners", "dual-fuel-burners", "pressure-regulators"],
     faq: [
-      { q: "What fuels do light oil burners use?", a: "They fire on light oil." },
-      { q: "Can one boiler run on gas and oil?", a: "Yes, with a dual-fuel burner, which is designed for dual-fuel operation." },
+      { q: "What fuels do light oil burners use?", a: "Light oil burners fire gasoil or kerosene, depending on the model." },
+      { q: "Can one boiler run on gas and oil?", a: "Yes. A dual-fuel burner runs on gas or light oil and switches between them, so the boiler keeps firing if one fuel is cut." },
       { q: "Where are they applied?", a: "Steam boilers, hot-water boilers and process / diathermic heating duty." },
     ],
   },
@@ -212,7 +212,7 @@ const ALL_PRODUCTS: Product[] = [
     ],
     related: ["gas-trains", "gas-burners", "light-oil-burners", "pressure-regulators"],
     faq: [
-      { q: "Why choose a dual fuel burner?", a: "Dual-fuel burners are available in two-stage and modulating ranges; the fuel configuration is confirmed for the application." },
+      { q: "Why choose a dual fuel burner?", a: "A dual-fuel burner fires gas or light oil, so firing continues if one fuel supply is interrupted. It is available in two-stage and modulating ranges, and the fuel configuration is confirmed for the application." },
       { q: "Can a diesel genset run on dual fuel?", a: "Yes. Gastech builds gas trains for dual-fuel genset kits (see Gas Trains)." },
     ],
   },

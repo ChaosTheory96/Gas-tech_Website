@@ -387,7 +387,7 @@ export default function AboutUsPage() {
               <SectionHead
                 eyebrow="Asked of us"
                 title={<>Questions a <u>new plant</u> usually starts with.</>}
-                sub="Short answers, in the words we would use on the phone."
+                sub="Short answers, in plain words."
               />
               <FaqAccordion faqs={FAQS} />
             </div>
