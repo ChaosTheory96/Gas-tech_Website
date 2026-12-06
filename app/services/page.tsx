@@ -60,7 +60,7 @@ const SERVICES: ServiceEntry[] = [
     code: "AMC",
     kicker: "Ongoing care",
     title: "Annual Maintenance Contract",
-    lead: "Comprehensive support for your burners and gas systems, designed to ensure optimal performance and minimize downtime through proactive care.",
+    lead: "Comprehensive support for your burners and gas systems, designed to ensure optimal performance and minimise downtime through proactive care.",
     points: [
       { label: "Scheduled Maintenance", text: "regularly planned inspections and servicing to keep your burner running efficiently and catch issues early." },
       { label: "Priority Support", text: "dedicated team with priority response for any issue or emergency, minimising disruption." },

@@ -421,7 +421,7 @@ const ALL_PRODUCTS: Product[] = [
     grid: 3,
     variants: [
       { idx: "01", kicker: "Compact", title: "Monoblock / Package Burners", img: "/images/gas-train/compact-monoblock.jpg", alt: "Compact monoblock gas train for package burners", desc: "Compact and customised trains that feed gas to monoblock and package burners, sized for boilers and single-burner duty." },
-      { idx: "02", kicker: "Application", title: "Process & Plant Trains", img: "/images/gas-train/steel-plant.jpg", alt: "Gas train for a steel plant process", desc: "Dedicated gas supply for textile stenter machines, dual-fuel gensets, galvanizing plants and steel-plant furnaces." },
+      { idx: "02", kicker: "Application", title: "Process & Plant Trains", img: "/images/gas-train/steel-plant.jpg", alt: "Gas train for a steel plant process", desc: "Dedicated gas supply for textile stenter machines, dual-fuel gensets, galvanising plants and steel-plant furnaces." },
       { idx: "03", kicker: "Turnkey", title: "Metering & Regulation Skids", img: "/images/gas-train/flowmeter-bypass.jpg", alt: "Skid with flow meter bypass and electronic volume correction", desc: "Flow-meter bypass assemblies with electronic volume correction and communication, built as a complete skid." },
     ],
     assembly: [
@@ -438,7 +438,7 @@ const ALL_PRODUCTS: Product[] = [
     ],
     related: ["pressure-regulators", "safety-valves", "flow-meters", "gas-burners"],
     faq: [
-      { q: "Can you build a train for a dual-fuel genset?", a: "Yes. We build gas trains for dual-fuel genset kits, as well as for textile stenter machines, galvanizing plants and steel-plant furnaces." },
+      { q: "Can you build a train for a dual-fuel genset?", a: "Yes. We build gas trains for dual-fuel genset kits, as well as for textile stenter machines, galvanising plants and steel-plant furnaces." },
       { q: "Can metering come with the train?", a: "Yes. We build flow-meter bypass assemblies with electronic volume correction and RS485 communication as a complete skid." },
       { q: "Who installs and commissions it?", a: "Our own team. The train is assembled and tested in our facility, then installed, commissioned and calibrated on site against the design duty." },
     ],

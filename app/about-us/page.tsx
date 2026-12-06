@@ -100,7 +100,7 @@ const WORK: Work[] = [
 const PRINCIPLES = [
   {
     idx: "01",
-    k: "Customized",
+    k: "Customised",
     title: "Built around your duty",
     points: [
       "Each train is designed and configured on application inputs: gas type, flow, inlet and outlet pressure, safety requirements and applicable standards.",
@@ -130,7 +130,7 @@ const PRINCIPLES = [
     k: "Application-specific",
     title: "The process comes first",
     points: [
-      "A textile stenter, a galvanizing plant, a steel-plant furnace and a dual-fuel genset are four different problems, and we treat them that way.",
+      "A textile stenter, a galvanising plant, a steel-plant furnace and a dual-fuel genset are four different problems, and we treat them that way.",
       "Selection and sizing happen during your procurement stage.",
     ],
   },

@@ -23,7 +23,7 @@ type Group = { id: string; eyebrow: string; title: string; sub: string; grid: st
 /* key points on the two highlight cards */
 const CHIPS = {
   pf: [`Since ${PF_FACTS.foundedYear}`, PF_FACTS.yearsLabel],
-  gt: ["Customized", "Reliable & safe", "Application-specific"],
+  gt: ["Customised", "Reliable & safe", "Application-specific"],
 };
 
 /* Brand order: Gas Trains (the product USP) first, then Pietro Fiorentini, then
@@ -116,7 +116,7 @@ export default function ProductsPage() {
               <img src={`${IMG}/gas-train/steel-plant.jpg`} alt="Gastech gas train skid with yellow pipework, regulators and control cabinet" loading="eager" decoding="async" />
               <span className="pa-feature-body">
                 <b>Gas Trains</b>
-                <span>Customized, reliable, safe and application-specific, built in Pune.</span>
+                <span>Customised, reliable, safe and application-specific, built in Pune.</span>
                 <span className="pa-feature-cta">Explore gas trains <Icon name="arrow" /></span>
               </span>
             </Link>
