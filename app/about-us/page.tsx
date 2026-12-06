@@ -182,7 +182,7 @@ const BRAND_CARDS: Record<BrandId, { k: string; points: string[]; href: string; 
     k: "Gas safety",
     points: [
       "Gas leak detection with automatic shutoff: fixed, panelled, stand-alone and portable systems.",
-      "More than a decade of experience in gas leak detectors and detection systems.",
+      "Gasvigil has more than a decade of industry experience in gas leak detection systems.",
     ],
     href: "/brands/gasvigil/",
     cta: "Leak detection",
