@@ -8,7 +8,7 @@ import { webPageSchema } from "@/lib/schema";
 export const metadata: Metadata = {
   title: "Privacy Policy | Gastech Combustions",
   description:
-    "How Gastech Combustions collects, uses and protects the information you submit through website enquiry forms, cookies and analytics.",
+    "How Gastech Combustions collects, uses and protects the information you submit through the website enquiry form, and the Google Map embedded on the Contact page.",
   robots: { index: true, follow: true },
   alternates: { canonical: "/privacy-policy/" },
 };
@@ -22,7 +22,7 @@ export default function PrivacyPolicyPage() {
           webPageSchema(
             "/privacy-policy/",
             "Privacy Policy",
-            "How Gastech Combustions collects, uses and protects the information you submit through website enquiry forms, cookies and analytics.",
+            "How Gastech Combustions collects, uses and protects the information you submit through the website enquiry form, and the Google Map embedded on the Contact page.",
           ),
         ]}
       />
@@ -38,7 +38,7 @@ export default function PrivacyPolicyPage() {
               What the enquiry form collects, what we do with it and how to have it
               removed, in plain language and in the order you would ask.
             </p>
-            <p className="mono-tag" data-reveal>Last updated 27 October 2026</p>
+            <p className="mono-tag" data-reveal>Last updated 7 December 2026</p>
           </div>
         </section>
 

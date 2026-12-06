@@ -41,7 +41,7 @@ const GLANCE = [
   },
   {
     k: "Tracking",
-    t: "No cookies, no analytics, no advertising trackers. This site does not follow you.",
+    t: "No analytics and no advertising trackers. The only third-party content is the Google Map on the Contact page.",
   },
 ];
 
@@ -118,6 +118,15 @@ export default function PrivacyDoc() {
               advertising or social scripts, so the site collects nothing about
               you in the background.
             </p>
+            <p>
+              The Contact page shows an embedded Google Map. Loading it
+              connects your browser to Google, which may set its own cookies
+              and receives your IP address under Google&rsquo;s privacy policy.
+              The rest of the site does not contact Google. The site also keeps
+              one temporary flag in your browser session so the opening
+              animation plays only once; it holds no personal information and
+              is cleared when you close the tab.
+            </p>
           </section>
 
           <section className="legal-clause" id="use">
@@ -147,7 +156,7 @@ export default function PrivacyDoc() {
               Enquiry data is delivered to our own business mailboxes
               (sales@ and technical@) and is kept only as long as needed to
               respond to you and to maintain ordinary business records such as
-              quotations and warranty history. Data is stored in India.
+              quotations and warranty history.
             </p>
           </section>
 
@@ -155,8 +164,9 @@ export default function PrivacyDoc() {
             <h2><span className="cnum">06</span>Who sees the data</h2>
             <p>
               Within Gastech, enquiry data is seen only by the sales and
-              engineering staff who handle your enquiry. We do not share data
-              with third-party processors. If a manufacturer whose equipment
+              engineering staff who handle your enquiry. We do not sell or
+              rent data. Our website hosting provider handles submissions on
+              our behalf while they are sent to us. If a manufacturer whose equipment
               you asked about (Pietro Fiorentini, Riello or Gasvigil) needs
               your details to answer a technical or warranty question, we pass
               on only what is necessary and we tell you first.
