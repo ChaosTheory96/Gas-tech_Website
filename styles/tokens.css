@@ -39,6 +39,8 @@
   --hero-min:calc(100svh - var(--nav-h,78px)); --hero-pad-top:clamp(56px,10vh,112px); --hero-pad-bottom:clamp(36px,6vh,72px);
   /* white tint over inner hero photos */
   --hero-tint-core:84%; --hero-tint-mid:62%; --hero-tint-edge:26%;
+  /* page backdrop grid, footer floor grid and the glow that lights it */
+  --grid-cell:48px; --floor-cell:64px; --glow:520px; --glow-mask:300px;
   --target-min:44px;
   /* brand logo height on cards; kept small because the supplied files are low resolution */
   --brand-logo-h:48px;
@@ -66,4 +68,7 @@
   --depth-press:inset 0 2px 4px color-mix(in srgb, var(--text-default) 25%, transparent);
   --depth-brand:inset 0 1px 0 color-mix(in srgb, var(--brand-fg) 18%, transparent), 0 6px 14px -8px color-mix(in srgb, var(--brand) 55%, transparent);
   --depth-brand-hover:inset 0 1px 0 color-mix(in srgb, var(--brand-fg) 32%, transparent), 0 8px 16px -8px color-mix(in srgb, var(--brand) 50%, transparent);
+}
+@media (max-width:600px){
+  :root{--grid-cell:24px; --floor-cell:28px; --glow:300px; --glow-mask:190px}
 }

@@ -289,7 +289,7 @@ u{text-decoration:none;color:inherit;background-image:linear-gradient(var(--bran
 .contact-card:hover .contact-go .i{transform:translateX(4px)}
 
 /* ============================ FOOTER ============================ */
-.site-foot{position:relative;overflow:hidden;background:var(--bg-elevated);border-top:1px solid var(--border-default);padding-top:clamp(56px,6vw,88px)}
+.site-foot{position:relative;overflow:hidden;background:radial-gradient(60% 80% at 88% 115%,rgba(212,46,34,.075),transparent 70%),radial-gradient(55% 70% at 6% 110%,rgba(20,24,29,.07),transparent 70%),linear-gradient(180deg,var(--bg-elevated) 0,#F0F2F5 100%);box-shadow:inset 0 16px 20px -16px rgba(20,24,29,.14),inset 0 1px 0 #fff;border-top:1px solid var(--border-default);padding-top:clamp(56px,6vw,88px)}
 .site-foot>*{position:relative;z-index:var(--z-1)}
 .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:var(--sp-8,32px);padding-bottom:clamp(40px,4vw,60px)}
 .foot-brand .brand{margin-bottom:var(--sp-5);min-height:var(--target-min)}
@@ -686,22 +686,16 @@ body:has(.gt-wipe:not([data-phase="idle"])) .cursor-smoke{z-index:var(--z-smoke-
   .site-head .mega-feature{border-color:rgba(255,255,255,.18)}
 }
 
-/* Quiet backdrop for white areas: B (grid lit by a drifting red glow) with C (dot matrix wave).
-   Two fixed layers behind everything; anything with its own background simply covers them. */
+/* Quiet backdrop for white areas: a grid lit by a drifting red glow. One fixed layer behind
+   everything; anything with its own background simply covers it. Cell and glow sizes come from tokens.css. */
 @property --gx{syntax:"<percentage>";inherits:true;initial-value:18%}
 @property --gy{syntax:"<percentage>";inherits:true;initial-value:28%}
-html::before,html::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;contain:paint}
-html::before{background:radial-gradient(520px 520px at var(--gx) var(--gy),rgba(212,46,34,.09),transparent 70%),linear-gradient(rgba(212,46,34,.2) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(212,46,34,.2) 1px,transparent 1px) 0 0/48px 48px;-webkit-mask-image:radial-gradient(300px 300px at var(--gx) var(--gy),#000,transparent 72%);mask-image:radial-gradient(300px 300px at var(--gx) var(--gy),#000,transparent 72%);animation:gt-glow 22s steps(264,end) infinite alternate}
-html::after{background:radial-gradient(circle,rgba(20,24,29,.18) 1.2px,transparent 1.7px) 0 0/28px 28px;-webkit-mask-image:linear-gradient(115deg,transparent 0 22%,#000 40%,transparent 62%,transparent 100%);mask-image:linear-gradient(115deg,transparent 0 22%,#000 40%,transparent 62%,transparent 100%);-webkit-mask-size:260% 100%;mask-size:260% 100%;animation:gt-wave 14s steps(168,end) infinite alternate}
+html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;contain:paint}
+html::before{background:radial-gradient(var(--glow) var(--glow) at var(--gx) var(--gy),rgba(212,46,34,.09),transparent 70%),linear-gradient(rgba(212,46,34,.2) 1px,transparent 1px) 0 0/var(--grid-cell) var(--grid-cell),linear-gradient(90deg,rgba(212,46,34,.2) 1px,transparent 1px) 0 0/var(--grid-cell) var(--grid-cell);-webkit-mask-image:radial-gradient(var(--glow-mask) var(--glow-mask) at var(--gx) var(--gy),#000,transparent 72%);mask-image:radial-gradient(var(--glow-mask) var(--glow-mask) at var(--gx) var(--gy),#000,transparent 72%);animation:gt-glow 22s steps(264,end) infinite alternate}
 @keyframes gt-glow{from{--gx:10%;--gy:22%}to{--gx:90%;--gy:78%}}
-@keyframes gt-wave{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:100% 0;mask-position:100% 0}}
 /* white sections that painted their own (identical) white now let the backdrop through */
 .sec--sunken,.sec--tint,.page-hero{background-color:transparent;background-image:none}
 /* hold the backdrop still while the Products menu is open, so the glass blur is not recomputed every step */
-html:has(.site-head .has-mega.is-open)::before,html:has(.site-head .has-mega.is-open)::after{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){html::before,html::after{animation:none}}
+html:has(.site-head .has-mega.is-open)::before{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){html::before{animation:none}}
 
-/* Footer: D, a perspective grid floor fading into a soft horizon */
-.site-foot::after{content:"";position:absolute;z-index:0;left:-40%;right:-40%;top:26%;bottom:-70%;pointer-events:none;background-image:linear-gradient(rgba(20,24,29,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(20,24,29,.1) 1px,transparent 1px);background-size:64px 64px;transform:perspective(520px) rotateX(62deg);transform-origin:50% 0;-webkit-mask-image:linear-gradient(180deg,transparent,#000 38%,#000 68%,transparent);mask-image:linear-gradient(180deg,transparent,#000 38%,#000 68%,transparent);animation:gt-floor 7s linear infinite}
-@keyframes gt-floor{to{background-position:0 64px}}
-@media (prefers-reduced-motion:reduce){.site-foot::after{animation:none}}
