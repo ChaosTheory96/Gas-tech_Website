@@ -246,7 +246,7 @@ const ALL_PRODUCTS: Product[] = [
     modelSub: "Five direct-operated and pilot-operated groups.",
     grid: 3,
     variants: [
-      { idx: "01", kicker: "Pilot operated", title: "High / Medium Pressure", img: "/images/brochure/PF_APERFLUX101.png", alt: "Pietro Fiorentini APERFLUX 101 regulator", spec: 'DN 1" to 12"', sub: "Up to 102 bar design pressure", desc: "Station and cabin regulators for high inlet pressure with tight downstream control.", list: ["APERFLUX 101", "ASX 176", "REFLUX 819"] },
+      { idx: "01", kicker: "Pilot operated", title: "High / Medium Pressure", img: "/images/brochure/PF_APERFLUX101.png", alt: "Pietro Fiorentini APERFLUX 101 regulator", spec: 'DN 1" to 12"', sub: "Up to 250 bar design pressure", desc: "Station and cabin regulators for high inlet pressure with tight downstream control.", list: ["APERFLUX 101", "ASX 176", "REFLUX 819"] },
       { idx: "02", kicker: "Direct operated", title: "Medium / Low Pressure", img: "/images/PF/gas/medium-low-pressure-regulator/direct-operated/dival-500.jpg", alt: "Pietro Fiorentini DIVAL 500 direct-operated regulator", spec: 'DN 3/4" to 8"', sub: "Up to 20 bar design pressure", desc: "Plant and works regulation where a compact direct-acting regulator is enough.", list: ["DIVAL 500", "DIVAL 600", "NORVAL", "HP 100"] },
       { idx: "03", kicker: "Direct operated", title: "High / Medium Pressure - Direct", img: "/images/brochure/PF_STAFLUX185.png", alt: "STAFLUX 185 regulator", spec: 'DN 3/4" to 2"', sub: "Direct-operated regulator family", desc: "Direct-operated regulators listed for high and medium pressure. Confirm model-specific ratings when selecting a unit.", list: ["STAFLUX 185", "DIVAL 160 AP"] },
       { idx: "04", kicker: "Pilot operated", title: "Medium / Low Pressure - Pilot", img: "/images/brochure/PF_APERVAL.png", alt: "APERVAL regulator", spec: 'DN 1" to 4"', sub: "Up to 25 bar design pressure", desc: "Pilot-operated regulators listed for medium and low pressure.", list: ["APERVAL", "DIXI", "REVAL 182"] },
@@ -259,7 +259,7 @@ const ALL_PRODUCTS: Product[] = [
       rows: [
         ["Principle", "Pilot operated", "Direct operated", "Direct operated"],
         ["Nominal size DN", '1" to 12"', '3/4" to 8"', '1/2" to 1"'],
-        ["Design pressure", "Up to 102 bar", "Up to 20 bar", "Up to 8.6 bar"],
+        ["Design pressure", "Up to 250 bar", "Up to 20 bar", "Up to 8.6 bar"],
         ["Min differential", "1 bar (rec. > 2 bar)", "0.1 bar", "0.1 bar"],
         ["Downstream Wd", "0.5 to 74 bar", "0.01 to 6 bar", "13 mbar to 4.5 bar"],
         ["Connections", "ASME B16.5 cl 150/300/600, PN 16 ISO 7005", "ASME B16.5 cl 150, PN 16 ISO 7005", "Threaded / flanged to size"],
