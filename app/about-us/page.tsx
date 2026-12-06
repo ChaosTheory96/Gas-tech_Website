@@ -59,7 +59,7 @@ const WORK: Work[] = [
   {
     href: "/products/burners/gas-burners/",
     img: `${IMG}/brochure/burners/gas-02.jpeg`,
-    alt: "Riello gas burner shown in the brochure",
+    alt: "Riello gas burner",
     title: "We size and supply burners",
     tag: "Gas, oil and dual fuel",
     brand: "riello",

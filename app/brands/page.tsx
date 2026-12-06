@@ -40,7 +40,7 @@ const CARDS: Record<BrandId, BrandCard> = {
   pf: {
     img: `${IMG}/brochure/PF_APERFLUX101.png`,
     alt: "Pietro Fiorentini gas regulator",
-    desc: `Founded in ${PF_FACTS.foundedCity} in ${PF_FACTS.foundedYear} and recognised as a Historic Brand of National Interest, with ${PF_FACTS.yearsProse} across the entire natural gas supply chain. Gas pressure regulation and metering: regulators and governors, slam shut-off and relief valves, and flow meters with electronic volume correction, for steady, measurable and protected supply. The brochure also shows a hydrogen-ready meter range.`,
+    desc: `Founded in ${PF_FACTS.foundedCity} in ${PF_FACTS.foundedYear} and recognised as a Historic Brand of National Interest, with ${PF_FACTS.yearsProse} across the entire natural gas supply chain. Gas pressure regulation and metering: regulators and governors, slam shut-off and relief valves, and flow meters with electronic volume correction, for steady, measurable and protected supply. A hydrogen-ready meter range is also available.`,
     tagIcon: "gauge",
     tag: "Regulation & metering",
     links: [
