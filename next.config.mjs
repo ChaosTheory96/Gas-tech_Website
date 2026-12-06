@@ -139,7 +139,29 @@ const nextConfig = {
       { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
       { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
     ];
-    return [{ source: "/:path*", headers: [...basic] }];
+    /* A2: Content-Security-Policy. Inline script/style are allowed because the
+       framework injects inline hydration scripts and style attributes. The only
+       third-party resource is the Google Maps embed on /contact-us/. To remove
+       the policy alone, delete this block and the `csp` entry below. */
+    const csp = {
+      key: "Content-Security-Policy",
+      value: [
+        "default-src 'self'",
+        "script-src 'self' 'unsafe-inline'",
+        "style-src 'self' 'unsafe-inline'",
+        "img-src 'self' data: blob:",
+        "font-src 'self' data:",
+        "connect-src 'self'",
+        "frame-src https://maps.google.com https://www.google.com",
+        "worker-src 'self' blob:",
+        "manifest-src 'self'",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+        "frame-ancestors 'none'",
+      ].join("; "),
+    };
+    return [{ source: "/:path*", headers: [...basic, csp] }];
   },
 };
 
