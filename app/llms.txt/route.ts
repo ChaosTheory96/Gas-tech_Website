@@ -12,7 +12,7 @@ export function GET() {
   lines.push("");
   lines.push(`> ${SITE.description}`);
   lines.push("");
-  lines.push("Gastech Combustions engineers and manufactures gas trains as complete skid-mounted assemblies, and is the Pune-based representative and integrator for Pietro Fiorentini gas regulation and metering, Riello industrial burners, and Gasvigil gas-leak detection. It also converts diesel generators to run on dual fuel. We supply, size, install, commission and service complete gas systems, doing it right first time with one accountable partner.");
+  lines.push("Gastech Combustions engineers and manufactures gas trains as complete skid-mounted assemblies, and is the Pune-based representative and integrator for Pietro Fiorentini gas regulation and metering, Riello industrial burners, and Gasvigil gas-leak detection. It also converts diesel generators to run on dual fuel. We supply, size, install, commission and service complete gas systems.");
   lines.push("");
   lines.push("## Key facts");
   lines.push(`- Legal name: ${SITE.legalName}`);
