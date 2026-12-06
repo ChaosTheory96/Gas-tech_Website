@@ -650,9 +650,58 @@ body:has(.gt-wipe:not([data-phase="idle"])) .cursor-smoke{z-index:var(--z-smoke-
 
 .site-head .brand{min-height:var(--target-min)}
 
-/* Navbar liquid glass, neutral. The blur sits on a backing layer so the fixed mobile menu keeps its position. */
+/* Navbar: floating pill in dark glass. The header keeps its height; only the pill is drawn.
+   The blur sits on a layer inside the bar so the fixed mobile menu keeps its position. */
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .site-head:not(.is-over-hero){background:transparent}
-  .site-head::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.88));-webkit-backdrop-filter:blur(22px) saturate(1);backdrop-filter:blur(22px) saturate(1);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.6),0 10px 28px -18px rgba(20,24,29,.35);transition:opacity var(--dur-mid)}
-  .site-head.is-over-hero::before{opacity:0}
+  .site-head,.site-head.is-scrolled,.site-head.is-over-hero{background:transparent;border-bottom-color:transparent;box-shadow:none}
+  .site-head .head-inner{position:relative;isolation:isolate}
+  .site-head .head-inner::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:10px max(8px,calc(clamp(20px,5vw,84px) - 28px));border-radius:var(--r-pill);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 48%),rgba(14,12,14,.66);-webkit-backdrop-filter:blur(16px) saturate(.25) brightness(.8);backdrop-filter:blur(16px) saturate(.25) brightness(.8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15),inset 0 1px 0 rgba(255,255,255,.28),0 16px 34px -16px rgba(0,0,0,.55)}
+  .site-head .brand-word b{color:var(--on-dark)}
+  .site-head .brand-word span{color:var(--on-dark-mute)}
+  .site-head .nav-toggle{background:transparent;border-color:var(--on-dark-line);border-radius:var(--r-pill)}
+  .site-head .nav-toggle span{background:var(--on-dark)}
 }
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) and (min-width:901px){
+  .site-head .site-nav a:not(.btn),.site-head .mega-trigger{color:var(--on-dark-mute)}
+  .site-head .site-nav a:not(.btn):hover,.site-head .mega-trigger:hover,.site-head .has-mega.is-open .mega-trigger{color:var(--on-dark)}
+  .site-head .site-nav a .n,.site-head .mega-trigger .n{color:var(--on-dark-mute)}
+  .site-head .site-nav{gap:var(--sp-3)}
+}
+/* Phone menu: the drawer is white, so its links stay dark (the pill above it is the dark part) */
+@media (max-width:900px){
+  .site-head .site-nav a:not(.btn):not([aria-current="page"]),.site-head .mega-trigger:not([aria-current="page"]){color:var(--text-default)}
+  .site-head .site-nav a:not(.btn):not([aria-current="page"]) .n,.site-head .mega-trigger:not([aria-current="page"]) .n{color:var(--brand)}
+}
+
+/* Products dropdown: same dark glass as the navbar pill, aligned to the pill's edges (desktop only) */
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) and (min-width:901px){
+  .site-head .mega{padding-inline:max(8px,calc(clamp(20px,5vw,84px) - 28px))}
+  .site-head .mega-inner{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,0) 40%),rgba(14,12,14,.7);-webkit-backdrop-filter:blur(18px) saturate(.25) brightness(.8);backdrop-filter:blur(18px) saturate(.25) brightness(.8);border-color:rgba(255,255,255,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 22px 44px -18px rgba(0,0,0,.6)}
+  .site-head .mega-h{color:var(--on-dark-mute)}
+  .site-head .mc-b b,.site-head .mc-ic{color:var(--on-dark)}
+  .site-head .mc-b small,.site-head .mc-go{color:var(--on-dark-mute);stroke:var(--on-dark-mute)}
+  .site-head .mega-card:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}
+  .site-head .mega-card:hover .mc-go{stroke:var(--on-dark)}
+  .site-head .mega-card:hover .mc-ic,.site-head .mega-card:focus-visible .mc-ic{color:var(--brand-fg)}
+  .site-head .mega-feature{border-color:rgba(255,255,255,.18)}
+}
+
+/* Quiet backdrop for white areas: B (grid lit by a drifting red glow) with C (dot matrix wave).
+   Two fixed layers behind everything; anything with its own background simply covers them. */
+@property --gx{syntax:"<percentage>";inherits:true;initial-value:18%}
+@property --gy{syntax:"<percentage>";inherits:true;initial-value:28%}
+html::before,html::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;contain:paint}
+html::before{background:radial-gradient(520px 520px at var(--gx) var(--gy),rgba(212,46,34,.09),transparent 70%),linear-gradient(rgba(212,46,34,.2) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(212,46,34,.2) 1px,transparent 1px) 0 0/48px 48px;-webkit-mask-image:radial-gradient(300px 300px at var(--gx) var(--gy),#000,transparent 72%);mask-image:radial-gradient(300px 300px at var(--gx) var(--gy),#000,transparent 72%);animation:gt-glow 22s steps(264,end) infinite alternate}
+html::after{background:radial-gradient(circle,rgba(20,24,29,.18) 1.2px,transparent 1.7px) 0 0/28px 28px;-webkit-mask-image:linear-gradient(115deg,transparent 0 22%,#000 40%,transparent 62%,transparent 100%);mask-image:linear-gradient(115deg,transparent 0 22%,#000 40%,transparent 62%,transparent 100%);-webkit-mask-size:260% 100%;mask-size:260% 100%;animation:gt-wave 14s steps(168,end) infinite alternate}
+@keyframes gt-glow{from{--gx:10%;--gy:22%}to{--gx:90%;--gy:78%}}
+@keyframes gt-wave{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:100% 0;mask-position:100% 0}}
+/* white sections that painted their own (identical) white now let the backdrop through */
+.sec--sunken,.sec--tint,.page-hero{background-color:transparent;background-image:none}
+/* hold the backdrop still while the Products menu is open, so the glass blur is not recomputed every step */
+html:has(.site-head .has-mega.is-open)::before,html:has(.site-head .has-mega.is-open)::after{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){html::before,html::after{animation:none}}
+
+/* Footer: D, a perspective grid floor fading into a soft horizon */
+.site-foot::after{content:"";position:absolute;z-index:0;left:-40%;right:-40%;top:26%;bottom:-70%;pointer-events:none;background-image:linear-gradient(rgba(20,24,29,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(20,24,29,.1) 1px,transparent 1px);background-size:64px 64px;transform:perspective(520px) rotateX(62deg);transform-origin:50% 0;-webkit-mask-image:linear-gradient(180deg,transparent,#000 38%,#000 68%,transparent);mask-image:linear-gradient(180deg,transparent,#000 38%,#000 68%,transparent);animation:gt-floor 7s linear infinite}
+@keyframes gt-floor{to{background-position:0 64px}}
+@media (prefers-reduced-motion:reduce){.site-foot::after{animation:none}}
