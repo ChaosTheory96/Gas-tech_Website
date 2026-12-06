@@ -164,6 +164,9 @@ export function GasTrain({ cta }: { cta?: ReactNode }) {
       window.removeEventListener("scroll", read);
       window.removeEventListener("resize", read);
     };
+    /* `frame` is rebuilt every render but only touches refs and motion values, so it is
+       left out on purpose: listing it would re-run this effect (and re-jump the camera) on every render. */
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [target, camTarget, zoomTarget, smooth, camX, zoom]);
 
   /* the meter counts while it is on screen */
