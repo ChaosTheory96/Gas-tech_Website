@@ -317,9 +317,9 @@ const ALL_PRODUCTS: Product[] = [
         ["Body", "Hard anodized aluminium alloy or spheroidal graphite cast iron", "Hard anodized aluminium alloy or carbon steel"],
         ["Nominal size DN", 'DN 40 to DN 150 (1 1/2" to 6")', "DN 50 to 200 (aluminium); DN 50 to 300 (carbon steel)"],
         ["Connections", "ANSI 150 ASME B16.5 or PN 16/25 EN 1092-1", "ANSI 150/300/600 ASME B16.5; PN 16 to 100 EN 1092-1"],
-        ["Working temperature", "-25  degrees C to +55  degrees C", "-40  degrees C to +55  degrees C (steel body)"],
-        ["Minimum flow", "0.5 m3/h", "8 m3/h"],
-        ["Maximum flow", "1,000 m3/h", "6,500 m3/h"],
+        ["Working temperature", "-25 °C to +55 °C", "-40 °C to +55 °C (steel body)"],
+        ["Minimum flow", "0.5 m³/h", "8 m³/h"],
+        ["Maximum flow", "1,000 m³/h", "6,500 m³/h"],
       ],
     },
     specRows: [
@@ -330,7 +330,7 @@ const ALL_PRODUCTS: Product[] = [
     ],
     related: ["gas-trains", "pressure-regulators", "safety-valves", "gasvigil"],
     faq: [
-      { q: "Which meter type should I choose?", a: "RPD meters run from 0.5 to 1,000 m3/h and turbine meters from 8 to 6,500 m3/h. Selection depends on the application." },
+      { q: "Which meter type should I choose?", a: "RPD meters run from 0.5 to 1,000 m³/h and turbine meters from 8 to 6,500 m³/h. Selection depends on the application." },
       { q: "Are the meters hydrogen-ready?", a: "Yes. Hydrogen versions of the IM-RM rotary and IM-TM turbine meters are available." },
       { q: "Can the meter come as a complete skid?", a: "Yes. We build flow-meter bypass assemblies with electronic volume correction and RS485 communication." },
     ],
