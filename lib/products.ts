@@ -346,10 +346,10 @@ const ALL_PRODUCTS: Product[] = [
     h1: "Safety Shut-Off and Relief Valves",
     metaTitle: "Safety Shut-Off and Relief Valves | Gastech",
     metaDescription:
-      "Pietro Fiorentini slam-shut valves for overpressure protection, design pressure up to 102 bar, up to DN 12. Authorised reseller Gastech Combustions.",
+      "Pietro Fiorentini slam-shut valves for overpressure protection, design pressure up to 250 bar, up to DN 12. Authorised reseller Gastech Combustions.",
     lead: "Gas safety devices that protect people, plant and downstream equipment. Pietro Fiorentini slam shut-off valves cut the supply on failure, relief valves vent on overpressure, and governors hold downstream pressure, for natural gas and LPG regulation trains.",
     specs: [
-      { value: "Up to 102 bar", label: "SSOV design pressure" },
+      { value: "Up to 250 bar", label: "SSOV design pressure" },
       { value: 'DN up to 12"', label: "Nominal sizes" },
       { value: "-20 to +60 °C", label: "Design temperature" },
       { value: "EN 334 / 14382", label: "Standards" },
@@ -362,8 +362,8 @@ const ALL_PRODUCTS: Product[] = [
     modelSub: "Isolation, overpressure relief and pressure governing, matched to your regulation train and gas duty.",
     grid: 3,
     variants: [
-      { idx: "01", kicker: "Isolation", title: "Slam Shut Off Valves", img: "/images/PF/gas/shut-off-valves/dilock.jpg", alt: "Pietro Fiorentini slam shut-off valve", spec: "Up to 102 bar", desc: "Fast-acting valves that cut gas flow on overpressure or pressure drop, protecting downstream plant." },
-      { idx: "02", kicker: "Relief", title: "Relief Valves", spec: "20 bar design", sub: "AG class 2.5 / 5 / 10", desc: "Vent on overpressure to hold downstream pressure within a safe band across BP, MP and TR duties." },
+      { idx: "01", kicker: "Isolation", title: "Slam Shut Off Valves", img: "/images/PF/gas/shut-off-valves/dilock.jpg", alt: "Pietro Fiorentini slam shut-off valve", spec: "Up to 250 bar", desc: "Fast-acting valves that cut gas flow on overpressure or pressure drop, protecting downstream plant." },
+      { idx: "02", kicker: "Relief", title: "Relief Valves", spec: "Up to 102 bar design", sub: "AG class 2.5 / 5 / 10", desc: "Vent on overpressure to hold downstream pressure within a safe band across BP, MP and TR duties." },
       { idx: "03", kicker: "Governing", title: "Direct-Operated Governors", img: "/images/products/governor.jpg", alt: "Pietro Fiorentini direct-operated governor", spec: 'DN 1/2" to 4"', sub: "GOVAL, STD, ZERO, RATIO", desc: "Maintain a set downstream pressure for low-pressure burners, appliances and meter-set duty." },
     ],
     specEyebrow: "Specifications",
@@ -372,7 +372,7 @@ const ALL_PRODUCTS: Product[] = [
       headers: ["Parameter", "Slam Shut Off", "Relief Valves", "Governors"],
       rows: [
         ["Function", "Rapid gas isolation on failure", "Overpressure protection", "Downstream pressure control"],
-        ["Design pressure", "Up to 102 bar", "20 bar", "Up to 1 bar (350 mbar)"],
+        ["Design pressure", "Up to 250 bar", "Up to 102 bar", "Up to 1 bar (350 mbar)"],
         ["Nominal size DN", 'Up to 12"', '1"F x 1"F connections', '1/2" to 4"'],
         ["Key range", "ANSI 150/300/600 ASME B16.5, PN 16 EN 1092", "Who 15 to 7000 mbar; overpressure 500 / 1000 / 10000 mbar", "Min diff 2.5 / 20 mbar; Wd -5 to 300 mbar"],
         ["Standards", "End-to-end EN 334, EN 14382", "Accuracy class AG 2.5, 5, 10", "Direct operated"],
