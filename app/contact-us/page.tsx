@@ -88,7 +88,8 @@ export default function ContactPage() {
                 title={<>Find our <u>corporate office.</u></>}
               />
               <address className="map-address">
-                Brahma Corp Vantage Towers, C-1005, 10th Floor,<br />
+                Brahma Corp Vantage Towers,<br />
+                C-1005, 10th Floor,<br />
                 Bavdhan Khurd, Pune 411021
               </address>
               <p className="map-note">Monday to Friday 9:30 to 5:30, Saturday 9:30 to 1:00, closed on Sunday. Write to <a href={`mailto:${C.salesEmail}`}>{C.salesEmail}</a> before you visit so the right engineer is available.</p>
