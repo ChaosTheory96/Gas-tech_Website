@@ -91,7 +91,7 @@ export default function ContactPage() {
                 Brahma Corp Vantage Towers, C-1005, 10th Floor,<br />
                 Bavdhan Khurd, Pune 411021
               </address>
-              <p className="map-note">Monday to Friday 9:30 to 5:30, Saturday 9:30 to 1:00. Write to <a href={`mailto:${C.salesEmail}`}>{C.salesEmail}</a> before you visit so the right engineer is available.</p>
+              <p className="map-note">Monday to Friday 9:30 to 5:30, Saturday 9:30 to 1:00, closed on Sunday. Write to <a href={`mailto:${C.salesEmail}`}>{C.salesEmail}</a> before you visit so the right engineer is available.</p>
               <a className="btn btn--primary" href={C.mapUrl} target="_blank" rel="noopener">Open in Google Maps <Icon name="arrow" /></a>
             </div>
           </div>
