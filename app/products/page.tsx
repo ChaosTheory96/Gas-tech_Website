@@ -47,7 +47,7 @@ const GROUPS: Group[] = [
     sub: "Regulators, flow meters and safety devices for steady, measurable and protected supply.",
     grid: "pc-grid",
     cards: [
-      { slug: "pressure-regulators", img: `${IMG}/brochure/PF_APERFLUX101.png`, desc: 'High, medium and low pressure regulators and governors, DN 3/4" to 12".' },
+      { slug: "pressure-regulators", img: `${IMG}/brochure/PF_APERFLUX101.png`, desc: 'High, medium and low pressure regulators and governors, DN 1/2" to 12".' },
       { slug: "flow-meters", img: `${IMG}/IM-TM%20turbine.jpg`, desc: "RPD and turbine meters with electronic volume correction and Ex barriers." },
       { slug: "safety-valves", img: `${IMG}/PF/gas/shut-off-valves/dilock.jpg`, desc: "Slam shut-off valves, relief valves and governors for protection trains." },
     ],

@@ -220,7 +220,7 @@ const ALL_PRODUCTS: Product[] = [
     slug: "pressure-regulators",
     route: "/products/gas-regulation/pressure-regulators/",
     navLabel: "Gas Pressure Regulators",
-    card: { tag: "Regulation", line: "Hold downstream pressure steady across the flow range.", fact: 'DN 3/4" to 12"' },
+    card: { tag: "Regulation", line: "Hold downstream pressure steady across the flow range.", fact: 'DN 1/2" to 12"' },
     brand: BRAND.pf.name,
     brandline: [BRAND.pf.name, "Gas Regulation"],
     brandIds: ["pf", "gastech"],
