@@ -3,7 +3,7 @@
    every route (a stated requirement).
    --------------------------------------------------------------------------- */
 import Link from "next/link";
-import { SITE, FOOTER_COLUMNS, REPRESENTED_BRAND_LIST } from "@/lib/site";
+import { SITE, FOOTER_COLUMNS, AUTHORISED_BRAND_LIST } from "@/lib/site";
 import { Icon } from "./icons";
 
 export function Footer() {
@@ -19,7 +19,7 @@ export function Footer() {
             <span className="brand-word"><b>GAS</b><span>TECH</span></span>
           </Link>
           <p className="foot-tag">{SITE.tagline}</p>
-          <p className="foot-iso"><Icon name="award" /> Authorised reseller: {REPRESENTED_BRAND_LIST}</p>
+          <p className="foot-iso"><Icon name="award" /> Authorised reseller: {AUTHORISED_BRAND_LIST}. Electrogas reseller</p>
         </div>
 
         {FOOTER_COLUMNS.map((col) => (

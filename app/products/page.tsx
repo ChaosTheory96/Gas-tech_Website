@@ -10,7 +10,7 @@ import { PageHero } from "@/components/PageHero";
 
 export const metadata = buildMetadata({
   title: "Industrial Burners, Gas Regulation & Gas Safety | Gastech",
-  description: `Browse Gastech Combustions products: gas trains, regulation, metering, valves, burners and leak detection. Authorised ${REPRESENTED_BRAND_LIST}.`,
+  description: `Browse Gastech Combustions products: gas trains, regulation, metering, valves, burners and leak detection. Brands: ${REPRESENTED_BRAND_LIST}.`,
   path: "/products/",
   keywords: ["industrial burners", "gas regulators", "flow meters", "gas trains", "gas valves", "gas leak detection", "Pune"],
 });

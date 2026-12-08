@@ -110,20 +110,19 @@ export function HomeHero() {
     <section ref={rootRef} className="home-hero" aria-labelledby="hero-h">
       <div className="hh-bg" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img ref={photoRef} className="hh-photo" src="/images/editorial/inspection.jpg" alt="" loading="eager" decoding="async" />
+        <img ref={photoRef} className="hh-photo" src="/images/gas-train/steel-plant.jpg" alt="" loading="eager" decoding="async" />
         <span className="hh-shade" />
       </div>
 
       <div className="hh-main">
       <div className="wrap hh-inner">
-        <p className="hh-eyebrow" data-reveal>Pune, India</p>
+        <p className="hh-eyebrow" data-reveal>Leading gas train manufacturer in India</p>
         <h1 id="hero-h" className="split">
-          <span className="line">Safe, steady gas, <em>engineered</em></span>
-          <span className="line">from regulator to burner.</span>
+          <span className="line">Gas safety and</span>
+          <span className="line"><em>flow regulation.</em></span>
         </h1>
         <p className="hh-lede" data-reveal>
-          Gastech builds custom gas trains in Pune and supplies the brands inside them: {BRAND.pf.name} regulation and metering,{" "}
-          {BRAND.electrogas.name} valves, {BRAND.riello.name} burners and {BRAND.gasvigil.name} leak detection.
+          Powered by Pietro Fiorentini, Italian gas technology trusted in more than 100 countries. Gastech builds pre-assembled, pre-tested, customised gas trains and pressure regulating stations in India, with Electrogas valves, Riello burners and Gasvigil leak detection.
         </p>
         <div className="hh-cta" data-reveal>
           <Link className="btn btn--primary fx-magnetic" href="/products/">View products <Icon name="arrow" /></Link>

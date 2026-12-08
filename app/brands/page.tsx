@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
 import { collectionPageSchema, itemListSchema } from "@/lib/schema";
-import { BRAND, BRAND_IDS, PF_FACTS, REPRESENTED_BRAND_LIST, REPRESENTED_BRAND_NAMES, type BrandId } from "@/lib/site";
+import { BRAND, BRAND_IDS, PF_FACTS, AUTHORISED_BRAND_LIST, REPRESENTED_BRAND_LIST, REPRESENTED_BRAND_NAMES, type BrandId } from "@/lib/site";
 import { getProduct, productShots } from "@/lib/products";
 import { ProductCard } from "@/components/cards/ProductCard";
 import { Icon } from "@/components/icons";
@@ -10,10 +10,10 @@ import { EnquiryButton } from "@/components/enquiry";
 import { PageHero } from "@/components/PageHero";
 import { BrandBento } from "@/components/BrandLockup";
 
-const BRANDS_DESCRIPTION = `Gastech Combustions is an authorised reseller of ${REPRESENTED_BRAND_LIST}, and builds its own gas trains in Pune. See each range.`;
+const BRANDS_DESCRIPTION = `Gastech Combustions is an authorised reseller of ${AUTHORISED_BRAND_LIST}, and builds its own gas trains in Pune. See each range.`;
 
 export const metadata = buildMetadata({
-  title: `Authorised Brands: ${REPRESENTED_BRAND_NAMES.join(", ")}`,
+  title: `Our Brands: ${REPRESENTED_BRAND_NAMES.join(", ")}`,
   description: BRANDS_DESCRIPTION,
   path: "/brands/",
   keywords: ["Riello distributor Pune", "Pietro Fiorentini India", "Gasvigil dealer", "industrial burner brands", "gas safety brands"],
@@ -40,7 +40,7 @@ const CARDS: Record<BrandId, BrandCard> = {
   pf: {
     img: `${IMG}/brochure/PF_APERFLUX101.png`,
     alt: "Pietro Fiorentini gas regulator",
-    desc: `Founded in ${PF_FACTS.foundedCity} in ${PF_FACTS.foundedYear} and recognised as a Historic Brand of National Interest, with ${PF_FACTS.yearsProse} across the entire natural gas supply chain. Gas pressure regulation and metering: regulators and governors, slam shut-off and relief valves, and flow meters with electronic volume correction, for steady, measurable and protected supply. A hydrogen-ready meter range is also available.`,
+    desc: `Why engineers look for this name: it began in ${PF_FACTS.foundedCity} in ${PF_FACTS.foundedYear}, is recognised as a Historic Brand of National Interest, and has grown into a group of over 2,400 people serving more than 100 countries. Its regulators, safety valves, meters and volume correctors cover the natural gas chain, helping keep pressure steady, usage measurable and supply protected, with work already under way on hydrogen and biomethane.`,
     tagIcon: "gauge",
     tag: "Regulation & metering",
     links: [

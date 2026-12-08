@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
-import { BRAND, BRAND_COUNT, PF_FACTS, SERVICE_LINES, REPRESENTED_BRAND_LIST, type BrandId } from "@/lib/site";
+import { BRAND, BRAND_COUNT, PF_FACTS, SERVICE_LINES, AUTHORISED_BRAND_LIST, REPRESENTED_BRAND_LIST, type BrandId } from "@/lib/site";
 import { PRODUCTS } from "@/lib/products";
 import { aboutPageSchema, organizationSchema } from "@/lib/schema";
 import { Icon } from "@/components/icons";
@@ -26,7 +26,7 @@ import FaqAccordion from "@/components/FaqAccordion";
        people, awards, client counts or testimonials are invented in their place.
    --------------------------------------------------------------------------- */
 
-const ABOUT_DESCRIPTION = `Gastech Combustions designs and manufactures gas trains in Pune and is an authorised reseller of ${REPRESENTED_BRAND_LIST}. Meet the team and see how we work.`;
+const ABOUT_DESCRIPTION = `Gastech Combustions designs and manufactures gas trains in Pune and is an authorised reseller of ${AUTHORISED_BRAND_LIST}. Meet the team and see how we work.`;
 
 export const metadata = buildMetadata({
   title: "About Gastech Combustions | Gas Train Manufacturer, Pune",
@@ -205,7 +205,7 @@ const STEPS = [
 const FAQS = [
   {
     q: "Who is Gastech Combustions?",
-    a: `Gastech Combustions Pvt Ltd is a Pune-based supplier and integrator of industrial combustion, gas regulation, metering and gas-safety systems. We build gas trains, including trains for dual-fuel genset kits, and we represent ${REPRESENTED_BRAND_LIST}.`,
+    a: `Gastech Combustions Pvt Ltd is an India-based manufacturer, importer and exporter of industrial combustion, gas regulation, metering and gas-safety systems. We build gas trains, including trains for dual-fuel genset kits, and we represent ${REPRESENTED_BRAND_LIST}.`,
   },
   {
     q: "What do you need from us to size a gas train?",
@@ -241,7 +241,7 @@ export default function AboutUsPage() {
             <span className="line">About{" "}</span>
             <span className="line"><em>Gastech Combustions</em></span>
           </>}
-          lede={<>Gastech Combustions Pvt Ltd is a Pune-based supplier and integrator of industrial combustion, gas regulation, metering and gas-safety systems. We engineer and manufacture our own gas trains, represent reputed global brands, and support the equipment from the first enquiry through years of service.</>}
+          lede={<>Gastech Combustions Pvt Ltd is an India-based manufacturer, importer and exporter of industrial combustion, gas regulation, metering and gas-safety systems. We engineer and manufacture our own gas trains, are backed by the global brands we represent, and support the equipment from the first enquiry through years of service.</>}
           primary={<Link className="btn btn--primary fx-magnetic" href="/services/">Our services <Icon name="arrow" /></Link>}
           center
         />
@@ -314,7 +314,7 @@ export default function AboutUsPage() {
             <SectionHead
               eyebrow="Brands"
               title={<>The brands behind <u>our systems.</u></>}
-              sub={`Authorised reseller of ${REPRESENTED_BRAND_LIST}, and the maker of Gastech gas trains.`}
+              sub={`Authorised reseller of ${AUTHORISED_BRAND_LIST}, and the maker of Gastech gas trains.`}
             />
             <div className="var-grid var-grid--5" data-stagger>
               {BRAND_ORDER.map((id) => {

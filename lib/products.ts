@@ -398,7 +398,7 @@ const ALL_PRODUCTS: Product[] = [
     brandline: [BRAND.gastech.name, "Gas Systems"],
     brandIds: ["gastech"],
     h1: "Gas Trains: Custom, Skid-Mounted, Application-Specific",
-    metaTitle: "Gas Train Manufacturer in Pune, India | Gastech",
+    metaTitle: "Leading Gas Train Manufacturer in India | Gastech",
     metaDescription:
       "Gastech Combustions designs and manufactures custom skid-mounted gas trains for burners, boilers and furnaces in Pune. Regulators, SSOV, filters, meters.",
     lead: "Engineered and manufactured for safe, reliable and precise control of fuel-gas supply to industrial burners and combustion systems. Each train is configured to your duty and supplied as a complete skid-mounted assembly.",
@@ -561,10 +561,10 @@ const ALL_BRAND_PAGES: Product[] = [
     brandline: [BRAND.electrogas.name, "Gas Valves"],
     brandIds: ["electrogas"],
     h1: "Electrogas in India: Gas Valves Supplied by Gastech",
-    metaTitle: "Electrogas Distributor in India: Gas Valves | Gastech",
+    metaTitle: "Electrogas Gas Valves in India | Gastech",
     metaDescription:
-      "Gastech Combustions is the authorised Electrogas distributor in India: solenoid, motorised, butterfly and port valves, selected, supplied and installed from Pune.",
-    lead: "Gastech Combustions is the authorised distributor of Electrogas in India. We select its solenoid, motorised, butterfly and port valves to your duty, supply them on their own or built into a Gastech gas train, and install and commission them.",
+      "Gastech Combustions is an Electrogas reseller in India: solenoid, motorised, butterfly and port valves, selected, supplied and installed from Pune.",
+    lead: "Gastech Combustions is a reseller of Electrogas in India. We select its solenoid, motorised, butterfly and port valves to your duty, supply them on their own or built into a Gastech gas train, and install and commission them.",
     specs: [
       { value: String(VALVE_TYPES.length), label: "Valve types" },
       { value: "Pune", label: "Supplied from" },
@@ -583,7 +583,7 @@ const ALL_BRAND_PAGES: Product[] = [
     specEyebrow: "Working with Gastech",
     specTitle: "From selection to commissioning.",
     specRows: [
-      { k: "Distributor", v: "Gastech Combustions, Pune: authorised distributor of Electrogas" },
+      { k: "Supplied by", v: "Gastech Combustions, India" },
       { k: "Selection basis", v: "Gas type, line size, pressure, safety requirements and applicable standards" },
       { k: "Supply form", v: "Individual valves, or built into a Gastech skid-mounted gas train" },
       { k: "Support", v: "Installation, commissioning and annual maintenance by our own team" },
@@ -591,7 +591,7 @@ const ALL_BRAND_PAGES: Product[] = [
     ],
     related: ["valves", "gas-trains", "pressure-regulators", "safety-valves"],
     faq: [
-      { q: "Is Gastech an authorised Electrogas distributor?", a: "Yes. Gastech Combustions is the authorised distributor of Electrogas in India, based in Pune." },
+      { q: "Is Gastech an Electrogas reseller?", a: "Yes. Gastech Combustions is a reseller of Electrogas valves in India." },
       { q: "Which Electrogas valves can you supply?", a: "Solenoid, motorised, butterfly and port valves for gas lines." },
       { q: "Do you install the valves?", a: "Yes. Our own team installs and commissions them, on their own or as part of a gas train we build." },
     ],

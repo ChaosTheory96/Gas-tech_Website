@@ -5,7 +5,7 @@
    --------------------------------------------------------------------------- */
 
 /* Brand registry. Insertion order IS the site-wide brand order (client
-   direction, 2026-11): Pietro Fiorentini, Electrogas, Gastech, Riello, Gasvigil.
+   direction, 2026-11): Pietro Fiorentini, Electrogas, Gasvigil, Gastech, Riello.
    Every list, count and comparison on the site derives from this one object. */
 /* emblem: the file carries no readable wordmark, so the name is printed beside it. */
 export type BrandLogo = { src: string; width: number; height: number; emblem?: boolean };
@@ -19,9 +19,9 @@ type BrandDef = { name: string; role: "represented" | "own"; logo: BrandLogo | n
 export const BRAND = {
   pf: { name: "Pietro Fiorentini", role: "represented", logo: { src: "/images/brands/pietro-fiorentini.png", width: 251, height: 100 } },
   electrogas: { name: "Electrogas", role: "represented", logo: null },
+  gasvigil: { name: "Gasvigil", role: "represented", logo: { src: "/images/brands/gasvigil.png", width: 57, height: 96, emblem: true } },
   gastech: { name: "Gastech", role: "own", logo: { src: "/assets/gc-logo.svg", width: 1542, height: 1542, emblem: true } },
   riello: { name: "Riello", role: "represented", logo: { src: "/images/brands/riello-logo.png", width: 207, height: 101 } },
-  gasvigil: { name: "Gasvigil", role: "represented", logo: { src: "/images/brands/gasvigil.png", width: 57, height: 96, emblem: true } },
 } as const satisfies Record<string, BrandDef>;
 
 export type BrandId = keyof typeof BRAND;
@@ -34,6 +34,9 @@ export const REPRESENTED_BRAND_NAMES = REPRESENTED_BRAND_IDS.map((id) => BRAND[i
 export const REPRESENTED_BRAND_COUNT = REPRESENTED_BRAND_NAMES.length;
 /* "Pietro Fiorentini, Electrogas, Riello and Gasvigil" */
 export const REPRESENTED_BRAND_LIST = new Intl.ListFormat("en-GB", { style: "long", type: "conjunction" }).format(REPRESENTED_BRAND_NAMES);
+
+/* Electrogas is dealt in, not authorised (client, 2026-12). */
+export const AUTHORISED_BRAND_LIST = new Intl.ListFormat("en-GB", { style: "long", type: "conjunction" }).format(REPRESENTED_BRAND_NAMES.filter((n) => n !== BRAND.electrogas.name));
 
 /* Pietro Fiorentini facts, stated once and imported wherever they appear. */
 export const PF_FACTS = {

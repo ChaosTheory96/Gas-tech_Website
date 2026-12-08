@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
-import { SITE, BRAND, PF_FACTS, SERVICE_LINES, REPRESENTED_BRAND_LIST, type BrandId } from "@/lib/site";
+import { SITE, BRAND, PF_FACTS, SERVICE_LINES, AUTHORISED_BRAND_LIST, REPRESENTED_BRAND_LIST, type BrandId } from "@/lib/site";
 import { getProduct } from "@/lib/products";
 import { siteGraph, breadcrumbSchema } from "@/lib/schema";
 import { Icon } from "@/components/icons";
@@ -13,9 +13,9 @@ import { GasTrain } from "@/components/gas-train/GasTrain";
 import { EnquiryButton } from "@/components/enquiry";
 
 export const metadata = buildMetadata({
-  title: "Gas Trains, Pietro Fiorentini & Riello Burners | Gastech",
+  title: "Leading Gas Train Manufacturer in India | Gastech",
   description:
-    `Pune gas train maker and authorised reseller of ${REPRESENTED_BRAND_LIST}: regulators, valves, burners, meters, leak detection.`,
+    `Indian gas train maker and authorised reseller of ${AUTHORISED_BRAND_LIST}: regulators, valves, burners, meters, leak detection.`,
   path: "/",
   image: "/assets/og-image.png",
   keywords: [
@@ -47,15 +47,21 @@ const slide = (c: (typeof CAPABILITIES)[number], short: string, brand: string, i
   ({ short, brand, title: c.title, desc: c.desc, specs: c.specs, href: c.href, alt: c.alt, img: `${CUT}/${img}`, plate });
 const PF_BRAND = `${BRAND.pf.name} · Gastech`;
 const SPOTLIGHT: SpotlightItem[] = [
-  slide(REGULATION, "Regulation", PF_BRAND, "cat-reflux-819.webp", true),
-  slide(METERING, "Metering", PF_BRAND, "cat-turbine-meters.webp", true),
-  slide(TRAINS, "Gas trains", "Gastech", "train-compact-monoblock.webp"),
   {
-    short: "Valves", brand: BRAND.electrogas.name, title: "Valves & Actuation",
-    desc: `${BRAND.electrogas.name} solenoid, motorised, butterfly and port valves for gas lines, specified with regulation and burners on a Gastech gas train.`,
-    specs: ["Solenoid", "Motorised", "Butterfly", "Port"], href: toRoute("valves"),
-    types: ["Solenoid valves", "Motorised valves", "Butterfly valves", "Port valves"],
+    short: "Pietro Fiorentini", brand: BRAND.pf.name, title: "Why Pietro Fiorentini",
+    desc: "An Italian name in natural gas since 1940, trusted in more than 100 countries. Engineered for steady pressure, clear measurement and safe supply, with an eye on hydrogen and biomethane.",
+    specs: ["Since 1940", "100+ countries", "2,400+ people", "Hydrogen ready"], href: "/brands/#pf",
+    alt: "Pietro Fiorentini gas pressure regulator", img: `${CUT}/cat-staflux-187.webp`, plate: true,
   },
+  slide(TRAINS, "Gas trains", "Gastech", "train-compact-monoblock.webp"),
+  slide(REGULATION, "Regulation", PF_BRAND, "cat-reflux-819.webp", true),
+  {
+    short: "Valves", brand: BRAND.electrogas.name, title: "Butterfly Valves & More",
+    desc: `${BRAND.electrogas.name} butterfly, solenoid, motorised and port valves for gas lines, specified with regulation and burners on a Gastech gas train.`,
+    specs: ["Butterfly", "Solenoid", "Motorised", "Port"], href: toRoute("valves"),
+    types: ["Butterfly valves", "Solenoid valves", "Motorised valves", "Port valves"],
+  },
+  slide(METERING, "Metering", PF_BRAND, "cat-turbine-meters.webp", true),
   slide(GAS_BURNERS, "Gas burners", BRAND.riello.name, "burner-gas-burner-modulating.webp"),
   slide(OIL_BURNERS, "Oil burners", BRAND.riello.name, "burner-light-oil-burner-02-stage.webp"),
   slide(LEAK, "Leak detection", BRAND.gasvigil.name, "cat-gv-108-gas-detector.webp"),
@@ -63,11 +69,11 @@ const SPOTLIGHT: SpotlightItem[] = [
 
 /* One entry per brand, in registry order. Names and roles come from lib/site.ts. */
 const BRAND_CARDS = [
-  { id: "pf", img: `${IMG}/brochure/PF_APERFLUX101.png`, alt: "Pietro Fiorentini gas equipment", desc: `Founded in ${PF_FACTS.foundedCity} in ${PF_FACTS.foundedYear}, with ${PF_FACTS.yearsProse} across the natural gas supply chain: regulators, safety valves, flow meters and EVC.` },
+  { id: "pf", img: `${IMG}/brochure/PF_APERFLUX101.png`, alt: "Pietro Fiorentini gas equipment", desc: `Italian gas expertise since ${PF_FACTS.foundedYear}, trusted in more than 100 countries: regulators, safety valves, flow meters and EVC, built for steady and safe supply.` },
   { id: "electrogas", img: null, alt: "", desc: "Solenoid, motorised, butterfly and port valves." },
-  { id: "gastech", img: `${IMG}/gas-train/textile-stenter.jpg`, alt: "Gastech gas train for a textile stenter", desc: "Our own complete gas handling systems and gas trains, engineered in Pune." },
-  { id: "riello", img: `${IMG}/brochure/burners/gas-01.jpeg`, alt: "Riello burners", desc: "Industrial burners for gas, light oil and dual fuel." },
   { id: "gasvigil", img: `${IMG}/Gasvigil/GV%20108%20Gas%20Detector.jpg`, alt: "Gasvigil leak detection", desc: "Gas leak detection and automatic shutoff safety systems." },
+  { id: "gastech", img: `${IMG}/gas-train/textile-stenter.jpg`, alt: "Gastech gas train for a textile stenter", desc: "Our own complete gas handling systems and gas trains, engineered in India." },
+  { id: "riello", img: `${IMG}/brochure/burners/gas-01.jpeg`, alt: "Riello burners", desc: "Industrial burners for gas, light oil and dual fuel." },
 ] satisfies { id: BrandId; img: string | null; alt: string; desc: string }[];
 
 /* Retired by sheet-conformance decision (Phase 2, row P01): the home graph is
@@ -91,8 +97,8 @@ export default function HomePage() {
           <div className="wrap">
             <header className="sec-head sec-head--dark">
               <p className="eyebrow eyebrow--light">01 / Capabilities</p>
-              <h2 id="cap-h" data-reveal>Combustion and gas safety. <u>From brands we represent.</u></h2>
-              <p className="sub" data-reveal>Gas trains, gas regulation and metering, burners and leak detection, with hydrogen solutions, supplied and serviced by Gastech.</p>
+              <h2 id="cap-h" data-reveal>Pietro Fiorentini inside. <u>Gas systems built around it.</u></h2>
+              <p className="sub" data-reveal>Italian engineering since 1940, used in more than 100 countries, brought into Gastech gas trains and regulating stations.</p>
             </header>
           </div>
           <CapabilitySpotlight items={SPOTLIGHT} />
@@ -108,7 +114,7 @@ export default function HomePage() {
         {/* BRANDS */}
         <section className="sec" id="industries" aria-labelledby="ind-h">
           <div className="wrap">
-            <SectionHead eyebrow="02 / Our brands" title={<>Global brands, <u>supplied and serviced in Pune.</u></>} sub="We supply, install and support equipment from the manufacturers we represent, alongside our own gas trains." />
+            <SectionHead eyebrow="02 / Our brands" title={<>Global brands, <u>supplied and serviced in India.</u></>} sub="We supply, install and support equipment from the manufacturers we represent, alongside our own gas trains." />
             <div className="ind-grid" data-stagger>
               {BRAND_CARDS.map((b, i) => {
                 const def = BRAND[b.id];
