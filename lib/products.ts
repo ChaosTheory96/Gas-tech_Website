@@ -409,6 +409,11 @@ const ALL_PRODUCTS: Product[] = [
       { value: "Tested", label: "Before handover" },
     ],
     slides: [
+      { cap: "Gas train skid with inlet ball valve, gas filter and pressure regulator", src: `${IMG}/gas-train/gt-skid-labelled.jpg`, alt: "Gastech gas train skid with inlet ball valve, gas filter, pressure regulator and gauges on yellow pipework" },
+      { cap: "Long-run gas train skid with filter, regulator and solenoid valve", src: `${IMG}/gas-train/gt-skid-long.jpg`, alt: "Gastech gas train with ball valves, filter, regulator, gauge and solenoid valve on yellow pipework" },
+      { cap: "Gas train skid with control cabinet", src: `${IMG}/gas-train/gt-skid-cabinet.jpg`, alt: "Gastech gas train on a grey frame with filter, regulator, solenoid valve and control cabinet" },
+      { cap: "Gas train skid with solenoid valve and gauges", src: `${IMG}/gas-train/gt-skid-solenoid.jpg`, alt: "Gastech gas train with ball valve, filter, regulator, gauges and solenoid valve" },
+      { cap: "Flow meter bypass skid on a painted frame", src: `${IMG}/gas-train/gt-workshop-bypass.jpg`, alt: "Gastech flow meter bypass skid with yellow pipework and a display, on a white frame in the workshop" },
       { cap: "Compact gas train for monoblock and package burners", src: `${IMG}/gas-train/compact-monoblock.jpg`, alt: "Gastech compact gas train: ball valve, filter, regulator and gauges on yellow pipework" },
       { cap: "Customised gas train for monoblock burners", src: `${IMG}/gas-train/customized-monoblock.jpg`, alt: "Gastech customised gas train with regulators and gauges on a skid" },
       { cap: "Gas train for a textile stenter machine", src: `${IMG}/gas-train/textile-stenter.jpg`, alt: "Gastech gas train on a tubular frame for a textile stenter machine" },

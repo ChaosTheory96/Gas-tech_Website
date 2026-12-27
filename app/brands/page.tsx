@@ -61,8 +61,8 @@ const CARDS: Record<BrandId, BrandCard> = {
     ],
   },
   gastech: {
-    img: `${IMG}/gas-train/compact-monoblock.jpg`,
-    alt: "Gastech compact gas train with filter, regulator and gauges",
+    img: `${IMG}/gas-train/gt-workshop-skid.jpg`,
+    alt: "Gastech gas train skid with yellow pipework, regulators and gauges in the workshop",
     desc: "Gas trains engineered and manufactured in Pune as complete skid-mounted assemblies: customised, reliable, safe and application-specific, assembled and tested by us before handover.",
     tagIcon: "manifold",
     tag: "Turnkey systems",

@@ -4,6 +4,10 @@ const CUTOUTS: Record<string, string> = {
   "/images/Gasvigil/GV%20108%20Panel.jpg": "/images/cutouts/cat-gv-108-panel.webp",
   "/images/Gasvigil/Stand%20Alone.png": "/images/Gasvigil/Stand%20Alone.png",
   "/images/Gasvigil/Untitled%20design%20(1).png": "/images/Gasvigil/Untitled%20design%20(1).png",
+  "/images/gas-train/gt-skid-cabinet.jpg": "/images/cutouts/train-gt-skid-cabinet.webp",
+  "/images/gas-train/gt-skid-labelled.jpg": "/images/cutouts/train-gt-skid-labelled.webp",
+  "/images/gas-train/gt-skid-long.jpg": "/images/cutouts/train-gt-skid-long.webp",
+  "/images/gas-train/gt-skid-solenoid.jpg": "/images/cutouts/train-gt-skid-solenoid.webp",
   "/images/IM-TM%20turbine.jpg": "/images/cutouts/cat-im-tm-turbine.webp",
   "/images/PF/Aperflux%20851.jpg": "/images/cutouts/cat-aperflux-851.webp",
   "/images/PF/Staflux%20187.jpg": "/images/cutouts/cat-staflux-187.webp",
@@ -32,7 +36,12 @@ const CUTOUTS: Record<string, string> = {
 };
 
 /* Site photographs with a real setting: they fill the stage instead of floating on it. */
-const PHOTOS = new Set(["/images/gas-train/steel-plant.jpg"]);
+const PHOTOS = new Set([
+  "/images/gas-train/steel-plant.jpg",
+  "/images/gas-train/gt-workshop-bypass.jpg",
+  "/images/gas-train/gt-workshop-floor.jpg",
+  "/images/gas-train/gt-workshop-skid.jpg",
+]);
 
 /** The transparent version of a product photo when there is one, and how to show it. */
 export function cutout(src: string): { src: string; kind: "cut" | "photo" | "flat" } {

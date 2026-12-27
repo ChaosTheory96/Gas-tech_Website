@@ -49,8 +49,8 @@ const WORK: Work[] = [
     href: "/gas-trains/",
     usp: true,
     red: true,
-    img: `${IMG}/gas-train/customized-monoblock.jpg`,
-    alt: "Gas train assembly engineered and manufactured by Gastech",
+    img: `${IMG}/gas-train/gt-skid-cabinet.jpg`,
+    alt: "Gas train skid engineered and manufactured by Gastech, with filter, regulator, solenoid valve and control cabinet",
     title: "We engineer and build gas trains",
     tag: "Complete gas systems",
     brand: "gastech",
@@ -264,7 +264,7 @@ export default function AboutUsPage() {
             </p>
             <figure className="statement-fig" data-reveal>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/gas-train/steel-plant.jpg" alt="Gas train engineered and assembled by Gastech for a steel plant" loading="lazy" decoding="async" />
+              <img src="/images/gas-train/gt-workshop-floor.jpg" alt="Gas train skids under assembly on the Gastech workshop floor" loading="lazy" decoding="async" />
             </figure>
           </div>
         </section>

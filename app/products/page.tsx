@@ -37,7 +37,7 @@ const GROUPS: Group[] = [
     sub: "Turnkey, skid-mounted gas supply assemblies, engineered and built in Pune.",
     grid: "pc-grid pc-grid--wide",
     cards: [
-      { slug: "gas-trains", img: `${IMG}/gas-train/compact-monoblock.jpg`, desc: "Engineered and manufactured by Gastech: complete skid-mounted trains configured to your gas type, flow, pressures and safety requirements." },
+      { slug: "gas-trains", img: `${IMG}/gas-train/gt-skid-labelled.jpg`, desc: "Engineered and manufactured by Gastech: complete skid-mounted trains configured to your gas type, flow, pressures and safety requirements." },
     ],
   },
   {
@@ -113,7 +113,7 @@ export default function ProductsPage() {
           aside={
             <Link className="pa-feature" href={gasTrains?.route ?? "/gas-trains/"}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${IMG}/gas-train/steel-plant.jpg`} alt="Gastech gas train skid with yellow pipework, regulators and control cabinet" loading="eager" decoding="async" />
+              <img src={`${IMG}/gas-train/gt-skid-cabinet.jpg`} alt="Gastech gas train skid with yellow pipework, regulators and control cabinet" loading="eager" decoding="async" />
               <span className="pa-feature-body">
                 <b>Gas Trains</b>
                 <span>Customised, reliable, safe and application-specific, built in Pune.</span>

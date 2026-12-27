@@ -110,7 +110,7 @@ export function HomeHero() {
     <section ref={rootRef} className="home-hero" aria-labelledby="hero-h">
       <div className="hh-bg" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img ref={photoRef} className="hh-photo" src="/images/gas-train/steel-plant.jpg" alt="" loading="eager" decoding="async" />
+        <img ref={photoRef} className="hh-photo" src="/images/gas-train/gt-workshop-floor.jpg" alt="" loading="eager" decoding="async" />
         <span className="hh-shade" />
       </div>
 

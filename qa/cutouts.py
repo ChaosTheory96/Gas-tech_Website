@@ -129,6 +129,11 @@ fg = keep_large(ndimage.binary_opening(~np.isin(labels, border[border > 0])), 0.
 soft = cv2.GaussianBlur((fg * 255).astype(np.uint8), (3, 3), 0)
 save(source, "burner-gas-burner", cv2.cvtColor(rgba[:, :, :3], cv2.COLOR_RGB2BGR), soft)
 
+# Gastech workshop skids: cut out offline with qa/cutouts_workshop.py (neural mask), registered here so a re-run keeps them.
+for name in ["gt-skid-cabinet", "gt-skid-labelled", "gt-skid-long", "gt-skid-solenoid"]:
+    if os.path.exists(OUT + "train-" + name + ".webp"):
+        manifest["gas-train/" + name + ".jpg"] = "cutouts/train-" + name + ".webp"
+
 # Already transparent: shown like a cut-out, no processing needed.
 for source in ["Gasvigil/Stand Alone.png", "Gasvigil/Untitled design (1).png"]:
     manifest[source] = urllib.parse.quote(source, safe="/()")
@@ -143,7 +148,7 @@ lines += [
     "};",
     "",
     "/* Site photographs with a real setting: they fill the stage instead of floating on it. */",
-    'const PHOTOS = new Set(["/images/gas-train/steel-plant.jpg"]);',
+    'const PHOTOS = new Set([\n  "/images/gas-train/steel-plant.jpg",\n  "/images/gas-train/gt-workshop-bypass.jpg",\n  "/images/gas-train/gt-workshop-floor.jpg",\n  "/images/gas-train/gt-workshop-skid.jpg",\n]);',
     "",
     "/** The transparent version of a product photo when there is one, and how to show it. */",
     'export function cutout(src: string): { src: string; kind: "cut" | "photo" | "flat" } {',

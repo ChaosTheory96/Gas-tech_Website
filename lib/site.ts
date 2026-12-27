@@ -132,7 +132,7 @@ export const NAV: NavItem[] = [
     label: "Products",
     feature: {
       href: "/gas-trains/",
-      img: "/images/gas-train/steel-plant.jpg",
+      img: "/images/gas-train/gt-skid-cabinet.jpg",
       imgAlt: "Gastech gas train on a grey skid with yellow pipework, regulators and a control cabinet",
       title: "Gas Trains",
       sub: "Customised, reliable, safe and application-specific. Complete skid-mounted gas trains engineered and built in Pune.",

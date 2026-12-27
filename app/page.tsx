@@ -53,7 +53,7 @@ const SPOTLIGHT: SpotlightItem[] = [
     specs: ["Since 1940", "100+ countries", "2,400+ people", "Hydrogen ready"], href: "/brands/#pf",
     alt: "Pietro Fiorentini gas pressure regulator", img: `${CUT}/cat-staflux-187.webp`, plate: true,
   },
-  slide(TRAINS, "Gas trains", "Gastech", "train-compact-monoblock.webp"),
+  slide(TRAINS, "Gas trains", "Gastech", "train-gt-skid-labelled.webp"),
   slide(REGULATION, "Regulation", PF_BRAND, "cat-reflux-819.webp", true),
   {
     short: "Valves", brand: BRAND.electrogas.name, title: "Butterfly Valves & More",
@@ -72,7 +72,7 @@ const BRAND_CARDS = [
   { id: "pf", img: `${IMG}/brochure/PF_APERFLUX101.png`, alt: "Pietro Fiorentini gas equipment", desc: `Italian gas expertise since ${PF_FACTS.foundedYear}, trusted in more than 100 countries: regulators, safety valves, flow meters and EVC, built for steady and safe supply.` },
   { id: "electrogas", img: null, alt: "", desc: "Solenoid, motorised, butterfly and port valves." },
   { id: "gasvigil", img: `${IMG}/Gasvigil/GV%20108%20Gas%20Detector.jpg`, alt: "Gasvigil leak detection", desc: "Gas leak detection and automatic shutoff safety systems." },
-  { id: "gastech", img: `${IMG}/gas-train/textile-stenter.jpg`, alt: "Gastech gas train for a textile stenter", desc: "Our own complete gas handling systems and gas trains, engineered in India." },
+  { id: "gastech", img: `${IMG}/gas-train/gt-workshop-skid.jpg`, alt: "Gastech gas train skid with yellow pipework, regulators and gauges in the workshop", desc: "Our own complete gas handling systems and gas trains, engineered in India." },
   { id: "riello", img: `${IMG}/brochure/burners/gas-01.jpeg`, alt: "Riello burners", desc: "Industrial burners for gas, light oil and dual fuel." },
 ] satisfies { id: BrandId; img: string | null; alt: string; desc: string }[];
 
