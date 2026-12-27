@@ -122,7 +122,7 @@ export function HomeHero() {
           <span className="line"><em>flow regulation.</em></span>
         </h1>
         <p className="hh-lede" data-reveal>
-          Powered by Pietro Fiorentini, Italian gas technology trusted in more than 100 countries. Gastech builds pre-assembled, pre-tested, customised gas trains and pressure regulating stations in India, with Electrogas valves, Riello burners and Gasvigil leak detection.
+          Powered by Pietro Fiorentini, Italian gas technology present in more than 100 countries. Gastech builds pre-assembled, pre-tested, customised gas trains and pressure regulating stations in India, with Electrogas valves, Riello burners and Gasvigil leak detection.
         </p>
         <div className="hh-cta" data-reveal>
           <Link className="btn btn--primary fx-magnetic" href="/products/">View products <Icon name="arrow" /></Link>

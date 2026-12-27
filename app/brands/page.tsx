@@ -10,13 +10,13 @@ import { EnquiryButton } from "@/components/enquiry";
 import { PageHero } from "@/components/PageHero";
 import { BrandBento } from "@/components/BrandLockup";
 
-const BRANDS_DESCRIPTION = `Gastech Combustions is an authorised reseller of ${AUTHORISED_BRAND_LIST}, and builds its own gas trains in Pune. See each range.`;
+const BRANDS_DESCRIPTION = `Gastech Combustions is an authorised reseller of ${AUTHORISED_BRAND_LIST}, and builds its own gas trains in India. See each range.`;
 
 export const metadata = buildMetadata({
   title: `Our Brands: ${REPRESENTED_BRAND_NAMES.join(", ")}`,
   description: BRANDS_DESCRIPTION,
   path: "/brands/",
-  keywords: ["Riello distributor Pune", "Pietro Fiorentini India", "Gasvigil dealer", "industrial burner brands", "gas safety brands"],
+  keywords: ["Riello burners India", "Pietro Fiorentini India", "Gasvigil gas detection India", "industrial burner brands", "gas safety brands"],
 });
 
 const IMG = "/images";  // self-hosted copy of the catalogue images
@@ -40,7 +40,7 @@ const CARDS: Record<BrandId, BrandCard> = {
   pf: {
     img: `${IMG}/brochure/PF_APERFLUX101.png`,
     alt: "Pietro Fiorentini gas regulator",
-    desc: `Why engineers look for this name: it began in ${PF_FACTS.foundedCity} in ${PF_FACTS.foundedYear}, is recognised as a Historic Brand of National Interest, and has grown into a group of over 2,400 people serving more than 100 countries. Its regulators, safety valves, meters and volume correctors cover the natural gas chain, helping keep pressure steady, usage measurable and supply protected, with work already under way on hydrogen and biomethane.`,
+    desc: `Why engineers look for this name: it began in ${PF_FACTS.foundedCity} in ${PF_FACTS.foundedYear}, is recognised as a Historic Brand of National Interest, and has grown into a group of over 2,400 people with a commercial presence in more than 100 countries. Its regulators, safety valves, meters and volume correctors cover the natural gas chain, helping keep pressure steady, usage measurable and supply protected, with work already under way on hydrogen and biomethane.`,
     tagIcon: "gauge",
     tag: "Regulation & metering",
     links: [
@@ -63,7 +63,7 @@ const CARDS: Record<BrandId, BrandCard> = {
   gastech: {
     img: `${IMG}/gas-train/gt-workshop-skid.jpg`,
     alt: "Gastech gas train skid with yellow pipework, regulators and gauges in the workshop",
-    desc: "Gas trains engineered and manufactured in Pune as complete skid-mounted assemblies: customised, reliable, safe and application-specific, assembled and tested by us before handover.",
+    desc: "Gas trains engineered and manufactured in India as complete skid-mounted assemblies: customised, reliable, safe and application-specific, assembled and tested by us before handover.",
     tagIcon: "manifold",
     tag: "Turnkey systems",
     links: [{ href: toRoute("gas-trains"), label: "Gas trains" }],
@@ -120,7 +120,7 @@ export default function BrandsPage() {
             <span className="line">Brands{" "}</span>
             <span className="line"><em>We Represent</em></span>
           </>}
-          lede={<>Gastech Combustions is the Pune-based representative for world-class combustion and gas-safety manufacturers. We supply, size, install and service their equipment, and put the right brand and model against your duty.</>}
+          lede={<>Gastech Combustions represents world-class combustion and gas-safety manufacturers in India. We supply, size, install and service their equipment, and put the right brand and model against your duty.</>}
           primary={<EnquiryButton className="btn btn--primary" type="technical" product="Brand enquiry" icon="chat">Talk to a brand specialist</EnquiryButton>}
           asideBare
           aside={<BrandBento ids={BRAND_IDS} label="Brands in the Gastech range" />}

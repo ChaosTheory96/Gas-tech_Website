@@ -12,7 +12,7 @@ export const metadata = buildMetadata({
   title: "Industrial Burners, Gas Regulation & Gas Safety | Gastech",
   description: `Browse Gastech Combustions products: gas trains, regulation, metering, valves, burners and leak detection. Brands: ${REPRESENTED_BRAND_LIST}.`,
   path: "/products/",
-  keywords: ["industrial burners", "gas regulators", "flow meters", "gas trains", "gas valves", "gas leak detection", "Pune"],
+  keywords: ["industrial burners", "gas regulators", "flow meters", "gas trains", "gas valves", "gas leak detection", "India"],
 });
 
 const IMG = "/images";  // self-hosted copy of the catalogue images
@@ -34,7 +34,7 @@ const GROUPS: Group[] = [
     id: "gas-trains",
     eyebrow: "Gastech",
     title: "Complete gas trains.",
-    sub: "Turnkey, skid-mounted gas supply assemblies, engineered and built in Pune.",
+    sub: "Turnkey, skid-mounted gas supply assemblies, engineered and built in India.",
     grid: "pc-grid pc-grid--wide",
     cards: [
       { slug: "gas-trains", img: `${IMG}/gas-train/gt-skid-labelled.jpg`, desc: "Engineered and manufactured by Gastech: complete skid-mounted trains configured to your gas type, flow, pressures and safety requirements." },
@@ -116,7 +116,7 @@ export default function ProductsPage() {
               <img src={`${IMG}/gas-train/gt-skid-cabinet.jpg`} alt="Gastech gas train skid with yellow pipework, regulators and control cabinet" loading="eager" decoding="async" />
               <span className="pa-feature-body">
                 <b>Gas Trains</b>
-                <span>Customised, reliable, safe and application-specific, built in Pune.</span>
+                <span>Customised, reliable, safe and application-specific, built in India.</span>
                 <span className="pa-feature-cta">Explore gas trains <Icon name="arrow" /></span>
               </span>
             </Link>

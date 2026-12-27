@@ -17,7 +17,7 @@ const WAYPOINTS = [
   { href: "/products/", num: "01", label: "Products", sub: "Burners, regulation, metering and gas safety" },
   { href: "/services/", num: "02", label: "Services", sub: "Consultancy, installation and annual maintenance" },
   { href: "/brands/", num: "03", label: "Brands", sub: REPRESENTED_BRAND_LIST },
-  { href: "/contact-us/", num: "04", label: "Contact", sub: "Talk to an engineer in Pune" },
+  { href: "/contact-us/", num: "04", label: "Contact", sub: "Talk to an engineer" },
 ];
 
 export default function NotFound() {

@@ -65,12 +65,12 @@ export const SITE = {
   tagline:
     "Industrial combustion, gas regulation, metering and gas-safety systems.",
   description:
-    "Gastech Combustions Pvt Ltd engineers gas trains and supplies industrial burners, gas regulation, metering and leak-detection systems in Pune.",
+    "Gastech Combustions Pvt Ltd engineers gas trains and supplies industrial burners, gas regulation, metering and leak-detection systems in India.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://gastechcombustions.in",
   themeColor: "#D42E22",
   backgroundColor: "#FFFFFF",
   locale: "en_IN",
-  foundedNote: "Pune-based supplier and integrator of combustion and gas-safety systems.",
+  foundedNote: "India-based gas train manufacturer and integrator of combustion and gas-safety systems.",
   contact: {
     salesEmail: "sales@gastechcombustions.in",
     technicalEmail: "technical@gastechcombustions.in",
@@ -135,7 +135,7 @@ export const NAV: NavItem[] = [
       img: "/images/gas-train/gt-skid-cabinet.jpg",
       imgAlt: "Gastech gas train on a grey skid with yellow pipework, regulators and a control cabinet",
       title: "Gas Trains",
-      sub: "Customised, reliable, safe and application-specific. Complete skid-mounted gas trains engineered and built in Pune.",
+      sub: "Customised, reliable, safe and application-specific. Complete skid-mounted gas trains engineered and built in India.",
       cta: "Explore gas trains",
     },
     groups: [

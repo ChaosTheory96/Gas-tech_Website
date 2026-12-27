@@ -19,7 +19,7 @@ export const metadata = buildMetadata({
   path: "/",
   image: "/assets/og-image.png",
   keywords: [
-    "industrial burners Pune", "Riello gas burners", "Pietro Fiorentini gas regulators",
+    "industrial burners India", "Riello gas burners", "Pietro Fiorentini gas regulators",
     "gas metering station", "gas leak detection India", "gas train skid", "hydrogen ready gas systems",
   ],
 });
@@ -49,7 +49,7 @@ const PF_BRAND = `${BRAND.pf.name} · Gastech`;
 const SPOTLIGHT: SpotlightItem[] = [
   {
     short: "Pietro Fiorentini", brand: BRAND.pf.name, title: "Why Pietro Fiorentini",
-    desc: "An Italian name in natural gas since 1940, trusted in more than 100 countries. Engineered for steady pressure, clear measurement and safe supply, with an eye on hydrogen and biomethane.",
+    desc: "An Italian name in natural gas since 1940, present in more than 100 countries. Engineered for steady pressure, clear measurement and safe supply, with an eye on hydrogen and biomethane.",
     specs: ["Since 1940", "100+ countries", "2,400+ people", "Hydrogen ready"], href: "/brands/#pf",
     alt: "Pietro Fiorentini gas pressure regulator", img: `${CUT}/cat-staflux-187.webp`, plate: true,
   },
@@ -69,7 +69,7 @@ const SPOTLIGHT: SpotlightItem[] = [
 
 /* One entry per brand, in registry order. Names and roles come from lib/site.ts. */
 const BRAND_CARDS = [
-  { id: "pf", img: `${IMG}/brochure/PF_APERFLUX101.png`, alt: "Pietro Fiorentini gas equipment", desc: `Italian gas expertise since ${PF_FACTS.foundedYear}, trusted in more than 100 countries: regulators, safety valves, flow meters and EVC, built for steady and safe supply.` },
+  { id: "pf", img: `${IMG}/brochure/PF_APERFLUX101.png`, alt: "Pietro Fiorentini gas equipment", desc: `Italian gas expertise since ${PF_FACTS.foundedYear}, present in more than 100 countries: regulators, safety valves, flow meters and EVC, built for steady and safe supply.` },
   { id: "electrogas", img: null, alt: "", desc: "Solenoid, motorised, butterfly and port valves." },
   { id: "gasvigil", img: `${IMG}/Gasvigil/GV%20108%20Gas%20Detector.jpg`, alt: "Gasvigil leak detection", desc: "Gas leak detection and automatic shutoff safety systems." },
   { id: "gastech", img: `${IMG}/gas-train/gt-workshop-skid.jpg`, alt: "Gastech gas train skid with yellow pipework, regulators and gauges in the workshop", desc: "Our own complete gas handling systems and gas trains, engineered in India." },
@@ -98,7 +98,7 @@ export default function HomePage() {
             <header className="sec-head sec-head--dark">
               <p className="eyebrow eyebrow--light">01 / Capabilities</p>
               <h2 id="cap-h" data-reveal>Pietro Fiorentini inside. <u>Gas systems built around it.</u></h2>
-              <p className="sub" data-reveal>Italian engineering since 1940, used in more than 100 countries, brought into Gastech gas trains and regulating stations.</p>
+              <p className="sub" data-reveal>Italian engineering since 1940, present in more than 100 countries, brought into Gastech gas trains and regulating stations.</p>
             </header>
           </div>
           <CapabilitySpotlight items={SPOTLIGHT} />

@@ -43,7 +43,7 @@ export function productMetadata(p: Product) {
     description: p.metaDescription,
     path: p.route,
     image: p.slides[0]?.src ?? "/assets/gc-logo-flat.png",
-    keywords: [p.brand, p.navLabel, p.h1, "Gastech Combustions", "Pune"],
+    keywords: [p.brand, p.navLabel, p.h1, "Gastech Combustions", "India"],
   });
 }
 

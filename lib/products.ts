@@ -87,7 +87,7 @@ const ALL_PRODUCTS: Product[] = [
     h1: "Industrial Gas Burners",
     metaTitle: "Industrial Gas Burners: One, Two Stage, Modulating",
     metaDescription:
-      "Riello gas burners: one stage 11-220 kW, two stage 130-3,200 kW, progressive 45-2,290 kW and modulating 130-4,885 kW. Pune supplier with AMC.",
+      "Riello gas burners: one stage 11-220 kW, two stage 130-3,200 kW, progressive 45-2,290 kW and modulating 130-4,885 kW. Supplied across India with AMC.",
     lead: "One-stage, two-stage, two-stage progressive and modulating gas burners fired on natural gas or LPG. Gastech supplies, sizes and services Riello gas burners for steam, hot-water and diathermic oil boilers.",
     specs: [
       { value: "11 to 4885 kW", label: "Output range" },
@@ -135,7 +135,7 @@ const ALL_PRODUCTS: Product[] = [
     h1: "Industrial Light Oil Burners",
     metaTitle: "Industrial Light Oil Burners | Gastech",
     metaDescription:
-      "Light oil burners from 14 kW to 5,340 kW for boilers and furnaces. Riello distributor in Pune with installation and AMC.",
+      "Light oil burners from 14 kW to 5,340 kW for boilers and furnaces. Riello burners supplied across India with installation and AMC.",
     lead: "One-stage, two-stage, three-stage and modulating light oil burners fired on gasoil or kerosene. Gastech supplies, sizes and services Riello light oil burners for steam, hot-water and process boilers across heating duty.",
     specs: [
       { value: "14 to 5340 kW", label: "Output range" },
@@ -182,7 +182,7 @@ const ALL_PRODUCTS: Product[] = [
     h1: "Dual-Fuel Burners",
     metaTitle: "Dual-Fuel Burners: Gas and Oil | Gastech Combustions",
     metaDescription:
-      "Riello dual fuel burners: two stage 163-1,395 kW and modulating 407-5,000 kW. Switch between gas and oil. Supply and AMC from Gastech in Pune.",
+      "Riello dual fuel burners: two stage 163-1,395 kW and modulating 407-5,000 kW. Switch between gas and oil. Supply and AMC from Gastech across India.",
     lead: "Burners that run on gas, on light oil, or on both, so a fuel supply interruption does not stop your process. Gastech supplies, sizes and services Riello dual fuel burners for boilers and heating duty where fuel flexibility and continuity matter.",
     specs: [
       { value: "163 to 5000 kW", label: "Output range" },
@@ -372,9 +372,9 @@ const ALL_PRODUCTS: Product[] = [
       headers: ["Parameter", "Slam Shut Off", "Relief Valves", "Governors"],
       rows: [
         ["Function", "Rapid gas isolation on failure", "Overpressure protection", "Downstream pressure control"],
-        ["Design pressure", "Up to 250 bar", "Up to 102 bar", "Up to 1 bar (350 mbar)"],
-        ["Nominal size DN", 'Up to 12"', '1"F x 1"F connections', '1/2" to 4"'],
-        ["Key range", "ANSI 150/300/600 ASME B16.5, PN 16 EN 1092", "Who 15 to 7000 mbar; overpressure 500 / 1000 / 10000 mbar", "Min diff 2.5 / 20 mbar; Wd -5 to 300 mbar"],
+        ["Design pressure", "Up to 250 bar", "Up to 102 bar", "Up to 1 bar"],
+        ["Nominal size DN", 'Up to 12"', '1" up to 8"', '1/2" to 4"'],
+        ["Key range", "ANSI 150/300/600 ASME B16.5, PN 16 EN 1092", "Who 15 to 7000 mbar; overpressure 500 / 1000 / 10000 mbar", "Min diff 2.5 / 20 mbar; Wd 5 to 300 mbar"],
         ["Standards", "End-to-end EN 334, EN 14382", "Accuracy class AG 2.5, 5, 10", "Direct operated"],
         ["Design temp", "-20 °C to +60 °C", "-20 °C to +60 °C", "Ambient gas service"],
       ],
@@ -393,14 +393,14 @@ const ALL_PRODUCTS: Product[] = [
     slug: "gas-trains",
     route: "/gas-trains/",
     navLabel: "Gas Trains",
-    card: { tag: "Turnkey systems", line: "Skid-mounted trains configured to your duty.", fact: "Built in Pune" },
+    card: { tag: "Turnkey systems", line: "Skid-mounted trains configured to your duty.", fact: "Built in India" },
     brand: BRAND.gastech.name,
     brandline: [BRAND.gastech.name, "Gas Systems"],
     brandIds: ["gastech"],
     h1: "Gas Trains: Custom, Skid-Mounted, Application-Specific",
     metaTitle: "Leading Gas Train Manufacturer in India | Gastech",
     metaDescription:
-      "Gastech Combustions designs and manufactures custom skid-mounted gas trains for burners, boilers and furnaces in Pune. Regulators, SSOV, filters, meters.",
+      "Gastech Combustions designs and manufactures custom skid-mounted gas trains for burners, boilers and furnaces in India. Regulators, SSOV, filters, meters.",
     lead: "Engineered and manufactured for safe, reliable and precise control of fuel-gas supply to industrial burners and combustion systems. Each train is configured to your duty and supplied as a complete skid-mounted assembly.",
     specs: [
       { value: "Skid-mounted", label: "Complete assembly" },
@@ -568,11 +568,11 @@ const ALL_BRAND_PAGES: Product[] = [
     h1: "Electrogas in India: Gas Valves Supplied by Gastech",
     metaTitle: "Electrogas Gas Valves in India | Gastech",
     metaDescription:
-      "Gastech Combustions is an Electrogas reseller in India: solenoid, motorised, butterfly and port valves, selected, supplied and installed from Pune.",
+      "Gastech Combustions is an Electrogas reseller in India: solenoid, motorised, butterfly and port valves, selected, supplied and installed across India.",
     lead: "Gastech Combustions is a reseller of Electrogas in India. We select its solenoid, motorised, butterfly and port valves to your duty, supply them on their own or built into a Gastech gas train, and install and commission them.",
     specs: [
       { value: String(VALVE_TYPES.length), label: "Valve types" },
-      { value: "Pune", label: "Supplied from" },
+      { value: "India", label: "Supplied across" },
       { value: "Skid-ready", label: "Built into gas trains" },
       { value: "On site", label: "Installed & commissioned" },
     ],

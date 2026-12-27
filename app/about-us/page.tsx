@@ -26,15 +26,15 @@ import FaqAccordion from "@/components/FaqAccordion";
        people, awards, client counts or testimonials are invented in their place.
    --------------------------------------------------------------------------- */
 
-const ABOUT_DESCRIPTION = `Gastech Combustions designs and manufactures gas trains in Pune and is an authorised reseller of ${AUTHORISED_BRAND_LIST}. Meet the team and see how we work.`;
+const ABOUT_DESCRIPTION = `Gastech Combustions designs and manufactures gas trains in India and is an authorised reseller of ${AUTHORISED_BRAND_LIST}. Meet the team and see how we work.`;
 
 export const metadata = buildMetadata({
-  title: "About Gastech Combustions | Gas Train Manufacturer, Pune",
+  title: "About Gastech Combustions | Gas Train Manufacturer, India",
   description: ABOUT_DESCRIPTION,
   path: "/about-us/",
   keywords: [
     "gas train manufacturer pune", "gastech combustions", "industrial burners supplier pune",
-    "riello burner dealer", "pietro Fiorentini authorised", "gas leak detection india",
+    "riello burners india", "pietro Fiorentini india", "gas leak detection india",
   ],
 });
 
@@ -163,7 +163,7 @@ const BRAND_CARDS: Record<BrandId, { k: string; points: string[]; href: string; 
   gastech: {
     k: "Gas trains",
     points: [
-      "Gas trains engineered and manufactured in Pune as complete skid-mounted assemblies, configured to your gas type, flow and pressures.",
+      "Gas trains engineered and manufactured in India as complete skid-mounted assemblies, configured to your gas type, flow and pressures.",
       "Modulating actuators for 90-degree butterfly valves and dampers, DN50 to DN450.",
     ],
     href: "/gas-trains/",
