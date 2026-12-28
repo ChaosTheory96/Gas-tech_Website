@@ -103,8 +103,11 @@ u{text-decoration:none;color:inherit;background-image:linear-gradient(var(--bran
 .has-mega.is-open .mega{opacity:1;visibility:visible;transform:none}
 .mega-inner{display:grid;grid-template-columns:1.15fr repeat(3,1fr);gap:clamp(16px,1.6vw,28px);width:100%;max-width:min(1560px,100%);margin-inline:auto;padding:clamp(20px,2.2vw,32px);background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:var(--r-card);box-shadow:var(--depth-3)}
 .mega-feature{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:var(--sp-4);min-height:300px;padding:clamp(20px,2vw,28px);border-radius:var(--r-lg);background:var(--text-default);color:var(--on-dark);border:1px solid var(--border-subtle);transition:transform var(--dur-hover) var(--ease-out)}
-.mf-photo{position:absolute;inset:0;z-index:var(--z-under);width:100%;height:100%;object-fit:cover;pointer-events:none}
-.mega-feature::after{content:"";position:absolute;inset:0;z-index:var(--z-under);pointer-events:none;background:linear-gradient(180deg,transparent 0%,transparent 18%,color-mix(in srgb,var(--text-default) 62%,transparent) 52%,color-mix(in srgb,var(--text-default) 92%,transparent) 100%)}
+.mf-art{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;color:var(--on-dark);pointer-events:none}
+.mf-art svg{display:block;width:100%;max-width:340px;height:auto;max-height:150px}
+.mf-art .gta-pipe{stroke:var(--brand);stroke-width:7;stroke-linecap:butt}
+.mf-art .gta-part{fill:var(--text-default);stroke:var(--on-dark)}
+.mf-art .gta-frame{stroke:var(--on-dark-mute)}
 .mf-body{display:flex;flex-direction:column;gap:var(--sp-2)}
 .mega-feature:hover{transform:translateY(var(--lift-hover))}
 .mf-title{font-size:var(--fs-fluid-h2);font-weight:var(--fw-bold);letter-spacing:var(--tracking-tight);line-height:1.05}
@@ -137,6 +140,7 @@ u{text-decoration:none;color:inherit;background-image:linear-gradient(var(--bran
   .has-mega.is-open .mega{max-height:1600px}
   .mega-inner{grid-template-columns:1fr;gap:8px;padding:10px 4px 6px;background:transparent;border:0;box-shadow:none;border-radius:0}
   .mega-feature{min-height:0;margin:var(--sp-2) 10px}
+  .mf-art svg{max-height:84px}
   .mf-sub{display:none}
   .mega-h{padding:12px 10px 6px}
   .mega-card:hover{transform:none}

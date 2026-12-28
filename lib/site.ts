@@ -118,8 +118,6 @@ export type NavItem =
 
 export type NavFeature = {
   href: string;
-  img: string;
-  imgAlt: string;
   title: string;
   sub: string;
   cta: string;
@@ -132,8 +130,6 @@ export const NAV: NavItem[] = [
     label: "Products",
     feature: {
       href: "/gas-trains/",
-      img: "/images/gas-train/gt-skid-cabinet.jpg",
-      imgAlt: "Gastech gas train on a grey skid with yellow pipework, regulators and a control cabinet",
       title: "Gas Trains",
       sub: "Customised, reliable, safe and application-specific. Complete skid-mounted gas trains engineered and built in India.",
       cta: "Explore gas trains",
@@ -142,6 +138,7 @@ export const NAV: NavItem[] = [
       {
         heading: "Gas systems",
         items: [
+          { href: "/gas-trains/", label: "Gas Trains", sub: `${BRAND.gastech.name} · Skid-mounted`, icon: "skid" },
           { href: "/products/gas-regulation/pressure-regulators/", label: "Gas Pressure Regulators", sub: BRAND.pf.name, icon: "gauge" },
           { href: "/products/gas-measurement/flow-meters/", label: "Flow Meters", sub: BRAND.pf.name, icon: "flow" },
           { href: "/products/gas-regulation/safety-valves/", label: "Safety Valves", sub: BRAND.pf.name, icon: "shield" },

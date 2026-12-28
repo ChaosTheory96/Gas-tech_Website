@@ -12,6 +12,7 @@ import { useEffect, useRef, useState } from "react";
 import { NAV, type NavItem } from "@/lib/site";
 import { PRODUCTS } from "@/lib/products";
 import { Icon } from "./icons";
+import GasTrainArt from "./GasTrainArt";
 import { useEnquiry } from "./enquiry";
 
 /* usePathname() returns the served URL, trailing slash included, so every
@@ -280,9 +281,8 @@ function MegaItem({
       <div className="mega" id="mega-products">
         <div className="mega-inner">
           <Link className="mega-feature" href={item.feature.href}>
-            {/* Decorative photo under a bottom scrim (see .mf-photo); lazy so the menu stays instant. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="mf-photo" src={item.feature.img} alt="" aria-hidden="true" loading="lazy" decoding="async" draggable={false} />
+            {/* Line-art gas train on the plain dark tile: the text below always sits on a solid surface. */}
+            <span className="mf-art"><GasTrainArt /></span>
             <span className="mf-body">
               <span className="mf-title">{item.feature.title}</span>
               <span className="mf-sub">{item.feature.sub}</span>
