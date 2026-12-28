@@ -216,6 +216,7 @@ html.gt-lock body,html.modal-lock body{overflow:clip}
 .ind-card.usp-pf,.ind-card.usp-gt{background:var(--surface-shade),var(--plate);border-color:var(--brand);color:var(--brand-fg)}
 .ind-card.usp-pf:hover,.ind-card.usp-gt:hover{border-color:var(--brand)}
 .ind-card.usp-pf .ind-media::after,.ind-card.usp-gt .ind-media::after{background:linear-gradient(180deg,transparent 30%,color-mix(in srgb,var(--brand) 86%,transparent) 74%,var(--brand))}
+.ind-card.usp-pf .ind-media:has(img[src*="/images/cutouts/"])::after{background:linear-gradient(180deg,transparent 60%,color-mix(in srgb,var(--brand) 86%,transparent) 82%,var(--brand))}
 .ind-card.usp-pf .ind-num,.ind-card.usp-gt .ind-num{color:var(--brand-fg)}
 .ind-card.usp-pf h3,.ind-card.usp-gt h3,.fac-item.usp-pf h3,.fac-item.usp-gt h3{text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:3px;text-underline-offset:.18em;text-decoration-skip-ink:none}
 .fac-item.usp-pf .fac-body,.fac-item.usp-gt .fac-body{padding:clamp(20px,2.4vw,32px);border-radius:var(--r-card);background:var(--surface-shade),var(--plate);color:var(--brand-fg)}

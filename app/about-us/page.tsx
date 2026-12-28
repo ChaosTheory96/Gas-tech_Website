@@ -58,7 +58,7 @@ const WORK: Work[] = [
   },
   {
     href: "/products/burners/gas-burners/",
-    img: `${IMG}/brochure/burners/gas-02.jpeg`,
+    img: `${IMG}/cutouts/riello-gas-two-stage.webp`,
     alt: "Riello gas burner",
     title: "We size and supply burners",
     tag: "Gas, oil and dual fuel",
@@ -68,7 +68,7 @@ const WORK: Work[] = [
   {
     href: "/products/gas-regulation/pressure-regulators/",
     usp: true,
-    img: `${IMG}/brochure/PF_APERFLUX101.png`,
+    img: `${IMG}/cutouts/pf-aperflux-101.webp`,
     alt: "Pietro Fiorentini APERFLUX pressure regulator",
     title: "We regulate the pressure",
     tag: "Regulation",
@@ -77,7 +77,7 @@ const WORK: Work[] = [
   },
   {
     href: "/products/gas-measurement/flow-meters/",
-    img: `${IMG}/IM-TM%20turbine.jpg`,
+    img: `${IMG}/cutouts/pf-im-tm.webp`,
     alt: "Gas turbine meter with electronic volume correction",
     title: "We measure the gas",
     tag: "Metering and EVC",

@@ -38,7 +38,7 @@ type BrandCard = {
    Gastech, Riello, Gasvigil). Names come from lib/site.ts. */
 const CARDS: Record<BrandId, BrandCard> = {
   pf: {
-    img: `${IMG}/brochure/PF_APERFLUX101.png`,
+    img: `${IMG}/cutouts/pf-aperflux-101.webp`,
     alt: "Pietro Fiorentini gas regulator",
     desc: `Why engineers look for this name: it began in ${PF_FACTS.foundedCity} in ${PF_FACTS.foundedYear}, is recognised as a Historic Brand of National Interest, and has grown into a group of over 2,400 people with a commercial presence in more than 100 countries. Its regulators, safety valves, meters and volume correctors cover the natural gas chain, helping keep pressure steady, usage measurable and supply protected, with work already under way on hydrogen and biomethane.`,
     tagIcon: "gauge",
@@ -50,8 +50,8 @@ const CARDS: Record<BrandId, BrandCard> = {
     ],
   },
   electrogas: {
-    img: null,
-    alt: "",
+    img: `${IMG}/cutouts/eg-butterfly-vf.webp`,
+    alt: "Electrogas butterfly valves",
     desc: "Valves for gas lines: motorised, butterfly and port valves, specified together with the regulation and burners on your gas train.",
     tagIcon: "manifold",
     tag: "Valves & actuation",
@@ -69,7 +69,7 @@ const CARDS: Record<BrandId, BrandCard> = {
     links: [{ href: toRoute("gas-trains"), label: "Gas trains" }],
   },
   riello: {
-    img: `${IMG}/brochure/burners/light-oil-01.jpeg`,
+    img: `${IMG}/cutouts/riello-oil-three-stage.webp`,
     alt: "Riello industrial burner",
     desc: "Italian industrial burners for natural gas, LPG, light oil and dual-fuel duty, from one-stage to fully modulating, sized to your boiler or process.",
     tagIcon: "flame",
@@ -81,7 +81,7 @@ const CARDS: Record<BrandId, BrandCard> = {
     ],
   },
   gasvigil: {
-    img: `${IMG}/Gasvigil/GV%20108%20Gas%20Detector.jpg`,
+    img: `${IMG}/cutouts/cat-gv-108-gas-detector.webp`,
     alt: "Gasvigil gas leak detector",
     desc: "Continuous gas-leak detection and automatic shutoff: fixed, panelled, stand-alone and portable systems that protect people and plant, with alarm and interlock outputs into your control scheme.",
     tagIcon: "shield",

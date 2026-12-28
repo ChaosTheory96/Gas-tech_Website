@@ -27,9 +27,9 @@ const MEDIA = ".fac-media, .svc-media, .statement-fig, .map-frame";
    showing their edges; alternate reverses every other element. */
 const LAYERS: { sel: string; depth: number; scale?: number; alternate?: boolean }[] = [
   { sel: ".statement .statement-fig img", depth: 64, scale: 1.2 },
-  { sel: ".fac-media img", depth: 48, scale: 1.16 },
+  { sel: '.fac-media img:not([src*="/images/cutouts/"])', depth: 48, scale: 1.16 },
   { sel: ".svc-media img", depth: 48, scale: 1.16 },
-  { sel: ".ind-media img", depth: 30, scale: 1.14 },
+  { sel: '.ind-media img:not([src*="/images/cutouts/"])', depth: 30, scale: 1.14 },
   { sel: ".pa-feature img", depth: 30, scale: 1.12 },
   { sel: ".pcx .stage-img--cut", depth: 26 },
   { sel: ".pc .stage-img--cut", depth: 16 },

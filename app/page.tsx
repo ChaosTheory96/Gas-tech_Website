@@ -34,9 +34,9 @@ const CAPABILITIES = [
   { idx: "01", img: `${IMG}/gas-train/steel-plant.jpg`, alt: "Gastech gas train for a steel plant: yellow pipework, regulators and control cabinet on a skid", href: toRoute("gas-trains"), title: "Complete Gas Handling Systems", desc: "Engineered and manufactured by Gastech: complete skid-mounted gas trains with shut-off valves, filters, regulators, pressure switches and flow meters, configured to your duty.", specs: ["Customised", "Reliable & safe", "Application-specific"], flag: true },
   { idx: "02", img: `${IMG}/gas-train/compact-monoblock.jpg`, alt: "Gas regulation station: filter, regulator and gauges on a compact skid", href: toRoute("pressure-regulators"), title: "Gas Regulation Stations", desc: `${BRAND.pf.name} regulation and pressure-control stations for safe, steady supply, with hydrogen solutions.`, specs: ["Regulation & safety", "Sized to flow", "Hydrogen solutions"], brands: ["pf", "gastech"] },
   { idx: "03", img: `${IMG}/gas-train/flowmeter-bypass.jpg`, alt: "Gas metering station with flow meter and bypass", href: toRoute("flow-meters"), title: "Gas Metering & Flow Meters", desc: `${BRAND.pf.name} metering stations and flow meters with electronic volume correction for precise measurement.`, specs: ["Turbine & rotary", "Electronic correction", "Turnkey build"], brands: ["pf", "gastech"] },
-  { idx: "04", img: `${IMG}/brochure/burners/gas-01.jpeg`, alt: "Riello industrial gas burners", href: toRoute("gas-burners"), title: `${BRAND.riello.name} Gas Burners`, desc: "Industrial gas burners for boilers, ovens and process heating, sized to your duty.", specs: ["Modulating & staged", "Boiler & process heat", "Riello engineering"] },
-  { idx: "05", img: `${IMG}/brochure/burners/light-oil-02.jpeg`, alt: "Riello oil burners", href: toRoute("light-oil-burners"), title: `${BRAND.riello.name} Oil Burners`, desc: "Light oil burners delivering reliable, efficient combustion.", specs: ["Light oil", "Energy-saving", "Sized to load"] },
-  { idx: "06", img: `${IMG}/Gasvigil/Stand%20Alone.png`, alt: "Gas leak detection and shutoff", href: toRoute("gasvigil"), title: "Gas Leak Detection & Shutoff", desc: `${BRAND.gasvigil.name} leak detection with automatic shutoff to protect people and plant.`, specs: ["Continuous sensing", "Auto shutoff", "Alarm & interlock"] },
+  { idx: "04", img: `${IMG}/cutouts/riello-gas-one-stage.webp`, alt: "Riello industrial gas burners", href: toRoute("gas-burners"), title: `${BRAND.riello.name} Gas Burners`, desc: "Industrial gas burners for boilers, ovens and process heating, sized to your duty.", specs: ["Modulating & staged", "Boiler & process heat", "Riello engineering"] },
+  { idx: "05", img: `${IMG}/cutouts/riello-oil-modulating.webp`, alt: "Riello oil burners", href: toRoute("light-oil-burners"), title: `${BRAND.riello.name} Oil Burners`, desc: "Light oil burners delivering reliable, efficient combustion.", specs: ["Light oil", "Energy-saving", "Sized to load"] },
+  { idx: "06", img: `${IMG}/cutouts/gv-stand-alone.webp`, alt: "Gas leak detection and shutoff", href: toRoute("gasvigil"), title: "Gas Leak Detection & Shutoff", desc: `${BRAND.gasvigil.name} leak detection with automatic shutoff to protect people and plant.`, specs: ["Continuous sensing", "Auto shutoff", "Alarm & interlock"] },
 ] satisfies ConveyorItem[];
 
 /* Spotlight slides in brand priority: Pietro Fiorentini, Gastech, Electrogas, then the rest.
@@ -51,29 +51,29 @@ const SPOTLIGHT: SpotlightItem[] = [
     short: "Pietro Fiorentini", brand: BRAND.pf.name, title: "Why Pietro Fiorentini",
     desc: "An Italian name in natural gas since 1940, present in more than 100 countries. Engineered for steady pressure, clear measurement and safe supply, with an eye on hydrogen and biomethane.",
     specs: ["Since 1940", "100+ countries", "2,400+ people", "Hydrogen ready"], href: "/brands/#pf",
-    alt: "Pietro Fiorentini gas pressure regulator", img: `${CUT}/cat-staflux-187.webp`, plate: true,
+    alt: "Pietro Fiorentini gas pressure regulator", img: `${CUT}/pf-staflux-187.webp`, plate: true,
   },
   slide(TRAINS, "Gas trains", "Gastech", "train-gt-skid-labelled.webp"),
-  slide(REGULATION, "Regulation", PF_BRAND, "cat-reflux-819.webp", true),
+  slide(REGULATION, "Regulation", PF_BRAND, "pf-reflux-819.webp", true),
   {
     short: "Valves", brand: BRAND.electrogas.name, title: "Butterfly Valves & More",
     desc: `${BRAND.electrogas.name} butterfly, motorised and port valves for gas lines, specified with regulation and burners on a Gastech gas train.`,
     specs: ["Butterfly", "Motorised", "Port"], href: toRoute("valves"),
     types: ["Butterfly valves", "Motorised valves", "Port valves"],
   },
-  slide(METERING, "Metering", PF_BRAND, "cat-turbine-meters.webp", true),
-  slide(GAS_BURNERS, "Gas burners", BRAND.riello.name, "burner-gas-burner-modulating.webp"),
-  slide(OIL_BURNERS, "Oil burners", BRAND.riello.name, "burner-light-oil-burner-02-stage.webp"),
+  slide(METERING, "Metering", PF_BRAND, "pf-im-tm.webp", true),
+  slide(GAS_BURNERS, "Gas burners", BRAND.riello.name, "riello-gas-modulating.webp"),
+  slide(OIL_BURNERS, "Oil burners", BRAND.riello.name, "riello-oil-modulating.webp"),
   slide(LEAK, "Leak detection", BRAND.gasvigil.name, "cat-gv-108-gas-detector.webp"),
 ];
 
 /* One entry per brand, in registry order. Names and roles come from lib/site.ts. */
 const BRAND_CARDS = [
-  { id: "pf", img: `${IMG}/brochure/PF_APERFLUX101.png`, alt: "Pietro Fiorentini gas equipment", desc: `Italian gas expertise since ${PF_FACTS.foundedYear}, present in more than 100 countries: regulators, safety valves, flow meters and EVC, built for steady and safe supply.` },
-  { id: "electrogas", img: null, alt: "", desc: "Motorised, butterfly and port valves." },
-  { id: "gasvigil", img: `${IMG}/Gasvigil/GV%20108%20Gas%20Detector.jpg`, alt: "Gasvigil leak detection", desc: "Gas leak detection and automatic shutoff safety systems." },
+  { id: "pf", img: `${IMG}/cutouts/pf-aperflux-101.webp`, alt: "Pietro Fiorentini gas equipment", desc: `Italian gas expertise since ${PF_FACTS.foundedYear}, present in more than 100 countries: regulators, safety valves, flow meters and EVC, built for steady and safe supply.` },
+  { id: "electrogas", img: `${IMG}/cutouts/eg-butterfly-vf.webp`, alt: "Electrogas butterfly valve", desc: "Motorised, butterfly and port valves." },
+  { id: "gasvigil", img: `${IMG}/cutouts/cat-gv-108-gas-detector.webp`, alt: "Gasvigil leak detection", desc: "Gas leak detection and automatic shutoff safety systems." },
   { id: "gastech", img: `${IMG}/gas-train/gt-workshop-skid.jpg`, alt: "Gastech gas train skid with yellow pipework, regulators and gauges in the workshop", desc: "Our own complete gas handling systems and gas trains, engineered in India." },
-  { id: "riello", img: `${IMG}/brochure/burners/gas-01.jpeg`, alt: "Riello burners", desc: "Industrial burners for gas, light oil and dual fuel." },
+  { id: "riello", img: `${IMG}/cutouts/riello-gas-one-stage.webp`, alt: "Riello burners", desc: "Industrial burners for gas, light oil and dual fuel." },
 ] satisfies { id: BrandId; img: string | null; alt: string; desc: string }[];
 
 /* Retired by sheet-conformance decision (Phase 2, row P01): the home graph is

@@ -47,9 +47,9 @@ const GROUPS: Group[] = [
     sub: "Regulators, flow meters and safety devices for steady, measurable and protected supply.",
     grid: "pc-grid",
     cards: [
-      { slug: "pressure-regulators", img: `${IMG}/brochure/PF_APERFLUX101.png`, desc: 'High, medium and low pressure regulators and governors, DN 1/2" to 12".' },
-      { slug: "flow-meters", img: `${IMG}/IM-TM%20turbine.jpg`, desc: "RPD and turbine meters with electronic volume correction and Ex barriers." },
-      { slug: "safety-valves", img: `${IMG}/PF/gas/shut-off-valves/dilock.jpg`, desc: "Slam shut-off valves, relief valves and governors for protection trains." },
+      { slug: "pressure-regulators", img: `${IMG}/cutouts/pf-aperflux-101.webp`, desc: 'High, medium and low pressure regulators and governors, DN 1/2" to 12".' },
+      { slug: "flow-meters", img: `${IMG}/cutouts/pf-im-tm.webp`, desc: "RPD and turbine meters with electronic volume correction and Ex barriers." },
+      { slug: "safety-valves", img: `${IMG}/cutouts/pf-sbc-187.webp`, desc: "Slam shut-off valves, relief valves and governors for protection trains." },
     ],
   },
   {
@@ -59,7 +59,7 @@ const GROUPS: Group[] = [
     sub: "Valves for gas lines, and continuous gas-leak protection for people and plant.",
     grid: "pc-grid pc-grid--2",
     cards: [
-      { slug: "valves", icon: "manifold", desc: "Motorised, butterfly and port valves." },
+      { slug: "valves", img: `${IMG}/cutouts/eg-butterfly-vf.webp`, desc: "Motorised, butterfly and port valves." },
       { slug: "gasvigil", img: `${IMG}/Gasvigil/GV%20108%20Gas%20Detector.jpg`, desc: "Fixed, panelled, stand-alone and portable leak detection with auto shutoff." },
     ],
   },
@@ -70,9 +70,9 @@ const GROUPS: Group[] = [
     sub: "One-stage to modulating burners for gas, light oil and dual-fuel duty, sized to your boiler or process.",
     grid: "pc-grid",
     cards: [
-      { slug: "gas-burners", img: `${IMG}/brochure/burners/gas-02.jpeg`, desc: "Natural gas and LPG burners, 11 to 4885 kW, in four firing modes." },
-      { slug: "light-oil-burners", img: `${IMG}/brochure/burners/light-oil-01.jpeg`, desc: "Gasoil and kerosene burners, 14 to 5340 kW, one-stage to modulating." },
-      { slug: "dual-fuel-burners", img: `${IMG}/brochure/burners/dual-fuel-01.jpeg`, desc: "Gas and light-oil burners, 163 to 5000 kW, for fuel-security." },
+      { slug: "gas-burners", img: `${IMG}/cutouts/riello-gas-one-stage.webp`, desc: "Natural gas and LPG burners, 11 to 4885 kW, in four firing modes." },
+      { slug: "light-oil-burners", img: `${IMG}/cutouts/riello-oil-modulating.webp`, desc: "Gasoil and kerosene burners, 14 to 5340 kW, one-stage to modulating." },
+      { slug: "dual-fuel-burners", img: `${IMG}/cutouts/riello-dual-modulating.webp`, desc: "Gas and light-oil burners, 163 to 5000 kW, for fuel-security." },
     ],
   },
 ];
