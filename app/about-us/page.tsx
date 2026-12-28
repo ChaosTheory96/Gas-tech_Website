@@ -154,7 +154,7 @@ const BRAND_CARDS: Record<BrandId, { k: string; points: string[]; href: string; 
   electrogas: {
     k: "Valves",
     points: [
-      "Solenoid, motorised, butterfly and port valves.",
+      "Motorised, butterfly and port valves.",
       "Specified with the rest of your gas train, so valves, regulation and burners are selected together.",
     ],
     href: "/brands/electrogas/",
@@ -213,7 +213,7 @@ const FAQS = [
   },
   {
     q: "Which brands does Gastech represent?",
-    a: `Pietro Fiorentini for gas pressure regulation, safety valves and flow metering with electronic volume correction, Electrogas for solenoid, motorised, butterfly and port valves, Riello for industrial gas, oil and dual fuel burners, and Gasvigil for gas leak detection with automatic shutoff. Gastech itself builds the complete gas trains.`,
+    a: `Pietro Fiorentini for gas pressure regulation, safety valves and flow metering with electronic volume correction, Electrogas for motorised, butterfly and port valves, Riello for industrial gas, oil and dual fuel burners, and Gasvigil for gas leak detection with automatic shutoff. Gastech itself builds the complete gas trains.`,
   },
   {
     q: "Do you install and service what you supply?",

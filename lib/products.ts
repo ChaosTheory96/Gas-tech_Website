@@ -50,7 +50,7 @@ export type Product = {
   grid: 3 | 4;
   variants: Variant[];
   /** named types with no photo yet; rendered as line-art tiles */
-  types?: { id: "solenoid" | "motorised" | "butterfly" | "port"; label: string }[];
+  types?: { id: "motorised" | "butterfly" | "port"; label: string }[];
   assembly?: Variant[];
   specEyebrow: string;
   specTitle: string;
@@ -69,7 +69,6 @@ const IMG = "/images";  // self-hosted copy of the catalogue images
 
 /* The client-named Electrogas categories, shared by the valves page and the brand page. */
 const VALVE_TYPES: NonNullable<Product["types"]> = [
-  { id: "solenoid", label: "Solenoid valves" },
   { id: "motorised", label: "Motorised valves" },
   { id: "butterfly", label: "Butterfly valves" },
   { id: "port", label: "Port valves" },
@@ -412,7 +411,6 @@ const ALL_PRODUCTS: Product[] = [
       { cap: "Gas train skid with inlet ball valve, gas filter and pressure regulator", src: `${IMG}/gas-train/gt-skid-labelled.jpg`, alt: "Gastech gas train skid with inlet ball valve, gas filter, pressure regulator and gauges on yellow pipework" },
       { cap: "Long-run gas train skid with filter, regulator and solenoid valve", src: `${IMG}/gas-train/gt-skid-long.jpg`, alt: "Gastech gas train with ball valves, filter, regulator, gauge and solenoid valve on yellow pipework" },
       { cap: "Gas train skid with control cabinet", src: `${IMG}/gas-train/gt-skid-cabinet.jpg`, alt: "Gastech gas train on a grey frame with filter, regulator, solenoid valve and control cabinet" },
-      { cap: "Gas train skid with solenoid valve and gauges", src: `${IMG}/gas-train/gt-skid-solenoid.jpg`, alt: "Gastech gas train with ball valve, filter, regulator, gauges and solenoid valve" },
       { cap: "Flow meter bypass skid on a painted frame", src: `${IMG}/gas-train/gt-workshop-bypass.jpg`, alt: "Gastech flow meter bypass skid with yellow pipework and a display, on a white frame in the workshop" },
       { cap: "Compact gas train for monoblock and package burners", src: `${IMG}/gas-train/compact-monoblock.jpg`, alt: "Gastech compact gas train: ball valve, filter, regulator and gauges on yellow pipework" },
       { cap: "Customised gas train for monoblock burners", src: `${IMG}/gas-train/customized-monoblock.jpg`, alt: "Gastech customised gas train with regulators and gauges on a skid" },
@@ -452,42 +450,42 @@ const ALL_PRODUCTS: Product[] = [
     slug: "valves",
     route: "/products/valves/electrogas-valves/",
     navLabel: "Valves & Actuation",
-    card: { tag: "Valves", line: "Solenoid, motorised, butterfly and port valves.", fact: `${VALVE_TYPES.length} valve types` },
+    card: { tag: "Valves", line: "Motorised, butterfly and port valves.", fact: `${VALVE_TYPES.length} valve types` },
     brand: BRAND.electrogas.name,
     brandline: [BRAND.electrogas.name, "Gas Valves"],
     brandIds: ["electrogas"],
-    h1: "Electrogas Valves: Solenoid, Motorised, Butterfly and Port",
-    metaTitle: "Electrogas Gas Valves: Solenoid, Motorised, Butterfly | Gastech",
+    h1: "Electrogas Valves: Motorised, Butterfly and Port",
+    metaTitle: "Electrogas Gas Valves: Motorised, Butterfly, Port | Gastech",
     metaDescription:
-      "Electrogas solenoid, motorised, butterfly and port valves for gas lines, specified with regulation and burners on a Gastech gas train.",
-    lead: "Solenoid, motorised, butterfly and port valves for gas lines. Gastech specifies Electrogas valves together with the regulation, metering and burners on your gas train, so isolation and control are selected as one system.",
+      "Electrogas motorised, butterfly and port valves for gas lines, specified with regulation and burners on a Gastech gas train.",
+    lead: "Motorised, butterfly and port valves for gas lines. Gastech specifies Electrogas valves together with the regulation, metering and burners on your gas train, so isolation and control are selected as one system.",
     specs: [
-      { value: "Solenoid", label: "Valves" },
       { value: "Motorised", label: "Valves" },
       { value: "Butterfly", label: "Valves" },
       { value: "Port", label: "Valves" },
+      { value: "Skid-ready", label: "Built into gas trains" },
     ],
     slides: [
-      { cap: "Gas train with a solenoid valve", src: `${IMG}/gas-train/steel-plant.jpg`, alt: "Gastech gas train with a solenoid valve, regulators and control cabinet" },
+      { cap: "Gas train with regulators and control cabinet", src: `${IMG}/gas-train/steel-plant.jpg`, alt: "Gastech gas train with regulators and control cabinet" },
     ],
     modelEyebrow: "Valve range",
-    modelTitle: "Four valve types.",
-    modelSub: "Solenoid, motorised, butterfly and port valves.",
-    grid: 4,
+    modelTitle: "Three valve types.",
+    modelSub: "Motorised, butterfly and port valves.",
+    grid: 3,
     variants: [],
     types: VALVE_TYPES,
     specEyebrow: "Specifications",
     specTitle: "Selected to your duty.",
     specRows: [
       { k: "Brand", v: BRAND.electrogas.name },
-      { k: "Valve types", v: "Solenoid, motorised, butterfly and port valves" },
+      { k: "Valve types", v: "Motorised, butterfly and port valves" },
       { k: "Selection basis", v: "Gas type, line size, pressure, safety requirements and applicable standards" },
       { k: "Typical use", v: "Together with Pietro Fiorentini regulation, Riello burners and Gasvigil detection on a Gastech gas train" },
       { k: "Datasheets", v: "Models, sizes and ratings are confirmed per application on request" },
     ],
     related: ["gas-trains", "pressure-regulators", "safety-valves", "gas-burners"],
     faq: [
-      { q: "Which Electrogas valves do you supply?", a: "Solenoid, motorised, butterfly and port valves for gas lines." },
+      { q: "Which Electrogas valves do you supply?", a: "Motorised, butterfly and port valves for gas lines." },
       { q: "How do I choose a valve?", a: "Send us the gas type, line size, pressure and safety requirements. We specify the valve together with the rest of your gas train and send a quotation." },
       { q: "Can the valves come on a complete skid?", a: "Yes. We build them into Gastech gas trains with regulation, metering and safety devices." },
     ],
@@ -568,8 +566,8 @@ const ALL_BRAND_PAGES: Product[] = [
     h1: "Electrogas in India: Gas Valves Supplied by Gastech",
     metaTitle: "Electrogas Gas Valves in India | Gastech",
     metaDescription:
-      "Gastech Combustions is an Electrogas reseller in India: solenoid, motorised, butterfly and port valves, selected, supplied and installed across India.",
-    lead: "Gastech Combustions is a reseller of Electrogas in India. We select its solenoid, motorised, butterfly and port valves to your duty, supply them on their own or built into a Gastech gas train, and install and commission them.",
+      "Gastech Combustions is an Electrogas reseller in India: motorised, butterfly and port valves, selected, supplied and installed across India.",
+    lead: "Gastech Combustions is a reseller of Electrogas in India. We select its motorised, butterfly and port valves to your duty, supply them on their own or built into a Gastech gas train, and install and commission them.",
     specs: [
       { value: String(VALVE_TYPES.length), label: "Valve types" },
       { value: "India", label: "Supplied across" },
@@ -577,12 +575,12 @@ const ALL_BRAND_PAGES: Product[] = [
       { value: "On site", label: "Installed & commissioned" },
     ],
     slides: [
-      { cap: "Gas train with a solenoid valve", src: `${IMG}/gas-train/steel-plant.jpg`, alt: "Gastech gas train with a solenoid valve, regulators and control cabinet" },
+      { cap: "Gas train with regulators and control cabinet", src: `${IMG}/gas-train/steel-plant.jpg`, alt: "Gastech gas train with regulators and control cabinet" },
     ],
     modelEyebrow: "Valve range",
     modelTitle: "The valves we supply.",
     modelSub: "Tell us the line and the duty, and we match the valve to it.",
-    grid: 4,
+    grid: 3,
     variants: [],
     types: VALVE_TYPES,
     specEyebrow: "Working with Gastech",
@@ -597,7 +595,7 @@ const ALL_BRAND_PAGES: Product[] = [
     related: ["valves", "gas-trains", "pressure-regulators", "safety-valves"],
     faq: [
       { q: "Is Gastech an Electrogas reseller?", a: "Yes. Gastech Combustions is a reseller of Electrogas valves in India." },
-      { q: "Which Electrogas valves can you supply?", a: "Solenoid, motorised, butterfly and port valves for gas lines." },
+      { q: "Which Electrogas valves can you supply?", a: "Motorised, butterfly and port valves for gas lines." },
       { q: "Do you install the valves?", a: "Yes. Our own team installs and commissions them, on their own or as part of a gas train we build." },
     ],
   },

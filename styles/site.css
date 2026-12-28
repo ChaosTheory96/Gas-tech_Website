@@ -603,6 +603,7 @@ body:has(.gt-wipe:not([data-phase="idle"])) .cursor-smoke{z-index:var(--z-smoke-
 .p-panel--red .gt-proc .faq-body,.p-panel--red .gt-proc .faq-body *{color:color-mix(in srgb,var(--brand-fg) 92%,transparent)}
 /* type tiles (types with no photograph yet) */
 .p-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,1.8vw,24px);margin:0;padding:0;list-style:none}
+.p-tiles .p-tile:last-child:nth-child(odd){grid-column:1/-1}
 .p-tile{display:flex;flex-direction:column;gap:14px;padding:26px;border:1px solid var(--border-subtle);border-radius:var(--r-card);background:linear-gradient(180deg,var(--bg-elevated),var(--bg-surface))}
 .p-tile svg{width:64px;height:64px;color:var(--brand)}
 .p-tile-k{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted)}

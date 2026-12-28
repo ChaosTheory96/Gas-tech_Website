@@ -1,4 +1,4 @@
-"""Background removal for the client's workshop photos (the four gt-skid-* cutouts).
+"""Background removal for the client's workshop photos (the three gt-skid-* cutouts).
 
 Offline, no API: uses the ISNet general-use model through onnxruntime.
 Model (one-off download, about 170 MB, keep it outside the repo):
@@ -28,7 +28,7 @@ from scipy import ndimage
 
 MODEL, SRC, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 # photo number -> output name
-PICKS = {5: "train-gt-skid-long", 8: "train-gt-skid-solenoid", 11: "train-gt-skid-labelled", 16: "train-gt-skid-cabinet"}
+PICKS = {5: "train-gt-skid-long", 11: "train-gt-skid-labelled", 16: "train-gt-skid-cabinet"}
 
 sess = ort.InferenceSession(MODEL, providers=["CPUExecutionProvider"])
 files = sorted(glob.glob(os.path.join(SRC, "*.jpeg")), key=lambda f: f[-30:])

@@ -59,7 +59,7 @@ const GROUPS: Group[] = [
     sub: "Valves for gas lines, and continuous gas-leak protection for people and plant.",
     grid: "pc-grid pc-grid--2",
     cards: [
-      { slug: "valves", icon: "manifold", desc: "Solenoid, motorised, butterfly and port valves." },
+      { slug: "valves", icon: "manifold", desc: "Motorised, butterfly and port valves." },
       { slug: "gasvigil", img: `${IMG}/Gasvigil/GV%20108%20Gas%20Detector.jpg`, desc: "Fixed, panelled, stand-alone and portable leak detection with auto shutoff." },
     ],
   },

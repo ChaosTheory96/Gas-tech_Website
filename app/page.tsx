@@ -57,9 +57,9 @@ const SPOTLIGHT: SpotlightItem[] = [
   slide(REGULATION, "Regulation", PF_BRAND, "cat-reflux-819.webp", true),
   {
     short: "Valves", brand: BRAND.electrogas.name, title: "Butterfly Valves & More",
-    desc: `${BRAND.electrogas.name} butterfly, solenoid, motorised and port valves for gas lines, specified with regulation and burners on a Gastech gas train.`,
-    specs: ["Butterfly", "Solenoid", "Motorised", "Port"], href: toRoute("valves"),
-    types: ["Butterfly valves", "Solenoid valves", "Motorised valves", "Port valves"],
+    desc: `${BRAND.electrogas.name} butterfly, motorised and port valves for gas lines, specified with regulation and burners on a Gastech gas train.`,
+    specs: ["Butterfly", "Motorised", "Port"], href: toRoute("valves"),
+    types: ["Butterfly valves", "Motorised valves", "Port valves"],
   },
   slide(METERING, "Metering", PF_BRAND, "cat-turbine-meters.webp", true),
   slide(GAS_BURNERS, "Gas burners", BRAND.riello.name, "burner-gas-burner-modulating.webp"),
@@ -70,7 +70,7 @@ const SPOTLIGHT: SpotlightItem[] = [
 /* One entry per brand, in registry order. Names and roles come from lib/site.ts. */
 const BRAND_CARDS = [
   { id: "pf", img: `${IMG}/brochure/PF_APERFLUX101.png`, alt: "Pietro Fiorentini gas equipment", desc: `Italian gas expertise since ${PF_FACTS.foundedYear}, present in more than 100 countries: regulators, safety valves, flow meters and EVC, built for steady and safe supply.` },
-  { id: "electrogas", img: null, alt: "", desc: "Solenoid, motorised, butterfly and port valves." },
+  { id: "electrogas", img: null, alt: "", desc: "Motorised, butterfly and port valves." },
   { id: "gasvigil", img: `${IMG}/Gasvigil/GV%20108%20Gas%20Detector.jpg`, alt: "Gasvigil leak detection", desc: "Gas leak detection and automatic shutoff safety systems." },
   { id: "gastech", img: `${IMG}/gas-train/gt-workshop-skid.jpg`, alt: "Gastech gas train skid with yellow pipework, regulators and gauges in the workshop", desc: "Our own complete gas handling systems and gas trains, engineered in India." },
   { id: "riello", img: `${IMG}/brochure/burners/gas-01.jpeg`, alt: "Riello burners", desc: "Industrial burners for gas, light oil and dual fuel." },

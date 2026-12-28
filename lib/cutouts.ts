@@ -7,7 +7,6 @@ const CUTOUTS: Record<string, string> = {
   "/images/gas-train/gt-skid-cabinet.jpg": "/images/cutouts/train-gt-skid-cabinet.webp",
   "/images/gas-train/gt-skid-labelled.jpg": "/images/cutouts/train-gt-skid-labelled.webp",
   "/images/gas-train/gt-skid-long.jpg": "/images/cutouts/train-gt-skid-long.webp",
-  "/images/gas-train/gt-skid-solenoid.jpg": "/images/cutouts/train-gt-skid-solenoid.webp",
   "/images/IM-TM%20turbine.jpg": "/images/cutouts/cat-im-tm-turbine.webp",
   "/images/PF/Aperflux%20851.jpg": "/images/cutouts/cat-aperflux-851.webp",
   "/images/PF/Staflux%20187.jpg": "/images/cutouts/cat-staflux-187.webp",

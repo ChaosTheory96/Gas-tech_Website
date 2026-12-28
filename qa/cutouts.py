@@ -130,7 +130,7 @@ soft = cv2.GaussianBlur((fg * 255).astype(np.uint8), (3, 3), 0)
 save(source, "burner-gas-burner", cv2.cvtColor(rgba[:, :, :3], cv2.COLOR_RGB2BGR), soft)
 
 # Gastech workshop skids: cut out offline with qa/cutouts_workshop.py (neural mask), registered here so a re-run keeps them.
-for name in ["gt-skid-cabinet", "gt-skid-labelled", "gt-skid-long", "gt-skid-solenoid"]:
+for name in ["gt-skid-cabinet", "gt-skid-labelled", "gt-skid-long"]:
     if os.path.exists(OUT + "train-" + name + ".webp"):
         manifest["gas-train/" + name + ".jpg"] = "cutouts/train-" + name + ".webp"
 
