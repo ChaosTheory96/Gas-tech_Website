@@ -99,7 +99,6 @@ const WORK: Work[] = [
    explained with what the same brochure says we actually do about it. */
 const PRINCIPLES = [
   {
-    idx: "01",
     k: "Customised",
     title: "Built around your duty",
     points: [
@@ -108,7 +107,6 @@ const PRINCIPLES = [
     ],
   },
   {
-    idx: "02",
     k: "Reliable",
     title: "Proven before it reaches site",
     points: [
@@ -117,7 +115,6 @@ const PRINCIPLES = [
     ],
   },
   {
-    idx: "03",
     k: "Safe",
     title: "Safety is built in, not added on",
     points: [
@@ -126,7 +123,6 @@ const PRINCIPLES = [
     ],
   },
   {
-    idx: "04",
     k: "Application-specific",
     title: "The process comes first",
     points: [
@@ -249,7 +245,6 @@ export default function AboutUsPage() {
         {/* 2 / STATEMENT */}
         <section className="sec statement" id="who" aria-labelledby="who-h">
           <div className="wrap">
-            <p className="eyebrow">Who we are</p>
             <h2 id="who-h" className="statement-h" data-reveal>
               At Gastech Combustions we believe and practise one thing above all: <u>do it right first time</u>, from the enquiry stage to the fifth year of service.
             </h2>
@@ -274,7 +269,6 @@ export default function AboutUsPage() {
         <section className="sec sec--sunken" id="glance" aria-labelledby="glance-h">
           <div className="wrap">
             <SectionHead
-              eyebrow="At a glance"
               title={<>Gastech, <u>in plain numbers.</u></>}
               sub="Pietro Fiorentini's heritage, the brands we work with and the equipment we supply and service today."
             />
@@ -293,7 +287,6 @@ export default function AboutUsPage() {
         <section className="sec" id="work" aria-labelledby="work-h">
           <div className="wrap">
             <SectionHead
-              eyebrow="What we do"
               title={<>What we do, <u>done properly.</u></>}
               sub="We build the systems ourselves, supply the equipment of the brands we represent, and stay with the plant after handover."
             />
@@ -312,7 +305,6 @@ export default function AboutUsPage() {
         <section className="sec sec--sunken" id="brands" aria-labelledby="br-h">
           <div className="wrap">
             <SectionHead
-              eyebrow="Brands"
               title={<>The brands behind <u>our systems.</u></>}
               sub={`Authorised reseller of ${AUTHORISED_BRAND_LIST}, and the maker of Gastech gas trains.`}
             />
@@ -340,14 +332,12 @@ export default function AboutUsPage() {
         <section className="sec sec--tint" id="principles" aria-labelledby="pr-h">
           <div className="wrap">
             <SectionHead
-              eyebrow="How we build"
               title={<>Four commitments on <u>every gas train.</u></>}
               sub="What each one means on your project."
             />
             <div className="var-grid var-grid--4" data-stagger>
               {PRINCIPLES.map((p) => (
-                <article className="var-card" key={p.idx}>
-                  <span className="v-idx">{p.idx}</span>
+                <article className="var-card" key={p.title}>
                   <div className="v-k">{p.k}</div>
                   <h3>{p.title}</h3>
                   <ul>
@@ -363,7 +353,6 @@ export default function AboutUsPage() {
         <section className="sec" id="how" aria-labelledby="how-h">
           <div className="wrap">
             <SectionHead
-              eyebrow="How we work"
               title={<>From enquiry to <u>ongoing support.</u></>}
               sub="Here is what happens at each stage, and what you receive."
             />
@@ -385,7 +374,6 @@ export default function AboutUsPage() {
           <div className="wrap">
             <div className="p-panel p-panel--red p-panel--page">
               <SectionHead
-                eyebrow="Asked of us"
                 title={<>Questions a <u>new plant</u> usually starts with.</>}
                 sub="Short answers, in plain words."
               />
@@ -399,8 +387,6 @@ export default function AboutUsPage() {
         <section className="sec sec--dark" id="next" aria-labelledby="next-h">
           <div className="wrap">
             <SectionHead
-              light
-              eyebrow="Start a conversation"
               title={<>Tell us the fuel, the duty <u>and the site.</u></>}
               sub="An engineer will come back with the right equipment, a configuration and a quotation."
             />

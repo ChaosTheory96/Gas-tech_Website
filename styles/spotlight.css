@@ -9,7 +9,6 @@
 .gts-slide.past .gts-copy>*,.gts-slide.past .gts-visual{translate:-28px 0}
 .gts-slide.on .gts-copy>*,.gts-slide.on .gts-visual{translate:0 0}
 .gts-slide.on .gts-copy>:nth-child(n+3),.gts-slide.on .gts-visual{transition-delay:.04s}
-.gts-brand{font:600 12px var(--font-mono);letter-spacing:var(--tracking-caps);text-transform:uppercase;color:var(--brand-active)}
 .gts-copy h3{font-size:clamp(1.8rem,3.2vw,2.9rem);line-height:1.08;letter-spacing:var(--tracking-display);margin:14px 0 16px;color:inherit}
 .gts-copy .gts-desc{max-width:48ch;color:var(--text-secondary)}
 .gts .gts-copy ul{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px}
@@ -28,12 +27,11 @@
 
 /* controls sit on the red section */
 .gts-controls{display:flex;align-items:center;gap:24px;margin-top:22px;color:var(--brand-fg)}
-.gts .gts-index{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;flex:1}
+.gts .gts-index{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;flex:1}
 .gts-index button{display:block;width:100%;min-height:var(--target-min);padding:6px 0;border:0;background:none;cursor:pointer;text-align:left;font:600 11px var(--font-mono);letter-spacing:var(--tracking-label);text-transform:uppercase;color:color-mix(in srgb,var(--brand-fg) 72%,transparent)}
 .gts-index i{display:block;position:relative;height:4px;border-radius:4px;margin-bottom:9px;overflow:hidden;background:color-mix(in srgb,var(--brand-fg) 26%,transparent)}
 .gts-index i::after{content:"";position:absolute;inset:0;background:var(--brand-fg);transform-origin:left;transform:scaleX(var(--fill,0))}
 .gts-index .on button{color:var(--brand-fg)}
-.gts-count{font:500 13px var(--font-mono);white-space:nowrap}.gts-count b{font-size:17px}
 .gts-arrows{display:flex;gap:8px}
 .gts-arrows button{width:var(--target-min);height:var(--target-min);display:grid;place-items:center;border-radius:var(--r-circle);border:1px solid color-mix(in srgb,var(--brand-fg) 34%,transparent);background:none;color:inherit;cursor:pointer;transition:background var(--dur-hover),color var(--dur-hover)}
 .gts-arrows button:hover{background:var(--brand-fg);color:var(--brand-active)}

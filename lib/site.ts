@@ -49,9 +49,9 @@ export const PF_FACTS = {
 /* The three service lines, stated once. The Services page is the canonical home;
    Home and About read the count and summaries from here. */
 export const SERVICE_LINES = [
-  { num: "S / 01", icon: "chat", title: "Technical Consultancy", desc: "Sizing, layout and gas-strategy guidance from application through to commissioning." },
-  { num: "S / 02", icon: "wrench", title: "Installation & Commissioning", desc: "Expert installation, then detailed testing and calibration of every parameter, configuration and connection." },
-  { num: "S / 03", icon: "calendar", title: "Annual Maintenance Contract", desc: "Planned AMC cover so uptime is protected and surprises are engineered out." },
+  { icon: "chat", title: "Technical Consultancy", desc: "Sizing, layout and gas-strategy guidance from application through to commissioning." },
+  { icon: "wrench", title: "Installation & Commissioning", desc: "Expert installation, then detailed testing and calibration of every parameter, configuration and connection." },
+  { icon: "calendar", title: "Annual Maintenance Contract", desc: "Planned AMC cover so uptime is protected and surprises are engineered out." },
 ];
 
 /* Gastech's scope on every product, stated once and rendered by the product
@@ -113,8 +113,8 @@ export type NavChild = {
 export type NavGroup = { heading: string; items: NavChild[]; cta?: { href: string; label: string } };
 
 export type NavItem =
-  | { kind: "page"; href: string; label: string; num: string }
-  | { kind: "mega"; label: string; num: string; groups: NavGroup[]; feature: NavFeature };
+  | { kind: "page"; href: string; label: string }
+  | { kind: "mega"; label: string; groups: NavGroup[]; feature: NavFeature };
 
 export type NavFeature = {
   href: string;
@@ -126,7 +126,6 @@ export type NavFeature = {
 export const NAV: NavItem[] = [
   {
     kind: "mega",
-    num: "01",
     label: "Products",
     feature: {
       href: "/gas-trains/",
@@ -162,10 +161,10 @@ export const NAV: NavItem[] = [
       },
     ],
   },
-  { kind: "page", num: "02", href: "/brands/", label: "Brands" },
-  { kind: "page", num: "03", href: "/about-us/", label: "About Us" },
-  { kind: "page", num: "04", href: "/services/", label: "Services" },
-  { kind: "page", num: "05", href: "/contact-us/", label: "Contact" },
+  { kind: "page", href: "/brands/", label: "Brands" },
+  { kind: "page", href: "/about-us/", label: "About Us" },
+  { kind: "page", href: "/services/", label: "Services" },
+  { kind: "page", href: "/contact-us/", label: "Contact" },
 ];
 
 /* Footer columns. */

@@ -18,7 +18,7 @@ export const metadata = buildMetadata({
 const IMG = "/images";  // self-hosted copy of the catalogue images
 
 type Card = { slug: string; img?: string; desc: string; icon?: string };
-type Group = { id: string; eyebrow: string; title: string; sub: string; grid: string; cards: Card[] };
+type Group = { id: string; title: string; sub: string; grid: string; cards: Card[] };
 
 /* key points on the two highlight cards */
 const CHIPS = {
@@ -32,7 +32,6 @@ const CHIPS = {
 const GROUPS: Group[] = [
   {
     id: "gas-trains",
-    eyebrow: "Gastech",
     title: "Complete gas trains.",
     sub: "Turnkey, skid-mounted gas supply assemblies, engineered and built in India.",
     grid: "pc-grid pc-grid--wide",
@@ -42,7 +41,6 @@ const GROUPS: Group[] = [
   },
   {
     id: "fiorentini",
-    eyebrow: BRAND.pf.name,
     title: "Regulation, metering & safety.",
     sub: "Regulators, flow meters and safety devices for steady, measurable and protected supply.",
     grid: "pc-grid",
@@ -54,7 +52,6 @@ const GROUPS: Group[] = [
   },
   {
     id: "valves-detection",
-    eyebrow: `${BRAND.electrogas.name} & ${BRAND.gasvigil.name}`,
     title: "Valves & detection.",
     sub: "Valves for gas lines, and continuous gas-leak protection for people and plant.",
     grid: "pc-grid pc-grid--2",
@@ -65,7 +62,6 @@ const GROUPS: Group[] = [
   },
   {
     id: "burners",
-    eyebrow: `${BRAND.riello.name} burners`,
     title: "Burners for every fuel.",
     sub: "One-stage to modulating burners for gas, light oil and dual-fuel duty, sized to your boiler or process.",
     grid: "pc-grid",
@@ -126,7 +122,7 @@ export default function ProductsPage() {
         {GROUPS.map((g, gi) => (
           <section className={gi % 2 === 0 ? "sec sec--tint" : "sec"} id={g.id} key={g.id}>
             <div className="wrap">
-              <SectionHead eyebrow={g.eyebrow} title={g.title} sub={g.sub} />
+              <SectionHead title={g.title} sub={g.sub} />
               <div className={g.grid} data-stagger>
                 {g.cards.map((c) => {
                   const prod = getProduct(c.slug);
@@ -156,7 +152,7 @@ export default function ProductsPage() {
 
         <section className="sec sec--dark" id="enquire">
           <div className="wrap">
-            <SectionHead light eyebrow="Not sure what you need?" title="Tell us the duty, we will size it." sub="Send an enquiry for selection, sizing and a quotation across the whole range." />
+            <SectionHead title="Tell us the duty, we will size it." sub="Send an enquiry for selection, sizing and a quotation across the whole range." />
             <div className="cta-dual">
               <EnquiryButton className="btn btn--primary" type="sales" product="Product enquiry">Request a quote</EnquiryButton>
             </div>

@@ -48,21 +48,18 @@ export default function ContactPage() {
           <div className="wrap">
             <div className="cta-head">
               <div className="cta-head-copy">
-                <p className="eyebrow eyebrow--light">Write to us</p>
                 <h2 id="contact-h" data-reveal>Two inboxes, <u>one team.</u></h2>
                 <p className="sub" data-reveal>Sales for quotations, the technical desk for application advice.</p>
               </div>
             </div>
             <div className="contact-grid" data-stagger>
               <a className="contact-card" href={`mailto:${C.salesEmail}`}>
-                <span className="cc-num">01</span>
                 <span className="contact-ic"><Icon name="mail" /></span>
                 <span className="k">Sales</span>
                 <span className="v">{C.salesEmail}</span>
                 <span className="contact-go">Send email <Icon name="arrow" /></span>
               </a>
               <a className="contact-card" href={`mailto:${C.technicalEmail}`}>
-                <span className="cc-num">02</span>
                 <span className="contact-ic"><Icon name="chat" /></span>
                 <span className="k">Technical</span>
                 <span className="v">{C.technicalEmail}</span>
@@ -84,7 +81,6 @@ export default function ContactPage() {
             </div>
             <div className="map-copy">
               <SectionHead
-                eyebrow="Visit us"
                 title={<>Find our <u>corporate office.</u></>}
               />
               <address className="map-address">

@@ -96,7 +96,6 @@ export default function HomePage() {
         <section className="sec sec--dark" id="capabilities" aria-labelledby="cap-h">
           <div className="wrap">
             <header className="sec-head sec-head--dark">
-              <p className="eyebrow eyebrow--light">01 / Capabilities</p>
               <h2 id="cap-h" data-reveal>Pietro Fiorentini inside. <u>Gas systems built around it.</u></h2>
               <p className="sub" data-reveal>Italian engineering since 1940, present in more than 100 countries, brought into Gastech gas trains and regulating stations.</p>
             </header>
@@ -114,9 +113,9 @@ export default function HomePage() {
         {/* BRANDS */}
         <section className="sec" id="industries" aria-labelledby="ind-h">
           <div className="wrap">
-            <SectionHead eyebrow="02 / Our brands" title={<>Global brands, <u>supplied and serviced in India.</u></>} sub="We supply, install and support equipment from the manufacturers we represent, alongside our own gas trains." />
+            <SectionHead title={<>Global brands, <u>supplied and serviced in India.</u></>} sub="We supply, install and support equipment from the manufacturers we represent, alongside our own gas trains." />
             <div className="ind-grid" data-stagger>
-              {BRAND_CARDS.map((b, i) => {
+              {BRAND_CARDS.map((b) => {
                 const def = BRAND[b.id];
                 const mod = b.id === "pf" ? " usp-pf" : b.id === "gastech" ? " usp-gt" : "";
                 return (
@@ -126,7 +125,7 @@ export default function HomePage() {
                     ) : (
                       <div className="ind-media ind-media--plain" aria-hidden="true"><Icon name="manifold" /></div>
                     )}
-                    <div className="ind-body"><span className="ind-num">{String(i + 1).padStart(2, "0")}</span><h3>{def.name}</h3><p>{b.desc}</p><span className="ind-more">View brand <Icon name="arrow" /></span></div>
+                    <div className="ind-body"><h3>{def.name}</h3><p>{b.desc}</p><span className="ind-more">View brand <Icon name="arrow" /></span></div>
                   </Link>
                 );
               })}
@@ -140,11 +139,10 @@ export default function HomePage() {
         {/* SERVICES */}
         <section className="sec sec--sunken" id="services" aria-labelledby="svc-h">
           <div className="wrap">
-            <SectionHead eyebrow="Services" title={<>Beyond the <u>equipment.</u></>} sub="Three service lines keep your gas plant running at design performance for its whole life." />
+            <SectionHead title={<>Beyond the <u>equipment.</u></>} sub="Three service lines keep your gas plant running at design performance for its whole life." />
             <div className="svc-grid" data-stagger>
               {SERVICE_LINES.map((s) => (
-                <article className="svc" key={s.num}>
-                  <span className="svc-num">{s.num}</span>
+                <article className="svc" key={s.title}>
                   <span className="svc-ic" aria-hidden="true"><Icon name={s.icon} /></span>
                   <div className="svc-main"><h3>{s.title}</h3><p>{s.desc}</p></div>
                 </article>
@@ -158,7 +156,6 @@ export default function HomePage() {
           <div className="wrap">
             <div className="cta-head">
               <div className="cta-head-copy">
-                <p className="eyebrow eyebrow--light">Ready when you are</p>
                 <h2 id="contact-h" data-reveal>Start with the duty. <u>We will size the system.</u></h2>
                 <p className="sub" data-reveal>Send us your gas type, flow and pressure. We come back with a recommended gas train, regulator or burner and a quotation.</p>
               </div>
@@ -167,9 +164,9 @@ export default function HomePage() {
               </div>
             </div>
             <div className="contact-grid" data-stagger>
-              <a className="contact-card" href={`mailto:${SITE.contact.salesEmail}`}><span className="cc-num">01</span><span className="contact-ic"><Icon name="mail" /></span><span className="k">Sales</span><span className="v">{SITE.contact.salesEmail}</span><span className="contact-go">Send email <Icon name="arrow" /></span></a>
-              <a className="contact-card" href={`mailto:${SITE.contact.technicalEmail}`}><span className="cc-num">02</span><span className="contact-ic"><Icon name="chat" /></span><span className="k">Technical</span><span className="v">{SITE.contact.technicalEmail}</span><span className="contact-go">Send email <Icon name="arrow" /></span></a>
-              <a className="contact-card" href={SITE.contact.mapUrl} target="_blank" rel="noopener"><span className="cc-num">03</span><span className="contact-ic"><Icon name="pin" /></span><span className="k">Corporate office</span><span className="v">{SITE.contact.corporateAddress}</span><span className="contact-go">Get directions <Icon name="arrow" /></span></a>
+              <a className="contact-card" href={`mailto:${SITE.contact.salesEmail}`}><span className="contact-ic"><Icon name="mail" /></span><span className="k">Sales</span><span className="v">{SITE.contact.salesEmail}</span><span className="contact-go">Send email <Icon name="arrow" /></span></a>
+              <a className="contact-card" href={`mailto:${SITE.contact.technicalEmail}`}><span className="contact-ic"><Icon name="chat" /></span><span className="k">Technical</span><span className="v">{SITE.contact.technicalEmail}</span><span className="contact-go">Send email <Icon name="arrow" /></span></a>
+              <a className="contact-card" href={SITE.contact.mapUrl} target="_blank" rel="noopener"><span className="contact-ic"><Icon name="pin" /></span><span className="k">Corporate office</span><span className="v">{SITE.contact.corporateAddress}</span><span className="contact-go">Get directions <Icon name="arrow" /></span></a>
             </div>
           </div>
         </section>

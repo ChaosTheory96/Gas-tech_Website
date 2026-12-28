@@ -145,7 +145,7 @@ export default function ProductPage({ p }: { p: Product }) {
             {/* MODEL RANGE */}
             {p.variants.length > 0 && (
               <section className={`p-sec${panel("range")}`} id="range">
-                <SectionHead eyebrow={p.modelEyebrow} title={p.modelTitle} sub={p.modelSub} />
+                <SectionHead title={p.modelTitle} sub={p.modelSub} />
                 <div className={redStage ? "pc-grid pc-grid--wide" : "pc-grid pc-grid--2"} data-stagger>
                   {p.variants.map((v) => (
                     <ProductCard
@@ -167,8 +167,8 @@ export default function ProductPage({ p }: { p: Product }) {
             )}
             {p.types && (
               <section className={`p-sec${panel("range")}`} id="range">
-                <SectionHead eyebrow={p.modelEyebrow} title={p.modelTitle} sub={p.modelSub} />
-                <TypeTiles types={p.types} brand={p.brand} />
+                <SectionHead title={p.modelTitle} sub={p.modelSub} />
+                <TypeTiles types={p.types} />
               </section>
             )}
 
@@ -176,7 +176,6 @@ export default function ProductPage({ p }: { p: Product }) {
             {archData && archData.length >= 2 && (
               <section className={`p-sec${panel("design")}`} id="design">
                 <SectionHead
-                  eyebrow="Design pressure"
                   title={<>Three families, <u>drawn to scale.</u></>}
                   sub="Arch height is linear to the maximum design pressure of each Pietro Fiorentini regulator family."
                 />
@@ -187,7 +186,7 @@ export default function ProductPage({ p }: { p: Product }) {
             {/* ASSEMBLY (gas trains) */}
             {p.assembly && (
               <section className={`p-sec${panel("assembly")}`} id="assembly">
-                <SectionHead eyebrow="Assembly" title={<>What goes into the train.</>} sub="A complete skid-mounted assembly, incorporating the control and safety devices your application requires." />
+                <SectionHead title={<>What goes into the train.</>} sub="A complete skid-mounted assembly, incorporating the control and safety devices your application requires." />
                 <StageCards items={p.assembly} />
               </section>
             )}
@@ -195,14 +194,14 @@ export default function ProductPage({ p }: { p: Product }) {
             {/* COMPARISON TABLE */}
             {p.columns && (
               <section className={`p-sec${panel("compare")}`} id="compare">
-                <SectionHead eyebrow={p.specEyebrow} title={p.specTitle} />
+                <SectionHead title={p.specTitle} />
                 <div className="p-surface" data-reveal><SpecTable columns={p.columns} /></div>
               </section>
             )}
 
             {/* SPECIFICATIONS (key/value table) */}
             <section className={`p-sec${panel("specs")}`} id="specs">
-              <SectionHead eyebrow={p.columns ? "At a glance" : p.specEyebrow} title={p.columns ? "Selection notes." : p.specTitle} />
+              <SectionHead title={p.columns ? "Selection notes." : p.specTitle} />
               <div className="p-surface" data-reveal>
                 <KeyValueTable rows={p.specRows} />
                 <p className="p-scope"><b>Gastech scope.</b> {GASTECH_SCOPE}</p>
@@ -212,14 +211,14 @@ export default function ProductPage({ p }: { p: Product }) {
             {/* HYDROGEN (client item 4: regulation for up to 100% H2) */}
             {p.hydrogen && (
               <section className={`p-sec${panel("hydrogen") || " p-panel p-panel--tint"}`} id="hydrogen">
-                <SectionHead eyebrow={p.hydrogen.eyebrow} title={p.hydrogen.title} sub={p.hydrogen.sub} />
+                <SectionHead title={p.hydrogen.title} sub={p.hydrogen.sub} />
                 <div className="p-surface" data-reveal><KeyValueTable rows={p.hydrogen.rows} /></div>
               </section>
             )}
 
             {/* FAQ (AEO / GEO) */}
             <section className={`p-sec${panel("faq")}`} id="faq" aria-labelledby="faq-h">
-              <SectionHead eyebrow="Questions" title={<>Common questions <u>answered.</u></>} />
+              <SectionHead title={<>Common questions <u>answered.</u></>} />
               <FaqAccordion faqs={p.faq} />
             </section>
           </div>
@@ -247,7 +246,7 @@ export default function ProductPage({ p }: { p: Product }) {
         {related.length > 0 && (
           <section className="sec sec--sunken">
             <div className="wrap">
-              <SectionHead eyebrow="Explore more" title={<>Related products.</>} />
+              <SectionHead title={<>Related products.</>} />
               <div className="pc-grid pc-grid--4" data-stagger>
                 {related.map((r) => (
                   <ProductCard key={r.slug} title={r.navLabel} line={r.card.line} tag={r.card.tag} brand={r.brandIds[0]} shots={productShots(r)} red={r.slug === "gas-trains"} fact={r.card.fact} href={r.route} />

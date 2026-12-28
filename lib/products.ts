@@ -44,7 +44,6 @@ export type Product = {
   lead: string;
   specs: [Spec, Spec, Spec, Spec];
   slides: Slide[];
-  modelEyebrow: string;
   modelTitle: string;
   modelSub: string;
   grid: 3 | 4;
@@ -52,7 +51,6 @@ export type Product = {
   /** named types with no photo yet; rendered as line-art tiles */
   types?: { id: "motorised" | "butterfly" | "port"; label: string }[];
   assembly?: Variant[];
-  specEyebrow: string;
   specTitle: string;
   columns?: ColumnsTable;
   specRows: TableRow[];
@@ -62,7 +60,7 @@ export type Product = {
   /** wording after "Get the right" on the enquiry card, when the lowercased navLabel would read wrongly */
   askFor?: string;
   /** optional extra section after the specifications (e.g. hydrogen duty) */
-  hydrogen?: { eyebrow: string; title: string; sub: string; rows: TableRow[] };
+  hydrogen?: { title: string; sub: string; rows: TableRow[] };
 };
 
 const IMG = "/images";  // self-hosted copy of the catalogue images
@@ -100,7 +98,6 @@ const ALL_PRODUCTS: Product[] = [
       { cap: "Riello RS gas burner / Two-stage progressive", src: "/images/cutouts/riello-gas-progressive.webp", alt: "Riello RS two-stage progressive gas burner" },
       { cap: "Riello RS/M gas burner / Modulating", src: "/images/cutouts/riello-gas-modulating.webp", alt: "Riello RS/M modulating gas burner" },
     ],
-    modelEyebrow: "Model range",
     modelTitle: "Four firing modes, one gas fuel.",
     modelSub: "Capacities below are from the Gastech range. Every burner is matched to your boiler, output and duty.",
     grid: 4,
@@ -110,7 +107,6 @@ const ALL_PRODUCTS: Product[] = [
       { idx: "03", kicker: "Stepped", title: "Two-Stage Progressive", spec: "45 to 2290 kW", desc: "Progressive two-step control for smoother capacity modulation than simple high / low firing." },
       { idx: "04", kicker: "Continuous", title: "Modulating", spec: "130 to 4885 kW", desc: "Continuous output control for hot-water, steam and medium-temperature boilers under varying load." },
     ],
-    specEyebrow: "Specifications",
     specTitle: "Sized to your duty.",
     specRows: [
       { k: "Brand", v: BRAND.riello.name },
@@ -150,7 +146,6 @@ const ALL_PRODUCTS: Product[] = [
       { cap: "Riello Press T/G light-oil burner / Three-stage", src: "/images/cutouts/riello-oil-three-stage.webp", alt: "Riello Press T/G three-stage light-oil burner" },
       { cap: "Riello Press P/G light-oil burner / Modulating", src: "/images/cutouts/riello-oil-modulating.webp", alt: "Riello Press P/G modulating light-oil burner" },
     ],
-    modelEyebrow: "Model range",
     modelTitle: "Four firing modes, one light fuel.",
     modelSub: "Capacities below are from the Gastech light oil range. Every burner is matched to your boiler, output and duty.",
     grid: 4,
@@ -160,7 +155,6 @@ const ALL_PRODUCTS: Product[] = [
       { idx: "03", kicker: "Stepped", title: "Three-Stage", spec: "830 to 5340 kW", desc: "Three output steps give finer capacity control for larger steam and hot-water boilers." },
       { idx: "04", kicker: "Continuous", title: "Modulating", spec: "415 to 4340 kW", desc: "Continuous output control holds set temperature or pressure under varying load." },
     ],
-    specEyebrow: "Specifications",
     specTitle: "Sized to your duty.",
     specRows: [
       { k: "Brand", v: BRAND.riello.name },
@@ -197,7 +191,6 @@ const ALL_PRODUCTS: Product[] = [
       { cap: "Riello RLS dual-fuel burner / Two-stage", src: "/images/cutouts/riello-dual-two-stage.webp", alt: "Riello RLS two-stage dual-fuel burner" },
       { cap: "Riello GI/EMME dual-fuel burner / Modulating", src: "/images/cutouts/riello-dual-modulating.webp", alt: "Riello GI/EMME modulating dual-fuel burner" },
     ],
-    modelEyebrow: "Model range",
     modelTitle: "Two fuels, two control modes.",
     modelSub: "Capacities below are from the Gastech dual fuel range. Every burner is matched to your boiler, fuels and duty.",
     grid: 3,
@@ -206,7 +199,6 @@ const ALL_PRODUCTS: Product[] = [
       { idx: "02", kicker: "Continuous", title: "Modulating", spec: "407 to 5000 kW", desc: "Continuous output control holds set temperature or pressure while switching between fuels." },
       { idx: "03", kicker: "Fuel security", title: "Why dual fuel", img: "/images/gas-train/genset-dual-fuel-kit.jpg", alt: "Dual fuel gas train kit", sub: "Gas · light oil · combination", desc: "A second fuel keeps heat and steam online if the primary gas supply is cut, de-pressurised or priced out." },
     ],
-    specEyebrow: "Specifications",
     specTitle: "Sized to your duty.",
     specRows: [
       { k: "Brand", v: BRAND.riello.name },
@@ -244,7 +236,6 @@ const ALL_PRODUCTS: Product[] = [
       { cap: "DIVAL 500 / Direct-operated regulator", src: "/images/cutouts/pf-dival-500.webp", alt: "Pietro Fiorentini DIVAL 500 regulator" },
       { cap: "FE 10 / Low pressure regulator", src: "/images/cutouts/pf-fe.webp", alt: "FE 10 regulator" },
     ],
-    modelEyebrow: "Regulator families",
     modelTitle: "Three pressure classes.",
     modelSub: "Five direct-operated and pilot-operated groups.",
     grid: 3,
@@ -255,7 +246,6 @@ const ALL_PRODUCTS: Product[] = [
       { idx: "04", kicker: "Pilot operated", title: "Medium / Low Pressure - Pilot", img: "/images/cutouts/pf-aperval.webp", alt: "APERVAL regulator", spec: 'DN 1" to 4"', sub: "Up to 25 bar design pressure", desc: "Pilot-operated regulators listed for medium and low pressure.", list: ["APERVAL", "DIXI", "REVAL 182"] },
       { idx: "05", kicker: "Direct operated", title: "Low Pressure & Governors", img: "/images/cutouts/pf-fe.webp", alt: "Pietro Fiorentini FE 10 low pressure regulator", spec: 'DN 1/2" to 1"', sub: "Up to 8.6 bar design pressure", desc: "Low-pressure governors for burners, appliances and meter-set applications.", list: ["FE 10 / 25 / 50 / 100"] },
     ],
-    specEyebrow: "Specifications",
     specTitle: "Family comparison.",
     columns: {
       headers: ["Parameter", "High / Medium", "Medium / Low", "Low Pressure"],
@@ -305,7 +295,6 @@ const ALL_PRODUCTS: Product[] = [
       { cap: "Rotary gas meter", src: "/images/cutouts/pf-im-rm.webp", alt: "Pietro Fiorentini rotary gas meter" },
       { cap: "Electronic volume corrector", src: "/images/cutouts/pf-modus.webp", alt: "Pietro Fiorentini electronic volume corrector" },
     ],
-    modelEyebrow: "Meter range",
     modelTitle: "Measure, then correct.",
     modelSub: "Two meter principles cover most gas duty, with electronic volume correction turning raw flow into standard, corrected volume.",
     grid: 3,
@@ -314,7 +303,6 @@ const ALL_PRODUCTS: Product[] = [
       { idx: "02", kicker: "Turbine", title: "Turbine Meters", img: "/images/cutouts/pf-im-tm.webp", alt: "Pietro Fiorentini turbine gas meters", spec: "8 to 6500 m³/h", sub: "DN 50 to DN 300", desc: "Turbine meters in hard anodized aluminium alloy or carbon steel." },
       { idx: "03", kicker: "Correction", title: "EVC & Ex Barrier", img: "/images/cutouts/pf-modus.webp", alt: "Pietro Fiorentini electronic volume corrector", sub: "INT-S3/N · II(2)G [Ex ib Gb] IIA", desc: "Electronic volume correctors convert meter pulses with local pressure and temperature into standard volume, with intrinsically safe interfaces." },
     ],
-    specEyebrow: "Specifications",
     specTitle: "RPD vs turbine.",
     columns: {
       headers: ["Parameter", "RPD Meters", "Turbine Meters"],
@@ -365,7 +353,6 @@ const ALL_PRODUCTS: Product[] = [
       { cap: "VS/AM 58 relief valve", src: "/images/cutouts/pf-vs-am-58.webp", alt: "Pietro Fiorentini VS/AM 58 relief valve" },
       { cap: "GOVAL direct-operated governor", src: "/images/cutouts/pf-goval.webp", alt: "Pietro Fiorentini GOVAL governor" },
     ],
-    modelEyebrow: "Device range",
     modelTitle: "Three layers of protection.",
     modelSub: "Isolation, overpressure relief and pressure governing, matched to your regulation train and gas duty.",
     grid: 3,
@@ -374,7 +361,6 @@ const ALL_PRODUCTS: Product[] = [
       { idx: "02", kicker: "Relief", title: "Relief Valves", img: "/images/cutouts/pf-pvs-782.webp", alt: "Pietro Fiorentini PVS 782 relief valve", spec: "Up to 102 bar design", sub: "AG class 2.5 / 5 / 10", desc: "Vent on overpressure to hold downstream pressure within a safe band across BP, MP and TR duties." },
       { idx: "03", kicker: "Governing", title: "Direct-Operated Governors", img: "/images/cutouts/pf-goval.webp", alt: "Pietro Fiorentini GOVAL direct-operated governor", spec: 'DN 1/2" to 4"', sub: "GOVAL, STD, ZERO, RATIO", desc: "Maintain a set downstream pressure for low-pressure burners, appliances and meter-set duty." },
     ],
-    specEyebrow: "Specifications",
     specTitle: "Device comparison.",
     columns: {
       headers: ["Parameter", "Slam Shut Off", "Relief Valves", "Governors"],
@@ -427,7 +413,7 @@ const ALL_PRODUCTS: Product[] = [
       { cap: "Gas train for a steel plant", src: `${IMG}/gas-train/steel-plant.jpg`, alt: "Gastech gas train with regulators and control cabinet for a steel plant" },
       { cap: "Gas train for a dual fuel kit (genset)", src: `${IMG}/gas-train/genset-dual-fuel-kit.jpg`, alt: "Gastech gas train for a dual fuel genset kit" },
       { cap: "Flow meter with bypass assembly, EVC and ISB for RS485", src: `${IMG}/gas-train/flowmeter-bypass.jpg`, alt: "Gastech flow-meter bypass skid with control cabinet" },
-    ],    modelEyebrow: "Configuration",
+    ],
     modelTitle: "Three ways we build a train.",
     modelSub: "From a compact skid for a single burner to a full application gas supply, each train is engineered around the duty.",
     grid: 3,
@@ -442,7 +428,6 @@ const ALL_PRODUCTS: Product[] = [
       { idx: "", kicker: "Control", title: "Pressure regulators", icon: "gauge", img: "/images/cutouts/pf-fex.webp", alt: "Gas pressure regulator", desc: "Regulators that hold downstream pressure steady across the flow range." },
       { idx: "", kicker: "Monitoring", title: "Switches & meters", icon: "flow", img: "/images/cutouts/pf-im-tm.webp", alt: "Gas turbine flow meter", desc: "Pressure switches and flow meters for supervision and measurement." },
     ],
-    specEyebrow: "Specifications",
     specTitle: "Engineered around your duty.",
     specRows: [
       { k: "Supply form", v: "Complete skid-mounted assembly, engineered and manufactured by Gastech" },
@@ -479,13 +464,11 @@ const ALL_PRODUCTS: Product[] = [
       { cap: "VMH motorised valve / Safety shut-off", src: "/images/cutouts/eg-motorised-vmh.webp", alt: "Electrogas VMH motorised safety shut-off valve" },
       { cap: "LMV motorised valve / Proportional flow control", src: "/images/cutouts/eg-motorised-lmv.webp", alt: "Electrogas LMV proportional flow control valve" },
     ],
-    modelEyebrow: "Valve range",
     modelTitle: "Three valve types.",
     modelSub: "Motorised, butterfly and port valves.",
     grid: 3,
     variants: [],
     types: VALVE_TYPES,
-    specEyebrow: "Specifications",
     specTitle: "Selected to your duty.",
     specRows: [
       { k: "Brand", v: BRAND.electrogas.name },
@@ -526,7 +509,6 @@ const ALL_PRODUCTS: Product[] = [
       { cap: "Stand-alone detector unit", src: "/images/cutouts/gv-stand-alone.webp", alt: "Gasvigil stand-alone gas detector" },
       { cap: "Portable gas leak detector", src: "/images/cutouts/gv-portable-multi.webp", alt: "Gasvigil portable multi-gas detector" },
     ],
-    modelEyebrow: "System range",
     modelTitle: "Fixed, panelled and portable detection.",
     modelSub: "From a single stand-alone detector to a multi-point panel that interlocks the gas supply.",
     grid: 4,
@@ -536,7 +518,6 @@ const ALL_PRODUCTS: Product[] = [
       { idx: "03", kicker: "Self-contained", title: "Stand-Alone Unit", img: "/images/cutouts/gv-stand-alone.webp", alt: "Gasvigil stand-alone gas detector", spec: "Built-in relay", desc: "Independent detector with built-in relay for local alarm and shutoff, ideal for kitchens, boiler rooms and single-hazard points." },
       { idx: "04", kicker: "Mobile", title: "Portable Detector", img: "/images/cutouts/gv-portable-multi.webp", alt: "Gasvigil portable multi-gas detector", spec: "Handheld", desc: "Handheld leak detector for surveys, commissioning and spot checks where fixed sensing is not installed." },
     ],
-    specEyebrow: "Specifications",
     specTitle: "Sensing built for the hazard.",
     specRows: [
       { k: "Brand", v: BRAND.gasvigil.name },
@@ -590,13 +571,11 @@ const ALL_BRAND_PAGES: Product[] = [
       { cap: "VMH motorised valve / Safety shut-off", src: "/images/cutouts/eg-motorised-vmh.webp", alt: "Electrogas VMH motorised safety shut-off valve" },
       { cap: "LMV motorised valve / Proportional flow control", src: "/images/cutouts/eg-motorised-lmv.webp", alt: "Electrogas LMV proportional flow control valve" },
     ],
-    modelEyebrow: "Valve range",
     modelTitle: "The valves we supply.",
     modelSub: "Tell us the line and the duty, and we match the valve to it.",
     grid: 3,
     variants: [],
     types: VALVE_TYPES,
-    specEyebrow: "Working with Gastech",
     specTitle: "From selection to commissioning.",
     specRows: [
       { k: "Supplied by", v: "Gastech Combustions, India" },

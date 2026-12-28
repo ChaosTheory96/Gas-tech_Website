@@ -26,9 +26,6 @@ type ServiceEntry = ServiceData & {
 
 const SERVICES: ServiceEntry[] = [
   {
-    num: "01",
-    code: "ENG",
-    kicker: "Up front",
     title: "Technical Consultancy",
     lead: "Detailed understanding of your application, then appropriate selection and sizing during your procurement stage.",
     points: [
@@ -41,9 +38,6 @@ const SERVICES: ServiceEntry[] = [
     flip: false,
   },
   {
-    num: "02",
-    code: "I&C",
-    kicker: "Getting live",
     title: "Installation & Commissioning",
     lead: "Expert installation and thorough testing and calibration, from initial setup to final activation, so your system fires up and runs efficiently.",
     points: [
@@ -56,9 +50,6 @@ const SERVICES: ServiceEntry[] = [
     flip: true,
   },
   {
-    num: "03",
-    code: "AMC",
-    kicker: "Ongoing care",
     title: "Annual Maintenance Contract",
     lead: "Comprehensive support for your burners and gas systems, designed to ensure optimal performance and minimise downtime through proactive care.",
     points: [
@@ -110,7 +101,7 @@ export default function ServicesPage() {
         />
 
         {SERVICES.map((s) => (
-          <section key={s.num} className={s.tone === "sunken" ? "sec sec--sunken" : "sec"}>
+          <section key={s.title} className={s.tone === "sunken" ? "sec sec--sunken" : "sec"}>
             <div className="wrap">
               <ServiceStation data={s} flip={s.flip} />
             </div>
@@ -119,7 +110,7 @@ export default function ServicesPage() {
 
         <section className="sec sec--dark" id="enquire">
           <div className="wrap">
-            <SectionHead light eyebrow="Next step" title="Put your system in good hands." sub="Ask for an AMC, an installation and commissioning visit, or technical advice on a new application." />
+            <SectionHead title="Put your system in good hands." sub="Ask for an AMC, an installation and commissioning visit, or technical advice on a new application." />
             <div className="cta-dual">
               <EnquiryButton className="btn btn--primary" type="sales" product="Service enquiry">Request a quote</EnquiryButton>
             </div>

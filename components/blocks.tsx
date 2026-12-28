@@ -25,19 +25,14 @@ export function JsonLd({ data }: { data: unknown | unknown[] }) {
  * emphasis the design uses (passed as ReactNode).
  */
 export function SectionHead({
-  eyebrow,
   title,
   sub,
-  light = false,
 }: {
-  eyebrow?: string;
   title: ReactNode;
   sub?: ReactNode;
-  light?: boolean;
 }) {
   return (
     <header className="sec-head">
-      {eyebrow && <p className={light ? "eyebrow eyebrow--light" : "eyebrow"}>{eyebrow}</p>}
       <h2 data-reveal="mask">{title}</h2>
       {sub && <p className="sub" data-reveal>{sub}</p>}
     </header>

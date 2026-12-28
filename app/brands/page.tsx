@@ -129,7 +129,6 @@ export default function BrandsPage() {
         <section className="sec sec--sunken" id="brands" aria-labelledby="bp-h">
           <div className="wrap">
             <SectionHead
-              eyebrow="The manufacturers"
               title={<>The names behind <u>every system.</u></>}
               sub="Each brand is chosen for what it does best. We put the right one against your duty, then engineer, install and maintain it."
             />
@@ -147,7 +146,6 @@ export default function BrandsPage() {
                       ) : (
                         <Icon name={b.tagIcon} />
                       )}
-                      <span className="fac-idx">{String(i + 1).padStart(2, "0")}</span>
                     </div>
                     <div className="fac-body">
                       <h3>{name}</h3>
@@ -175,7 +173,6 @@ export default function BrandsPage() {
         <section className="sec" id="range" aria-labelledby="range-h">
           <div className="wrap">
             <SectionHead
-              eyebrow="Explore the range"
               title={<>Open a product for <u>models and specs.</u></>}
               sub="Every brand maps to a dedicated product page with capacities, sizes and configurations."
             />
@@ -193,7 +190,7 @@ export default function BrandsPage() {
 
         <section className="sec sec--dark" id="enquire">
           <div className="wrap">
-            <SectionHead light eyebrow="Next step" title="Tell us the fuel, duty and site." sub="We will put the right brand and model against your application and come back with a quotation." />
+            <SectionHead title="Tell us the fuel, duty and site." sub="We will put the right brand and model against your application and come back with a quotation." />
             <div className="cta-dual">
               <EnquiryButton className="btn btn--primary" type="sales" product="Brand enquiry">Request a quote</EnquiryButton>
             </div>

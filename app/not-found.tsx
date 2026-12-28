@@ -14,10 +14,10 @@ import { EnquiryButton } from "@/components/enquiry";
    Documented as a platform deviation in the qa dashboard, not invented around. */
 
 const WAYPOINTS = [
-  { href: "/products/", num: "01", label: "Products", sub: "Burners, regulation, metering and gas safety" },
-  { href: "/services/", num: "02", label: "Services", sub: "Consultancy, installation and annual maintenance" },
-  { href: "/brands/", num: "03", label: "Brands", sub: REPRESENTED_BRAND_LIST },
-  { href: "/contact-us/", num: "04", label: "Contact", sub: "Talk to an engineer" },
+  { href: "/products/", label: "Products", sub: "Burners, regulation, metering and gas safety" },
+  { href: "/services/", label: "Services", sub: "Consultancy, installation and annual maintenance" },
+  { href: "/brands/", label: "Brands", sub: REPRESENTED_BRAND_LIST },
+  { href: "/contact-us/", label: "Contact", sub: "Talk to an engineer" },
 ];
 
 export default function NotFound() {
@@ -25,7 +25,6 @@ export default function NotFound() {
     <main id="main">
       <section className="intro-hero">
         <div className="wrap">
-          <p className="eyebrow" data-reveal>Error 404 / Signal lost</p>
           <span className="nf-plate" aria-hidden="true">404</span>
           <h1 className="split">
             <span className="line">No flow</span>
@@ -58,13 +57,11 @@ export default function NotFound() {
       <section className="sec">
         <div className="wrap">
           <header className="sec-head">
-            <p className="eyebrow">Reroute</p>
             <h2>Live lines from here.</h2>
           </header>
           <div className="nf-grid">
             {WAYPOINTS.map((w) => (
               <Link key={w.href} className="nf-card" href={w.href}>
-                <span className="nf-num">{w.num}</span>
                 <h3>{w.label}</h3>
                 <p>{w.sub}</p>
                 <span className="nf-go">Open <Icon name="arrow" /></span>
@@ -77,7 +74,6 @@ export default function NotFound() {
       <section className="sec sec--dark" id="enquire">
         <div className="wrap">
           <header className="sec-head">
-            <p className="eyebrow eyebrow--light">Still stuck?</p>
             <h2>Tell us what you need.</h2>
             <p className="sub">Send an enquiry and an engineer will point you to the right equipment.</p>
           </header>

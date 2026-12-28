@@ -86,7 +86,7 @@ function Step({ index, stage, mini }: { index: number; stage: number; mini: Reac
   return (
     <li className={`gtx-step${index === stage ? " on" : index < stage ? " past" : ""}`}>
       <div>
-        <p className="gtx-tag">{`${String(index + 1).padStart(2, "0")} · ${s.tag}`}</p>
+        <p className="gtx-tag">{s.tag}</p>
         <h3>{s.title}</h3>
         <p className="gtx-text">{s.text}</p>
       </div>
@@ -197,7 +197,6 @@ export function GasTrain({ cta }: { cta?: ReactNode }) {
       <div ref={pin} className="gtx-pin wrap">
         <header className="gtx-head">
           <div>
-            <p className="eyebrow">Inside a gas train</p>
             <h2 id="gas-train-h">Follow the gas, <u>stage by stage.</u></h2>
           </div>
           <p className="gtx-note">Each body is cut open to show what happens to the gas. Illustrative arrangement, not to scale.</p>

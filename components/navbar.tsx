@@ -176,7 +176,6 @@ export function Navbar() {
                 href={item.href}
                 aria-current={isActive(pathname, item.href) ? "page" : undefined}
               >
-                <span className="n">{item.num}</span>
                 {item.label}
               </Link>
             ),
@@ -275,7 +274,6 @@ function MegaItem({
           else onToggle();
         }}
       >
-        <span className="n">{item.num}</span>
         {item.label} <span className="caret" aria-hidden="true" />
       </button>
       <div className="mega" id="mega-products">

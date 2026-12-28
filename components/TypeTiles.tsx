@@ -8,15 +8,14 @@ const GLYPH: Record<NonNullable<Product["types"]>[number]["id"], string> = {
   port: "M10 20h44a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V24a4 4 0 0 1 4-4zM40 32a8 8 0 1 1-16 0 8 8 0 0 1 16 0zM6 32h18M40 32h18",
 };
 
-export default function TypeTiles({ types, brand }: { types: NonNullable<Product["types"]>; brand: string }) {
+export default function TypeTiles({ types }: { types: NonNullable<Product["types"]> }) {
   return (
     <ul className="p-tiles">
-      {types.map((t, i) => (
+      {types.map((t) => (
         <li className="p-tile" key={t.id}>
           <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" aria-hidden="true" focusable="false">
             <path d={GLYPH[t.id]} />
           </svg>
-          <span className="p-tile-k">{String(i + 1).padStart(2, "0")} · {brand}</span>
           <b>{t.label}</b>
         </li>
       ))}

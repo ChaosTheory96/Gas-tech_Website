@@ -1,6 +1,5 @@
 /* ---------------------------------------------------------------------------
-   PageHero: the single hero for inner pages. One eyebrow OR a breadcrumb (never
-   both), one H1, a lede, at most two CTAs, an optional side card, and a compact
+   PageHero: the single hero for inner pages. A breadcrumb, one H1, a lede, at most two CTAs, an optional side card, and a compact
    variant for Privacy and 404. Height and padding come from the --hero-* tokens.
    --------------------------------------------------------------------------- */
 import Link from "next/link";
@@ -22,9 +21,9 @@ type PageHeroProps = {
   center?: boolean;
   /** Decorative editorial background; content remains in the text layer. */
   backgroundSrc?: string;
-} & ({ crumbs: Crumb[]; eyebrow?: never } | { eyebrow: string; crumbs?: never });
+} & { crumbs: Crumb[] };
 
-export function PageHero({ title, lede, primary, secondary, aside, asideMedia, asideBare, compact, center, backgroundSrc, crumbs, eyebrow }: PageHeroProps) {
+export function PageHero({ title, lede, primary, secondary, aside, asideMedia, asideBare, compact, center, backgroundSrc, crumbs }: PageHeroProps) {
   const cls = ["page-hero", compact && "page-hero--compact", aside && "page-hero--aside", center && !aside && "page-hero--center", backgroundSrc && "page-hero--photo"]
     .filter(Boolean)
     .join(" ");
@@ -44,7 +43,6 @@ export function PageHero({ title, lede, primary, secondary, aside, asideMedia, a
               ))}
             </nav>
           )}
-          {eyebrow && <p className="eyebrow" data-reveal>{eyebrow}</p>}
           <h1 className="split">{title}</h1>
           <p className="lede" data-reveal>{lede}</p>
           {(primary || secondary) && (

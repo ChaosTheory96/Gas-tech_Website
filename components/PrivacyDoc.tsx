@@ -13,17 +13,17 @@ import { useEffect, useState } from "react";
 import { SITE } from "@/lib/site";
 
 const CLAUSES = [
-  { id: "who", num: "01", title: "Who we are" },
-  { id: "collect", num: "02", title: "What we collect" },
-  { id: "use", num: "03", title: "How we use it" },
-  { id: "basis", num: "04", title: "Lawful basis" },
-  { id: "storage", num: "05", title: "Storage and retention" },
-  { id: "sharing", num: "06", title: "Who sees the data" },
-  { id: "security", num: "07", title: "Security" },
-  { id: "rights", num: "08", title: "Your rights" },
-  { id: "children", num: "09", title: "Children" },
-  { id: "changes", num: "10", title: "Changes to this policy" },
-  { id: "contact", num: "11", title: "Contact" },
+  { id: "who", title: "Who we are" },
+  { id: "collect", title: "What we collect" },
+  { id: "use", title: "How we use it" },
+  { id: "basis", title: "Lawful basis" },
+  { id: "storage", title: "Storage and retention" },
+  { id: "sharing", title: "Who sees the data" },
+  { id: "security", title: "Security" },
+  { id: "rights", title: "Your rights" },
+  { id: "children", title: "Children" },
+  { id: "changes", title: "Changes to this policy" },
+  { id: "contact", title: "Contact" },
 ];
 
 const GLANCE = [
@@ -86,7 +86,6 @@ export default function PrivacyDoc() {
               href={`#${cl.id}`}
               className={active === cl.id ? "on" : ""}
             >
-              <span className="lnum">{cl.num}</span>
               {cl.title}
             </a>
           ))}
@@ -94,7 +93,7 @@ export default function PrivacyDoc() {
 
         <div className="legal-body">
           <section className="legal-clause" id="who">
-            <h2><span className="cnum">01</span>Who we are</h2>
+            <h2>Who we are</h2>
             <p>
               {SITE.legalName} is an industrial combustion and gas systems
               company based in {c.city}, {c.region}, India. This page explains
@@ -105,7 +104,7 @@ export default function PrivacyDoc() {
           </section>
 
           <section className="legal-clause" id="collect">
-            <h2><span className="cnum">02</span>What we collect</h2>
+            <h2>What we collect</h2>
             <p>
               This site has one form, the enquiry form. When you use it you
               choose to send us: your full name, company name, email address,
@@ -130,7 +129,7 @@ export default function PrivacyDoc() {
           </section>
 
           <section className="legal-clause" id="use">
-            <h2><span className="cnum">03</span>How we use your data</h2>
+            <h2>How we use your data</h2>
             <p>
               Your enquiry is used to answer you: to prepare a quotation,
               advise on equipment selection, arrange site visits or
@@ -141,7 +140,7 @@ export default function PrivacyDoc() {
           </section>
 
           <section className="legal-clause" id="basis">
-            <h2><span className="cnum">04</span>Lawful basis</h2>
+            <h2>Lawful basis</h2>
             <p>
               We process enquiry data on the basis of the consent you give by
               submitting the form, and of steps taken at your request before
@@ -151,7 +150,7 @@ export default function PrivacyDoc() {
           </section>
 
           <section className="legal-clause" id="storage">
-            <h2><span className="cnum">05</span>Storage and retention</h2>
+            <h2>Storage and retention</h2>
             <p>
               Enquiry data is delivered to our own business mailboxes
               (sales@ and technical@) and is kept only as long as needed to
@@ -161,7 +160,7 @@ export default function PrivacyDoc() {
           </section>
 
           <section className="legal-clause" id="sharing">
-            <h2><span className="cnum">06</span>Who sees the data</h2>
+            <h2>Who sees the data</h2>
             <p>
               Within Gastech, enquiry data is seen only by the sales and
               engineering staff who handle your enquiry. We do not sell or
@@ -174,7 +173,7 @@ export default function PrivacyDoc() {
           </section>
 
           <section className="legal-clause" id="security">
-            <h2><span className="cnum">07</span>Security</h2>
+            <h2>Security</h2>
             <p>
               This website is served over HTTPS. Access to the mailboxes where
               enquiries arrive is limited to authorised staff. No payment card
@@ -183,7 +182,7 @@ export default function PrivacyDoc() {
           </section>
 
           <section className="legal-clause" id="rights">
-            <h2><span className="cnum">08</span>Your rights</h2>
+            <h2>Your rights</h2>
             <p>
               Under India&rsquo;s Digital Personal Data Protection Act, 2023
               you may request access to the personal data you have shared with
@@ -197,7 +196,7 @@ export default function PrivacyDoc() {
           </section>
 
           <section className="legal-clause" id="children">
-            <h2><span className="cnum">09</span>Children</h2>
+            <h2>Children</h2>
             <p>
               This site is written for industrial buyers and engineers. It is
               not directed at children, and we do not knowingly collect data
@@ -206,7 +205,7 @@ export default function PrivacyDoc() {
           </section>
 
           <section className="legal-clause" id="changes">
-            <h2><span className="cnum">10</span>Changes to this policy</h2>
+            <h2>Changes to this policy</h2>
             <p>
               If this policy changes in a way that matters to you, the
               &ldquo;last updated&rdquo; date at the top of this page is
@@ -215,7 +214,7 @@ export default function PrivacyDoc() {
           </section>
 
           <section className="legal-clause" id="contact">
-            <h2><span className="cnum">11</span>Contact</h2>
+            <h2>Contact</h2>
             <p>
               Questions about this policy or your data: write to{" "}
               <a href={`mailto:${c.salesEmail}`}>{c.salesEmail}</a>.

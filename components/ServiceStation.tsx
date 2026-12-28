@@ -17,9 +17,6 @@ import "@/styles/process.css";
 export type ServicePoint = { label: string; text: string };
 
 export type ServiceData = {
-  num: string;
-  code: string;
-  kicker: string;
   title: string;
   lead: string;
   points: ServicePoint[];
@@ -44,14 +41,8 @@ export default function ServiceStation({
         <div className="svc-media">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={data.img} alt={data.alt} loading="lazy" decoding="async" />
-          <span className="svc-code">{data.code}</span>
         </div>
         <div className="svc-panel">
-          <div className="svc-marker" aria-hidden="true">
-            <span className="svc-stub" />
-            <span className="svc-valve">{data.num}</span>
-          </div>
-          <p className="svc-kicker">{data.kicker}</p>
           <h2 className="svc-title">{data.title}</h2>
           <p className="svc-lead">{data.lead}</p>
           <ul className="svc-feats">

@@ -116,7 +116,6 @@ export function HomeHero() {
 
       <div className="hh-main">
       <div className="wrap hh-inner">
-        <p className="hh-eyebrow" data-reveal>Leading gas train manufacturer in India</p>
         <h1 id="hero-h" className="split">
           <span className="line">Gas safety and</span>
           <span className="line"><em>flow regulation.</em></span>

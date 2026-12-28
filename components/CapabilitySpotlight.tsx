@@ -23,7 +23,6 @@ export type SpotlightItem = {
 };
 
 const HOLD = 6000;
-const two = (n: number) => String(n).padStart(2, "0");
 
 export function CapabilitySpotlight({ items }: { items: SpotlightItem[] }) {
   const [at, setAt] = useState(0);
@@ -105,7 +104,6 @@ export function CapabilitySpotlight({ items }: { items: SpotlightItem[] }) {
             aria-hidden={i !== at}
           >
             <div className="gts-copy">
-              <p className="gts-brand">{s.brand}</p>
               <h3>{s.title}</h3>
               <p className="gts-desc">{s.desc}</p>
               <ul>{s.specs.map((x) => <li key={x}>{x}</li>)}</ul>
@@ -114,7 +112,7 @@ export function CapabilitySpotlight({ items }: { items: SpotlightItem[] }) {
             <div className="gts-visual">
               {s.types ? (
                 <ol className="gts-types">
-                  {s.types.map((t, n) => <li key={t}><b>{two(n + 1)}</b>{t}</li>)}
+                  {s.types.map((t) => <li key={t}>{t}</li>)}
                 </ol>
               ) : (
                 <div className={s.plate ? "gts-plate" : "gts-float"}>
@@ -138,7 +136,6 @@ export function CapabilitySpotlight({ items }: { items: SpotlightItem[] }) {
             </li>
           ))}
         </ol>
-        <p className="gts-count"><b>{two(at + 1)}</b> / {two(N)}</p>
         <div className="gts-arrows">
           <button type="button" onClick={() => setPlaying(!playing)} aria-label={playing ? "Pause" : "Play"}>{playing ? "❚❚" : "▶"}</button>
           <button type="button" onClick={() => go(at - 1)} aria-label="Previous"><Icon name="arrow" className="flip" /></button>

@@ -29,7 +29,6 @@ export default function PrivacyPolicyPage() {
       <main id="main">
         <section className="intro-hero intro-hero--center">
           <div className="wrap">
-            <p className="eyebrow" data-reveal>Legal</p>
             <h1 className="split">
               <span className="line">Privacy{" "}</span>
               <span className="line"><em>Policy</em></span>
