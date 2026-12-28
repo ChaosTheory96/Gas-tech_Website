@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
-import { SITE, BRAND, PF_FACTS, SERVICE_LINES, AUTHORISED_BRAND_LIST, REPRESENTED_BRAND_LIST, type BrandId } from "@/lib/site";
+import { SITE, BRAND, PF_FACTS, SERVICE_LINES, REPRESENTED_BRAND_LIST, type BrandId } from "@/lib/site";
 import { getProduct } from "@/lib/products";
 import { siteGraph, breadcrumbSchema } from "@/lib/schema";
 import { Icon } from "@/components/icons";
@@ -15,7 +15,7 @@ import { EnquiryButton } from "@/components/enquiry";
 export const metadata = buildMetadata({
   title: "Leading Gas Train Manufacturer in India | Gastech",
   description:
-    `Indian gas train maker and authorised reseller of ${AUTHORISED_BRAND_LIST}: regulators, valves, burners, meters, leak detection.`,
+    `Indian gas train maker supplying ${REPRESENTED_BRAND_LIST}: regulators, valves, burners, meters, leak detection.`,
   path: "/",
   image: "/assets/og-image.png",
   keywords: [

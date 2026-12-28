@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
-import { BRAND, BRAND_COUNT, PF_FACTS, SERVICE_LINES, AUTHORISED_BRAND_LIST, REPRESENTED_BRAND_LIST, type BrandId } from "@/lib/site";
+import { BRAND, BRAND_COUNT, PF_FACTS, SERVICE_LINES, REPRESENTED_BRAND_LIST, type BrandId } from "@/lib/site";
 import { PRODUCTS } from "@/lib/products";
 import { aboutPageSchema, organizationSchema } from "@/lib/schema";
 import { Icon } from "@/components/icons";
@@ -26,7 +26,7 @@ import FaqAccordion from "@/components/FaqAccordion";
        people, awards, client counts or testimonials are invented in their place.
    --------------------------------------------------------------------------- */
 
-const ABOUT_DESCRIPTION = `Gastech Combustions designs and manufactures gas trains in India and is an authorised reseller of ${AUTHORISED_BRAND_LIST}. Meet the team and see how we work.`;
+const ABOUT_DESCRIPTION = `Gastech Combustions designs and manufactures gas trains in India with equipment from ${REPRESENTED_BRAND_LIST}. Meet the team and see how we work.`;
 
 export const metadata = buildMetadata({
   title: "About Gastech Combustions | Gas Train Manufacturer, India",

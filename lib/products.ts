@@ -339,7 +339,7 @@ const ALL_PRODUCTS: Product[] = [
     h1: "Safety Shut-Off and Relief Valves",
     metaTitle: "Safety Shut-Off and Relief Valves | Gastech",
     metaDescription:
-      "Pietro Fiorentini slam-shut valves for overpressure protection, design pressure up to 250 bar, up to DN 12. Authorised reseller Gastech Combustions.",
+      "Pietro Fiorentini slam-shut valves for overpressure protection, design pressure up to 250 bar, up to DN 12. Supplied by Gastech Combustions.",
     lead: "Gas safety devices that protect people, plant and downstream equipment. Pietro Fiorentini slam shut-off valves cut the supply on failure, relief valves vent on overpressure, and governors hold downstream pressure, for natural gas and LPG regulation trains.",
     specs: [
       { value: "Up to 250 bar", label: "SSOV design pressure" },
@@ -495,7 +495,7 @@ const ALL_PRODUCTS: Product[] = [
     h1: "Gasvigil Gas Leak Detection Systems",
     metaTitle: "Gasvigil Gas Leak Detectors Reseller | Gastech",
     metaDescription:
-      "Authorised Gasvigil reseller in India: fixed and portable gas leak detectors, GV 108 detector and panels for combustible and toxic gases, oxygen and carbon dioxide.",
+      "Gasvigil gas leak detection in India: fixed and portable gas leak detectors, GV 108 detector and panels for combustible and toxic gases, oxygen and carbon dioxide.",
     lead: "Continuous gas-leak sensing with automatic shutoff to protect people and plant. Gasvigil detectors and panels sense combustible gases such as LPG and methane, toxic gases such as carbon monoxide and hydrogen sulphide, and oxygen and carbon dioxide, alarm early and interlock the supply.",
     specs: [
       { value: "Multi-gas", label: "Combustible, toxic, O₂ & CO₂" },

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
 import { collectionPageSchema, itemListSchema } from "@/lib/schema";
-import { BRAND, BRAND_IDS, PF_FACTS, AUTHORISED_BRAND_LIST, REPRESENTED_BRAND_LIST, REPRESENTED_BRAND_NAMES, type BrandId } from "@/lib/site";
+import { BRAND, BRAND_IDS, PF_FACTS, REPRESENTED_BRAND_LIST, REPRESENTED_BRAND_NAMES, type BrandId } from "@/lib/site";
 import { getProduct, productShots } from "@/lib/products";
 import { ProductCard } from "@/components/cards/ProductCard";
 import { Icon } from "@/components/icons";
@@ -10,7 +10,7 @@ import { EnquiryButton } from "@/components/enquiry";
 import { PageHero } from "@/components/PageHero";
 import { BrandBento } from "@/components/BrandLockup";
 
-const BRANDS_DESCRIPTION = `Gastech Combustions is an authorised reseller of ${AUTHORISED_BRAND_LIST}, and builds its own gas trains in India. See each range.`;
+const BRANDS_DESCRIPTION = `Gastech Combustions builds its own gas trains in India and supplies equipment from ${REPRESENTED_BRAND_LIST}. See each range.`;
 
 export const metadata = buildMetadata({
   title: `Our Brands: ${REPRESENTED_BRAND_NAMES.join(", ")}`,
