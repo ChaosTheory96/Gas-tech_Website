@@ -16,7 +16,7 @@ export function Footer() {
           <Link className="brand" href="/" aria-label="Gastech Combustions">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="gc-mark gc-mark--static" src="/assets/gc-logo.svg" alt="" aria-hidden="true" />
-            <span className="brand-word"><b>GAS</b><span>TECH</span></span>
+            <span className="brand-word">Gastech</span>
           </Link>
           <p className="foot-tag">{SITE.tagline}</p>
         </div>

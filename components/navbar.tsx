@@ -163,7 +163,7 @@ export function Navbar() {
               running here, so the mark was permanently clipped (invisible). The static
               modifier is the already-shipped footer treatment. */}
           <img className="gc-mark gc-mark--static" src="/assets/gc-logo.svg" alt="" aria-hidden="true" />
-          <span className="brand-word"><b>GAS</b><span>TECH</span></span>
+          <span className="brand-word">Gastech</span>
         </Link>
 
         <nav className={navClass} id="site-nav" aria-label="Primary" onClick={onNavClick} data-lenis-prevent={navOpen || undefined}>

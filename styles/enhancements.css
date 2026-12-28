@@ -136,10 +136,8 @@ body .gt-conv-card{will-change:auto}
 .gt-preload[data-gone="true"]{opacity:0;visibility:hidden}
 .gt-preload .pl-stack{display:grid;place-items:center;gap:26px;padding:24px}
 .gt-preload .pl-lock{display:inline-flex;align-items:center;gap:16px}
-.gt-preload .pl-logo{width:78px;height:78px;clip-path:inset(0 100% 0 0);animation:gt-pl-wipe var(--dur-1000) var(--ease-out) var(--dur-150) forwards}
-.gt-preload .pl-word{display:flex;flex-direction:column;line-height:1;letter-spacing:.02em;opacity:0;transform:translateY(10px);animation:gt-pl-rise var(--dur-slower) var(--ease-out) var(--dur-550) forwards}
-.gt-preload .pl-word b{color:var(--text-default);font-size:30px;font-weight:var(--fw-black)}
-.gt-preload .pl-word span{color:var(--text-secondary);font-weight:var(--fw-medium);font-size:13px;letter-spacing:.34em;margin-top:3px}
+.gt-preload .pl-logo{flex:none;width:78px;height:78px;clip-path:inset(0 100% 0 0);animation:gt-pl-wipe var(--dur-1000) var(--ease-out) var(--dur-150) forwards}
+.gt-preload .pl-word{font-size:34px;font-weight:var(--fw-black);color:var(--text-default);white-space:nowrap;line-height:1;letter-spacing:.005em;opacity:0;transform:translateY(10px);animation:gt-pl-rise var(--dur-slower) var(--ease-out) var(--dur-550) forwards}
 .gt-preload .pl-tag{position:relative;font-family:var(--font-mono);font-size:var(--fs-xs);letter-spacing:.5em;text-transform:uppercase;color:var(--text-muted);opacity:0;animation:gt-pl-track var(--dur-800) var(--ease-out) var(--dur-1050) forwards}
 .gt-preload .pl-tag::after{content:"";position:absolute;left:50%;bottom:-13px;width:44px;height:2px;background:var(--brand);transform:translateX(-50%) scaleX(0);transform-origin:center;animation:gt-pl-rule var(--dur-600) var(--ease-out) var(--dur-1300) forwards}
 @keyframes gt-pl-wipe{to{clip-path:inset(0 0 0 0)}}
@@ -151,7 +149,6 @@ body .gt-conv-card{will-change:auto}
   .gt-preload .pl-tag::after{animation:none!important;transform:translateX(-50%) scaleX(1)!important}
 }
 .mono-tag{font-size:12px;font-weight:var(--fw-semibold)}
-.brand-word span{font-size:11px;font-weight:var(--fw-semibold)}
 :root{--sec-pad:clamp(52px,6.5vw,96px)}
 .sec-head{margin-bottom:clamp(26px,3.4vw,48px)}
 @media (min-width:901px){
@@ -266,7 +263,7 @@ html body .btn:focus-visible,html body .nav-cta:focus-visible,html body .ind-car
 @media (max-width:900px){
   .crumbs a,.p-crumb a,.foot-col a,.foot-legal a,.brand-link{display:inline-flex;align-items:center;min-height:44px}
   .crumbs a,.p-crumb a{padding-inline:2px}
-  .foot-col h3,.site-foot .brand-word span{font-size:12px}
+  .foot-col h3{font-size:12px}
   .v-idx,.mono-tag,.sec .eyebrow{font-size:12px}
 }
 @media (max-width:900px){

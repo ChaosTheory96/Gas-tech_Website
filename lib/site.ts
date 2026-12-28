@@ -20,7 +20,7 @@ export const BRAND = {
   pf: { name: "Pietro Fiorentini", role: "represented", logo: { src: "/images/brands/pietro-fiorentini.png", width: 251, height: 100 } },
   electrogas: { name: "Electrogas", role: "represented", logo: null },
   gasvigil: { name: "Gasvigil", role: "represented", logo: { src: "/images/brands/gasvigil.png", width: 57, height: 96, emblem: true } },
-  gastech: { name: "Gastech", role: "own", logo: { src: "/assets/gc-logo.svg", width: 1542, height: 1542, emblem: true } },
+  gastech: { name: "Gastech", role: "own", logo: { src: "/assets/gc-logo.svg", width: 1480, height: 1480, emblem: true } },
   riello: { name: "Riello", role: "represented", logo: { src: "/images/brands/riello-logo.png", width: 207, height: 101 } },
 } as const satisfies Record<string, BrandDef>;
 

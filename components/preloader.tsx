@@ -1,7 +1,7 @@
 "use client";
 /* ---------------------------------------------------------------------------
    Preloader — a one-time branded intro overlay using the REAL Gastech logo
-   (/assets/gc-logo.svg) + the GAS/TECH wordmark lockup. No invented motif.
+   (/assets/gc-logo.svg) + the one-line "Gastech" wordmark. No invented motif.
    - Shows on the FIRST paint of a session only; a sessionStorage flag stops it
      replaying on every route change (route changes use the red page wipe in fx.tsx).
    - It is a self-removing overlay, so page content is NEVER gated behind it and
@@ -83,7 +83,7 @@ export function Preloader() {
         <span className="pl-lock">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="pl-logo" src="/assets/gc-logo.svg" alt="" aria-hidden="true" />
-          <span className="pl-word"><b>GAS</b><span>TECH</span></span>
+          <span className="pl-word">Gastech</span>
         </span>
         <span className="pl-tag">Combustions</span>
       </div>
