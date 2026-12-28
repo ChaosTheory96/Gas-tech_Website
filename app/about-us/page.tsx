@@ -50,11 +50,11 @@ const WORK: Work[] = [
     usp: true,
     red: true,
     img: `${IMG}/gas-train/gt-skid-cabinet.jpg`,
-    alt: "Gas train skid engineered and manufactured by Gastech, with filter, regulator, solenoid valve and control cabinet",
+    alt: "Gas train skid engineered and manufactured by Gastech, with filter, regulator and control cabinet",
     title: "We engineer and build gas trains",
     tag: "Complete gas systems",
     brand: "gastech",
-    desc: "Skid-mounted assemblies with shut-off valves, filters, regulators, safety valves, solenoids, pressure switches and flow meters, configured to your duty.",
+    desc: "Skid-mounted assemblies with shut-off valves, filters, regulators, safety valves, pressure switches and flow meters, configured to your duty.",
   },
   {
     href: "/products/burners/gas-burners/",
@@ -121,7 +121,7 @@ const PRINCIPLES = [
     k: "Safe",
     title: "Safety is built in, not added on",
     points: [
-      "Manual and safety shut-off valves, solenoid valves and pressure switches carry the isolation and monitoring.",
+      "Manual and safety shut-off valves and pressure switches carry the isolation and monitoring.",
       `${BRAND.gasvigil.name} leak detection with automatic shutoff protects people and plant.`,
     ],
   },
