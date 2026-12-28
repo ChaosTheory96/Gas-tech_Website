@@ -306,7 +306,7 @@ export default function AboutUsPage() {
           <div className="wrap">
             <SectionHead
               title={<>The brands behind <u>our systems.</u></>}
-              sub={`Authorised reseller of ${AUTHORISED_BRAND_LIST}, and the maker of Gastech gas trains.`}
+              sub={`Our own gas trains, built with equipment from ${REPRESENTED_BRAND_LIST}.`}
             />
             <div className="var-grid var-grid--5" data-stagger>
               {BRAND_ORDER.map((id) => {
