@@ -121,7 +121,7 @@ export function productSchema(p: Product) {
     name: p.h1,
     brand: { "@type": "Brand", name: p.brand },
     description: p.metaDescription,
-    image: p.slides.map((s) => s.src),
+    image: p.slides.map((s) => (s.src.startsWith("http") ? s.src : absoluteUrl(s.src))),
     url: absoluteUrl(p.route),
     category: p.brandline[1],
     manufacturer: { "@type": "Organization", name: p.brand },

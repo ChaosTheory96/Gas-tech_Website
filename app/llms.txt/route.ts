@@ -1,4 +1,4 @@
-import { SITE, absoluteUrl } from "@/lib/site";
+import { SITE, REPRESENTED_BRAND_LIST, absoluteUrl } from "@/lib/site";
 import { ALL_PAGES } from "@/lib/products";
 
 /* GEO: a plain-text, machine-readable summary of the business and its pages,
@@ -12,7 +12,7 @@ export function GET() {
   lines.push("");
   lines.push(`> ${SITE.description}`);
   lines.push("");
-  lines.push("Gastech Combustions engineers and manufactures gas trains as complete skid-mounted assemblies, and represents and integrates Pietro Fiorentini gas regulation and metering, Riello industrial burners, and Gasvigil gas-leak detection. It also converts diesel generators to run on dual fuel. We supply, size, install, commission and service complete gas systems.");
+  lines.push("Gastech Combustions engineers and manufactures gas trains as complete skid-mounted assemblies, and supplies and integrates Pietro Fiorentini gas regulation and metering, Electrogas valves, Riello industrial burners and Gasvigil gas-leak detection. It also converts diesel generators to run on dual fuel. We supply, size, install, commission and service complete gas systems.");
   lines.push("");
   lines.push("## Key facts");
   lines.push(`- Legal name: ${SITE.legalName}`);
@@ -22,7 +22,8 @@ export function GET() {
   lines.push(`- Corporate office: ${SITE.contact.corporateAddress}`);
   lines.push(`- Sales email: ${SITE.contact.salesEmail}`);
   lines.push(`- Technical email: ${SITE.contact.technicalEmail}`);
-  lines.push(`- Brands represented: ${SITE.brands.join(", ")}`);
+  lines.push(`- Brands supplied: ${REPRESENTED_BRAND_LIST}`);
+  lines.push("- Own brand: Gastech (gas trains)");
   lines.push("");
   lines.push("## Pages");
   const core = [

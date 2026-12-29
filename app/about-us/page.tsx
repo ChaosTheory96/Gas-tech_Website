@@ -26,7 +26,7 @@ import FaqAccordion from "@/components/FaqAccordion";
        people, awards, client counts or testimonials are invented in their place.
    --------------------------------------------------------------------------- */
 
-const ABOUT_DESCRIPTION = `Gastech Combustions designs and manufactures gas trains in India with equipment from ${REPRESENTED_BRAND_LIST}. Meet the team and see how we work.`;
+const ABOUT_DESCRIPTION = `Gastech Combustions designs and manufactures gas trains in India with equipment from ${REPRESENTED_BRAND_LIST}.`;
 
 export const metadata = buildMetadata({
   title: "About Gastech Combustions | Gas Train Manufacturer, India",

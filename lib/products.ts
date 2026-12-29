@@ -392,7 +392,7 @@ const ALL_PRODUCTS: Product[] = [
     brandline: [BRAND.gastech.name, "Gas Systems"],
     brandIds: ["gastech"],
     h1: "Gas Trains: Custom, Skid-Mounted, Application-Specific",
-    metaTitle: "Leading Gas Train Manufacturer in India | Gastech",
+    metaTitle: "Gas Train Manufacturer in India: Skid-Mounted | Gastech",
     metaDescription:
       "Gastech Combustions designs and manufactures custom skid-mounted gas trains for burners, boilers and furnaces in India. Regulators, SSOV, filters, meters.",
     lead: "Engineered and manufactured for safe, reliable and precise control of fuel-gas supply to industrial burners and combustion systems. Each train is configured to your duty and supplied as a complete skid-mounted assembly.",
@@ -495,7 +495,7 @@ const ALL_PRODUCTS: Product[] = [
     h1: "Gasvigil Gas Leak Detection Systems",
     metaTitle: "Gasvigil Gas Leak Detectors Reseller | Gastech",
     metaDescription:
-      "Gasvigil gas leak detection in India: fixed and portable gas leak detectors, GV 108 detector and panels for combustible and toxic gases, oxygen and carbon dioxide.",
+      "Gasvigil gas leak detection in India: fixed and portable detectors, GV 108 and panels for combustible and toxic gases, oxygen and carbon dioxide.",
     lead: "Continuous gas-leak sensing with automatic shutoff to protect people and plant. Gasvigil detectors and panels sense combustible gases such as LPG and methane, toxic gases such as carbon monoxide and hydrogen sulphide, and oxygen and carbon dioxide, alarm early and interlock the supply.",
     specs: [
       { value: "Multi-gas", label: "Combustible, toxic, O₂ & CO₂" },

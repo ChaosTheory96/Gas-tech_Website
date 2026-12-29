@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "@/components/icons";
 import { REPRESENTED_BRAND_LIST } from "@/lib/site";
@@ -7,11 +8,15 @@ import { EnquiryButton } from "@/components/enquiry";
    (pure CSS, JS-off-safe, reduced-motion static) + waypoint grid so the
    visitor always has an exit. Enquire band kept from the previous design.
 
-   Sheet row P08 asks for its own title/meta and noindex. Next 14 does not
-   support metadata exports in a root not-found file: the response already
-   carries HTTP 404 and is unreachable as a route, so nothing here can be
-   indexed; the rendered <title> falls back to the root layout default.
-   Documented as a platform deviation in the qa dashboard, not invented around. */
+   Sheet row P08 asks for its own title/meta and noindex; set below. The
+   response also carries HTTP 404. */
+
+export const metadata: Metadata = {
+  title: "Page not found | Gastech",
+  description: "This page does not exist. Use the links to find gas trains, regulation, metering, burners and gas leak detection.",
+  robots: { index: false, follow: false },
+  alternates: {},
+};
 
 const WAYPOINTS = [
   { href: "/products/", label: "Products", sub: "Burners, regulation, metering and gas safety" },
