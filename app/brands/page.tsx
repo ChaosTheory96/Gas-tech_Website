@@ -52,7 +52,7 @@ const CARDS: Record<BrandId, BrandCard> = {
   electrogas: {
     img: `${IMG}/cutouts/eg-butterfly-vf.webp`,
     alt: "Electrogas butterfly valves",
-    desc: "Valves for gas lines: motorised, butterfly and port valves, specified together with the regulation and burners on your gas train.",
+    desc: "Valves for gas lines: motorised, butterfly and port valves, specified together with the regulation on your gas train.",
     tagIcon: "manifold",
     tag: "Valves & actuation",
     links: [

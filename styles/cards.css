@@ -113,6 +113,10 @@ a.pc-go::after{content:"";position:absolute;inset:0;z-index:var(--z-1);border-ra
 /* related products: four across only when there is room */
 @media (max-width:1200px){.pc-grid--4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.pc-grid--4{grid-template-columns:minmax(0,1fr)}}
+/* one wide lead card, then three across (About: what we do) */
+.pc-grid--wide3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.pc-grid--wide3{grid-template-columns:repeat(2,minmax(0,1fr))}.pc-grid--wide3>.pc:last-child:nth-child(even){grid-column:1/-1}}
+@media (max-width:560px){.pc-grid--wide3{grid-template-columns:minmax(0,1fr)}}
 /* beside the enquiry card the column decides, not the screen */
 .p-main{container-type:inline-size}
 @container (max-width:620px){

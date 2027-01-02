@@ -48,7 +48,6 @@ export function organizationSchema() {
       },
     ],
     knowsAbout: [
-      "Industrial burners",
       "Gas regulation stations",
       "Gas metering",
       "Gas leak detection",

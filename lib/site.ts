@@ -59,7 +59,7 @@ export const SITE = {
   tagline:
     "Industrial combustion, gas regulation, metering and gas-safety systems.",
   description:
-    "Gastech Combustions Pvt Ltd engineers gas trains and supplies industrial burners, gas regulation, metering and leak-detection systems in India.",
+    "Gastech Combustions Pvt Ltd engineers gas trains and supplies gas regulation, metering, valves and leak-detection systems in India.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://gastechcombustions.in",
   themeColor: "#D42E22",
   backgroundColor: "#FFFFFF",
@@ -133,15 +133,13 @@ export const NAV: NavItem[] = [
         items: [
           { href: "/gas-trains/", label: "Gas Trains", sub: `${BRAND.gastech.name} · Skid-mounted`, icon: "skid" },
           { href: "/products/gas-regulation/pressure-regulators/", label: "Gas Pressure Regulators", sub: BRAND.pf.name, icon: "gauge" },
-          { href: "/products/gas-measurement/flow-meters/", label: "Flow Meters", sub: BRAND.pf.name, icon: "flow" },
-          { href: "/products/gas-regulation/safety-valves/", label: "Safety Valves", sub: BRAND.pf.name, icon: "shield" },
         ],
       },
       {
-        heading: "Burners",
+        heading: "Measurement & safety",
         items: [
-          { href: "/products/burners/oil-burners/", label: "Oil Burners", sub: "Gasoil & kerosene", icon: "drop" },
-          { href: "/products/burners/dual-fuel-burners/", label: "Dual Fuel Burners", sub: "Gas & light oil", icon: "dual" },
+          { href: "/products/gas-measurement/flow-meters/", label: "Flow Meters", sub: BRAND.pf.name, icon: "flow" },
+          { href: "/products/gas-regulation/safety-valves/", label: "Safety Valves", sub: BRAND.pf.name, icon: "shield" },
         ],
       },
       {
@@ -169,8 +167,6 @@ export const FOOTER_COLUMNS: { title: string; links: { href: string; label: stri
       { href: "/products/gas-regulation/pressure-regulators/", label: "Gas Regulation" },
       { href: "/products/gas-measurement/flow-meters/", label: "Gas Metering" },
       { href: "/brands/gasvigil/", label: "Leak Detection" },
-      { href: "/products/", label: "Industrial Burners" },
-      { href: "/products/burners/dual-fuel-burners/", label: "Dual Fuel Burners" },
     ],
   },
   {

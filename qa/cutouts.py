@@ -114,10 +114,10 @@ for name in ["gt-skid-cabinet", "gt-skid-labelled", "gt-skid-long"]:
 for source in ["Gasvigil/Stand Alone.png", "Gasvigil/Untitled design (1).png"]:
     manifest[source] = urllib.parse.quote(source, safe="/()")
 
-# Official brand images (Pietro Fiorentini, Elektrogas, Gasvigil) and the burner cut-outs cut out offline from the makers' own photos
+# Official brand images (Pietro Fiorentini, Elektrogas, Gasvigil) cut out offline from the makers' own photos
 # (same method as qa/cutouts_workshop.py): already transparent, shown as cut-outs as they are.
 for name in sorted(os.listdir(OUT)):
-    if name.startswith(("pf-", "eg-", "gv-", "oil-burner-", "dual-fuel-burner-")) and name.endswith(".webp"):
+    if name.startswith(("pf-", "eg-", "gv-")) and name.endswith(".webp"):
         manifest["cutouts/" + name] = "cutouts/" + name
 
 lines = [

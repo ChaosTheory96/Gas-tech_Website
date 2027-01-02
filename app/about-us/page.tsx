@@ -16,7 +16,7 @@ import FaqAccordion from "@/components/FaqAccordion";
    P02 About Us (build sheet, phase 1, template T8 Utility).
    Fact discipline, section by section:
      - Everything below comes from the Gastech brochure (p.2 gas trains, p.3
-       named train duties, p.9 burner capacities, p.10 Gastech modulating
+       named train duties, p.10 Gastech modulating
        actuators, p.12 "do it right first time", AMC and installation terms,
        both Pune addresses), the client's own live About page wording, or the
        published product catalogue in lib/products.ts.
@@ -33,14 +33,14 @@ export const metadata = buildMetadata({
   description: ABOUT_DESCRIPTION,
   path: "/about-us/",
   keywords: [
-    "gas train manufacturer pune", "gastech combustions", "industrial burners supplier pune",
-    "light oil burners india", "pietro Fiorentini india", "gas leak detection india",
+    "gas train manufacturer pune", "gastech combustions", "pietro Fiorentini india",
+    "electrogas valves india", "gas leak detection india",
   ],
 });
 
 const IMG = "/images";  // self-hosted copy of the catalogue images
 
-/* What we do, as five doors into the site. Every tile is a real, built route
+/* What we do, as four doors into the site. Every tile is a real, built route
    and every line is catalogue wording already published by Gastech. */
 type Work = { href: string; usp?: boolean; img: string; alt: string; title: string; tag: string; brand?: BrandId; desc: string };
 
@@ -54,14 +54,6 @@ const WORK: Work[] = [
     tag: "Complete gas systems",
     brand: "gastech",
     desc: "Skid-mounted assemblies with shut-off valves, filters, regulators, safety valves, pressure switches and flow meters, configured to your duty.",
-  },
-  {
-    href: "/products/burners/oil-burners/",
-    img: `${IMG}/cutouts/oil-burner-two-stage.webp`,
-    alt: "Light oil burner",
-    title: "We size and supply burners",
-    tag: "Oil and dual fuel",
-    desc: "One-stage, two-stage, three-stage and modulating burners, matched to your boiler, output and fuel.",
   },
   {
     href: "/products/gas-regulation/pressure-regulators/",
@@ -149,7 +141,7 @@ const BRAND_CARDS: Record<BrandId, { k: string; points: string[]; href: string; 
     k: "Valves",
     points: [
       "Motorised, butterfly and port valves.",
-      "Specified with the rest of your gas train, so valves, regulation and burners are selected together.",
+      "Specified with the rest of your gas train, so valves and regulation are selected together.",
     ],
     href: "/brands/electrogas/",
     cta: "Electrogas range",
@@ -279,7 +271,7 @@ export default function AboutUsPage() {
               title={<>What we do, <u>done properly.</u></>}
               sub="We build the systems ourselves, supply the equipment of the brands we represent, and stay with the plant after handover."
             />
-            <div className="pc-grid pc-grid--wide" data-stagger>
+            <div className="pc-grid pc-grid--wide pc-grid--wide3" data-stagger>
               {WORK.map((w) => (
                 <ProductCard key={w.href} title={w.title} line={w.desc} tag={w.tag} brand={w.brand} shots={[{ src: w.img, alt: w.alt }]} usp={w.usp} href={w.href} />
               ))}

@@ -12,7 +12,7 @@ import { FxBootstrap, ScrollProgressBar, PageTransition, HashScroller } from "@/
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: SITE.name + " | Industrial Burners, Gas Regulation, Metering & Gas Safety",
+  title: SITE.name + " | Gas Trains, Gas Regulation, Metering & Gas Safety",
   description: SITE.description,
   applicationName: SITE.name,
   authors: [{ name: SITE.legalName }],

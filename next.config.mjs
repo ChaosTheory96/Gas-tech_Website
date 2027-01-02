@@ -43,8 +43,10 @@ const nextConfig = {
          covers them. */
       { source: "/gas-burners", destination: "/products/", permanent: false, statusCode: 301 },
       { source: "/products/burners/gas-burners", destination: "/products/", permanent: false, statusCode: 301 },
-      { source: "/light-oil-burners", destination: "/products/burners/oil-burners/", permanent: false, statusCode: 301 },
-      { source: "/dual-fuel-burners", destination: "/products/burners/dual-fuel-burners/", permanent: false, statusCode: 301 },
+      { source: "/products/burners/oil-burners", destination: "/products/", permanent: false, statusCode: 301 },
+      { source: "/products/burners/dual-fuel-burners", destination: "/products/", permanent: false, statusCode: 301 },
+      { source: "/light-oil-burners", destination: "/products/", permanent: false, statusCode: 301 },
+      { source: "/dual-fuel-burners", destination: "/products/", permanent: false, statusCode: 301 },
       { source: "/pf-regulators", destination: "/products/gas-regulation/pressure-regulators/", permanent: false, statusCode: 301 },
       { source: "/flow-meters", destination: "/products/gas-measurement/flow-meters/", permanent: false, statusCode: 301 },
       { source: "/safety-valves", destination: "/products/gas-regulation/safety-valves/", permanent: false, statusCode: 301 },
@@ -64,26 +66,26 @@ const nextConfig = {
       { source: "/product-services.html", destination: "/services/", permanent: false, statusCode: 301 },
       { source: "/gasvigil.html", destination: "/brands/gasvigil/", permanent: false, statusCode: 301 },
 
-      // Gas burners — range withdrawn (2027-01), so the old pages land on the products page
+      // Burners — the whole burner range is withdrawn (2027-01), so every old burner page lands on the products page
       { source: "/gas-burners.html", destination: "/products/", permanent: false, statusCode: 301 },
       { source: "/gas-burner-one-stage.html", destination: "/products/", permanent: false, statusCode: 301 },
       { source: "/gas-burner-two-stage.html", destination: "/products/", permanent: false, statusCode: 301 },
       { source: "/gas-burner-modulating.html", destination: "/products/", permanent: false, statusCode: 301 },
 
-      // Oil burners — light and heavy, all merged into one page
-      { source: "/light-oil.html", destination: "/products/burners/oil-burners/", permanent: false, statusCode: 301 },
-      { source: "/light-oil-one-stage.html", destination: "/products/burners/oil-burners/", permanent: false, statusCode: 301 },
-      { source: "/light-oil-two-stage.html", destination: "/products/burners/oil-burners/", permanent: false, statusCode: 301 },
-      { source: "/light-oil-three-stage.html", destination: "/products/burners/oil-burners/", permanent: false, statusCode: 301 },
-      { source: "/light-oil-modulating.html", destination: "/products/burners/oil-burners/", permanent: false, statusCode: 301 },
-      { source: "/heavy-oil-burners-in-india.html", destination: "/products/burners/oil-burners/", permanent: false, statusCode: 301 },
-      { source: "/heavy-oil-burners-in-india-two-stage.html", destination: "/products/burners/oil-burners/", permanent: false, statusCode: 301 },
-      { source: "/heavy-oil-burners-in-india-modulating.html", destination: "/products/burners/oil-burners/", permanent: false, statusCode: 301 },
+      // Oil burners (light and heavy)
+      { source: "/light-oil.html", destination: "/products/", permanent: false, statusCode: 301 },
+      { source: "/light-oil-one-stage.html", destination: "/products/", permanent: false, statusCode: 301 },
+      { source: "/light-oil-two-stage.html", destination: "/products/", permanent: false, statusCode: 301 },
+      { source: "/light-oil-three-stage.html", destination: "/products/", permanent: false, statusCode: 301 },
+      { source: "/light-oil-modulating.html", destination: "/products/", permanent: false, statusCode: 301 },
+      { source: "/heavy-oil-burners-in-india.html", destination: "/products/", permanent: false, statusCode: 301 },
+      { source: "/heavy-oil-burners-in-india-two-stage.html", destination: "/products/", permanent: false, statusCode: 301 },
+      { source: "/heavy-oil-burners-in-india-modulating.html", destination: "/products/", permanent: false, statusCode: 301 },
 
-      // Dual fuel burners — merged into one page
-      { source: "/dual-fuel.html", destination: "/products/burners/dual-fuel-burners/", permanent: false, statusCode: 301 },
-      { source: "/dual-fuel-two-stage.html", destination: "/products/burners/dual-fuel-burners/", permanent: false, statusCode: 301 },
-      { source: "/dual-fuel-modulating.html", destination: "/products/burners/dual-fuel-burners/", permanent: false, statusCode: 301 },
+      // Dual fuel burners
+      { source: "/dual-fuel.html", destination: "/products/", permanent: false, statusCode: 301 },
+      { source: "/dual-fuel-two-stage.html", destination: "/products/", permanent: false, statusCode: 301 },
+      { source: "/dual-fuel-modulating.html", destination: "/products/", permanent: false, statusCode: 301 },
 
       // Gas measurement
       { source: "/gas-flow-meter.html", destination: "/products/gas-measurement/flow-meters/", permanent: false, statusCode: 301 },
@@ -108,18 +110,6 @@ const nextConfig = {
          { source: "/hydrogenproducts.html",         destination: "/brands/pietro-fiorentini/hydrogen-ready/" }      unbuilt model page
          { source: "/norval.html",                   destination: "/brands/pietro-fiorentini/norval-regulators/" }   unbuilt model page
          { source: "/dival-600.html",                destination: "/brands/pietro-fiorentini/dival-regulators/" }    unbuilt model page
-         { source: "/industrial-burners.html",       destination: "/products/burners/industrial-burners/" }          unbuilt
-         { source: "/special-burners.html",          destination: "/products/burners/special-burners/" }             unbuilt
-         { source: "/special-burners-intensive-high-medium-speed-concrete-casting-chamber.html",
-                                                    destination: "/products/burners/special-burners/" }              merged, page unbuilt
-         { source: "/special-burners-intensive-high-medium-speed-silicone-carbide-cone.html",
-                                                    destination: "/products/burners/special-burners/" }              merged, page unbuilt
-         { source: "/special-burners-medium-temp-radiant-tube.html",
-                                                    destination: "/products/burners/special-burners/" }              merged, page unbuilt
-         { source: "/special-burners-high-ratio-regulation.html",
-                                                    destination: "/products/burners/special-burners/" }              merged, page unbuilt
-         { source: "/special-burners-burner-air-duct-module.html",
-                                                    destination: "/products/burners/special-burners/" }              merged, page unbuilt
          { source: "/im-tm-turbine-meter.html",      destination: "/products/gas-measurement/turbine-meters/" }      P62
          { source: "/im-rm.html",                    destination: "/products/gas-measurement/rotary-meters/" }       P63
          { source: "/electronic-gas-volume.html",    destination: "/products/gas-measurement/evc/" }                 P64

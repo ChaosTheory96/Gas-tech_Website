@@ -1,7 +1,7 @@
 /* ---------------------------------------------------------------------------
    Product page renderer. One implementation shared by every product route,
-   whatever depth its URL sits at under the client scheme (/products/burners/...,
-   /products/gas-regulation/..., /brands/..., /gas-trains/). Content lives here
+   whatever depth its URL sits at under the client scheme (/products/gas-regulation/...,
+   /products/valves/..., /brands/..., /gas-trains/). Content lives here
    only, never duplicated per route folder.
    --------------------------------------------------------------------------- */
 import Link from "next/link";

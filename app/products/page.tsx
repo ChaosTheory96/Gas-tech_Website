@@ -9,10 +9,10 @@ import { EnquiryButton } from "@/components/enquiry";
 import { PageHero } from "@/components/PageHero";
 
 export const metadata = buildMetadata({
-  title: "Industrial Burners, Gas Regulation & Gas Safety | Gastech",
-  description: `Gastech Combustions products: gas trains, regulation, metering, valves, burners and leak detection from ${REPRESENTED_BRAND_LIST}.`,
+  title: "Gas Trains, Gas Regulation, Metering & Gas Safety | Gastech",
+  description: `Gastech Combustions products: gas trains, regulation, metering, valves and leak detection from ${REPRESENTED_BRAND_LIST}.`,
   path: "/products/",
-  keywords: ["industrial burners", "gas regulators", "flow meters", "gas trains", "gas valves", "gas leak detection", "India"],
+  keywords: ["gas regulators", "flow meters", "gas trains", "gas valves", "gas leak detection", "India"],
 });
 
 const IMG = "/images";  // self-hosted copy of the catalogue images
@@ -27,7 +27,7 @@ const CHIPS = {
 };
 
 /* Brand order: Gas Trains (the product USP) first, then Pietro Fiorentini, then
-   Electrogas and Gasvigil, then the burners. Each group is its own section so every
+   Electrogas and Gasvigil. Each group is its own section so every
    hero anchor lands on a section that holds exactly what its label says. */
 const GROUPS: Group[] = [
   {
@@ -58,16 +58,6 @@ const GROUPS: Group[] = [
     cards: [
       { slug: "valves", img: `${IMG}/cutouts/eg-butterfly-vf.webp`, desc: "Motorised, butterfly and port valves." },
       { slug: "gasvigil", img: `${IMG}/Gasvigil/GV%20108%20Gas%20Detector.jpg`, desc: "Fixed, panelled, stand-alone and portable leak detection with auto shutoff." },
-    ],
-  },
-  {
-    id: "burners",
-    title: "Oil and dual-fuel burners.",
-    sub: "One-stage to modulating burners for light oil and dual-fuel duty, sized to your boiler or process.",
-    grid: "pc-grid pc-grid--2",
-    cards: [
-      { slug: "light-oil-burners", img: `${IMG}/cutouts/oil-burner-modulating.webp`, desc: "Gasoil and kerosene burners, 14 to 5340 kW, one-stage to modulating." },
-      { slug: "dual-fuel-burners", img: `${IMG}/cutouts/dual-fuel-burner-modulating.webp`, desc: "Gas and light-oil burners, 163 to 5000 kW, for fuel-security." },
     ],
   },
 ];

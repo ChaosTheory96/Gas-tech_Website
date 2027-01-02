@@ -13,11 +13,11 @@ import { EnquiryButton } from "@/components/enquiry";
 export const metadata = buildMetadata({
   title: "Leading Gas Train Manufacturer in India | Gastech",
   description:
-    `Indian gas train maker supplying ${REPRESENTED_BRAND_LIST}: regulators, valves, burners, meters, leak detection.`,
+    `Indian gas train maker supplying ${REPRESENTED_BRAND_LIST}: regulators, valves, meters, leak detection.`,
   path: "/",
   image: "/assets/og-image.png",
   keywords: [
-    "industrial burners India", "light oil burners", "Pietro Fiorentini gas regulators",
+    "gas train manufacturer India", "Electrogas gas valves", "Pietro Fiorentini gas regulators",
     "gas metering station", "gas leak detection India", "gas train skid", "hydrogen ready gas systems",
   ],
 });
@@ -44,14 +44,13 @@ const CAPABILITIES = [
   { idx: "01", img: `${IMG}/gas-train/steel-plant.webp`, alt: "Gastech gas train for a steel plant: yellow pipework, regulators and control cabinet on a skid", href: toRoute("gas-trains"), title: "Complete Gas Handling Systems", desc: "Engineered and manufactured by Gastech: complete skid-mounted gas trains with shut-off valves, filters, regulators, pressure switches and flow meters, configured to your duty.", specs: ["Customised", "Reliable & safe", "Application-specific"], flag: true },
   { idx: "02", img: `${IMG}/gas-train/compact-monoblock.jpg`, alt: "Gas regulation station: filter, regulator and gauges on a compact skid", href: toRoute("pressure-regulators"), title: "Gas Regulation Stations", desc: `${BRAND.pf.name} regulation and pressure-control stations for safe, steady supply, with hydrogen solutions.`, specs: ["Regulation & safety", "Sized to flow", "Hydrogen solutions"], brands: ["pf", "gastech"] },
   { idx: "03", img: `${IMG}/gas-train/flowmeter-bypass.jpg`, alt: "Gas metering station with flow meter and bypass", href: toRoute("flow-meters"), title: "Gas Metering & Flow Meters", desc: `${BRAND.pf.name} metering stations and flow meters with electronic volume correction for precise measurement.`, specs: ["Turbine & rotary", "Electronic correction", "Turnkey build"], brands: ["pf", "gastech"] },
-  { idx: "04", img: `${IMG}/cutouts/oil-burner-modulating.webp`, alt: "Light oil burner", href: toRoute("light-oil-burners"), title: "Oil Burners", desc: "Light oil burners delivering reliable, efficient combustion.", specs: ["Light oil", "Energy-saving", "Sized to load"] },
-  { idx: "05", img: `${IMG}/cutouts/gv-stand-alone.webp`, alt: "Gas leak detection and shutoff", href: toRoute("gasvigil"), title: "Gas Leak Detection & Shutoff", desc: `${BRAND.gasvigil.name} leak detection with automatic shutoff to protect people and plant.`, specs: ["Continuous sensing", "Auto shutoff", "Alarm & interlock"] },
+  { idx: "04", img: `${IMG}/cutouts/gv-stand-alone.webp`, alt: "Gas leak detection and shutoff", href: toRoute("gasvigil"), title: "Gas Leak Detection & Shutoff", desc: `${BRAND.gasvigil.name} leak detection with automatic shutoff to protect people and plant.`, specs: ["Continuous sensing", "Auto shutoff", "Alarm & interlock"] },
 ] satisfies Capability[];
 
 /* Spotlight slides in brand priority: Pietro Fiorentini, Gastech, Electrogas, then the rest.
    Wording and links come from CAPABILITIES above. */
 const CUT = `${IMG}/cutouts`;
-const [TRAINS, REGULATION, METERING, OIL_BURNERS, LEAK] = CAPABILITIES;
+const [TRAINS, REGULATION, METERING, LEAK] = CAPABILITIES;
 const slide = (c: (typeof CAPABILITIES)[number], short: string, img: string, plate = false): SpotlightItem =>
   ({ short, title: c.title, desc: c.desc, specs: c.specs, href: c.href, alt: c.alt, img: `${CUT}/${img}`, plate });
 const SPOTLIGHT: SpotlightItem[] = [
@@ -65,12 +64,11 @@ const SPOTLIGHT: SpotlightItem[] = [
   slide(REGULATION, "Regulation", "pf-reflux-819.webp", true),
   {
     short: "Valves", title: "Butterfly Valves & More",
-    desc: `${BRAND.electrogas.name} butterfly, motorised and port valves for gas lines, specified with regulation and burners on a Gastech gas train.`,
+    desc: `${BRAND.electrogas.name} butterfly, motorised and port valves for gas lines, specified with regulation on a Gastech gas train.`,
     specs: ["Butterfly", "Motorised", "Port"], href: toRoute("valves"),
     types: ["Butterfly valves", "Motorised valves", "Port valves"],
   },
   slide(METERING, "Metering", "pf-im-tm.webp", true),
-  slide(OIL_BURNERS, "Oil burners", "oil-burner-modulating.webp"),
   slide(LEAK, "Leak detection", "cat-gv-108-gas-detector.webp"),
 ];
 
@@ -163,7 +161,7 @@ export default function HomePage() {
             <div className="cta-head">
               <div className="cta-head-copy">
                 <h2 id="contact-h" data-reveal>Start with the duty. <u>We will size the system.</u></h2>
-                <p className="sub" data-reveal>Send us your gas type, flow and pressure. We come back with a recommended gas train, regulator or burner and a quotation.</p>
+                <p className="sub" data-reveal>Send us your gas type, flow and pressure. We come back with a recommended gas train, regulator or valve and a quotation.</p>
               </div>
               <div className="cta-actions" data-reveal>
                 <EnquiryButton className="btn btn--primary fx-magnetic" type="sales" product="General enquiry">Request a quote</EnquiryButton>

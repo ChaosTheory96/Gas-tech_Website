@@ -25,7 +25,7 @@ const STEPS = [
   { short: "Regulator", tag: "PR-01", title: "Pressure regulation", text: "The diaphragm senses outlet pressure and balances it against the spring, opening or closing the valve to hold it steady." },
   { short: "Relief", tag: "PSV-01", title: "Relief", text: "Excess pressure lifts the disc off its seat and vents, protecting the equipment downstream." },
   { short: "Meter", tag: "FM-01", title: "Metering", text: "The gas turns a turbine rotor, and its revolutions are counted as volume." },
-  { short: "Outlet", tag: "V-02", title: "Outlet isolation", text: "Separates the train from the burner or plant it feeds." },
+  { short: "Outlet", tag: "V-02", title: "Outlet isolation", text: "Separates the train from the plant it feeds." },
 ];
 
 const LAST = STAGES - 1;

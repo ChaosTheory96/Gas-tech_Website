@@ -75,92 +75,6 @@ const VALVE_TYPES: NonNullable<Product["types"]> = [
 
 const ALL_PRODUCTS: Product[] = [
   {
-    slug: "light-oil-burners",
-    route: "/products/burners/oil-burners/",
-    navLabel: "Oil Burners",
-    card: { tag: "Combustion", line: "Gasoil and kerosene, one-stage to modulating.", fact: "14 to 5340 kW" },
-    brandline: [BRAND.gastech.name, "Oil Burners"],
-    brandIds: [],
-    h1: "Industrial Light Oil Burners",
-    metaTitle: "Industrial Light Oil Burners | Gastech",
-    metaDescription:
-      "Light oil burners from 14 kW to 5,340 kW for boilers and furnaces. Supplied across India with installation and AMC.",
-    lead: "One-stage, two-stage, three-stage and modulating light oil burners fired on gasoil or kerosene. Gastech supplies, sizes and services light oil burners for steam, hot-water and process boilers across heating duty.",
-    specs: [
-      { value: "14 to 5340 kW", label: "Output range" },
-      { value: "Gasoil / Kerosene", label: "Light fuels" },
-      { value: "4 control modes", label: "One to modulating" },
-      { value: "Boilers", label: "Steam & hot-water" },
-    ],
-    slides: [
-      { cap: "Light-oil burner / One-stage", src: "/images/cutouts/oil-burner-one-stage.webp", alt: "One-stage light-oil burner" },
-      { cap: "Light-oil burner / Two-stage", src: "/images/cutouts/oil-burner-two-stage.webp", alt: "Two-stage light-oil burner" },
-      { cap: "Light-oil burner / Three-stage", src: "/images/cutouts/oil-burner-three-stage.webp", alt: "Three-stage light-oil burner" },
-      { cap: "Light-oil burner / Modulating", src: "/images/cutouts/oil-burner-modulating.webp", alt: "Modulating light-oil burner" },
-    ],
-    modelTitle: "Four firing modes, one light fuel.",
-    modelSub: "Capacities below are from the Gastech light oil range. Every burner is matched to your boiler, output and duty.",
-    grid: 4,
-    variants: [
-      { idx: "01", kicker: "On / Off", title: "One-Stage", spec: "23.8 to 240 kW", desc: "Single-output firing for steady heat demand in small boilers and light heating duty." },
-      { idx: "02", kicker: "High / Low", title: "Two-Stage", spec: "14 to 296 kW", desc: "Two output levels match demand more closely across civil and light-industrial boilers." },
-      { idx: "03", kicker: "Stepped", title: "Three-Stage", spec: "830 to 5340 kW", desc: "Three output steps give finer capacity control for larger steam and hot-water boilers." },
-      { idx: "04", kicker: "Continuous", title: "Modulating", spec: "415 to 4340 kW", desc: "Continuous output control holds set temperature or pressure under varying load." },
-    ],
-    specTitle: "Sized to your duty.",
-    specRows: [
-      { k: "Fuels", v: "Light oil" },
-      { k: "Applications", v: "Steam boilers, hot-water boilers, process and diathermic heating" },
-    ],
-    related: ["gas-trains", "dual-fuel-burners", "pressure-regulators", "safety-valves"],
-    faq: [
-      { q: "What fuels do light oil burners use?", a: "Light oil burners fire gasoil or kerosene, depending on the model." },
-      { q: "Can one boiler run on gas and oil?", a: "Yes. A dual-fuel burner runs on gas or light oil and switches between them, so the boiler keeps firing if one fuel is cut." },
-      { q: "Where are they applied?", a: "Steam boilers, hot-water boilers and process / diathermic heating duty." },
-    ],
-  },
-  {
-    slug: "dual-fuel-burners",
-    route: "/products/burners/dual-fuel-burners/",
-    navLabel: "Dual Fuel Burners",
-    card: { tag: "Combustion", line: "Gas and light oil, for fuel security.", fact: "163 to 5000 kW" },
-    brandline: [BRAND.gastech.name, "Dual Fuel"],
-    brandIds: [],
-    h1: "Dual-Fuel Burners",
-    metaTitle: "Dual-Fuel Burners: Gas and Oil | Gastech Combustions",
-    metaDescription:
-      "Dual fuel burners: two stage 163-1,395 kW and modulating 407-5,000 kW. Switch between gas and oil. Supply and AMC from Gastech across India.",
-    lead: "Burners that run on gas, on light oil, or on both, so a fuel supply interruption does not stop your process. Gastech supplies, sizes and services dual fuel burners for boilers and heating duty where fuel flexibility and continuity matter.",
-    specs: [
-      { value: "163 to 5000 kW", label: "Output range" },
-      { value: "Gas + Light Oil", label: "Dual-fuel firing" },
-      { value: "2 control modes", label: "Two-stage & modulating" },
-      { value: "Fuel backup", label: "Run-through security" },
-    ],
-    slides: [
-      { cap: "Dual-fuel burner / Two-stage", src: "/images/cutouts/dual-fuel-burner-two-stage.webp", alt: "Two-stage dual-fuel burner" },
-      { cap: "Dual-fuel burner / Modulating", src: "/images/cutouts/dual-fuel-burner-modulating.webp", alt: "Modulating dual-fuel burner" },
-    ],
-    modelTitle: "Two fuels, two control modes.",
-    modelSub: "Capacities below are from the Gastech dual fuel range. Every burner is matched to your boiler, fuels and duty.",
-    grid: 3,
-    variants: [
-      { idx: "01", kicker: "High / Low", title: "Two-Stage", spec: "163 to 1395 kW", desc: "Two output levels fired on gas or oil, matching demand across civil and industrial boilers." },
-      { idx: "02", kicker: "Continuous", title: "Modulating", spec: "407 to 5000 kW", desc: "Continuous output control holds set temperature or pressure while switching between fuels." },
-      { idx: "03", kicker: "Fuel security", title: "Why dual fuel", img: "/images/gas-train/genset-dual-fuel-kit.jpg", alt: "Dual fuel gas train kit", sub: "Gas · light oil · combination", desc: "A second fuel keeps heat and steam online if the primary gas supply is cut, de-pressurised or priced out." },
-    ],
-    specTitle: "Sized to your duty.",
-    specRows: [
-      { k: "Fuels", v: "Natural gas or LPG with light-oil (gasoil) backup, selected for the application" },
-      { k: "Applications", v: "Steam boilers, hot-water boilers and process heating with fuel-security requirements" },
-    ],
-    related: ["gas-trains", "light-oil-burners", "pressure-regulators", "safety-valves"],
-    faq: [
-      { q: "Why choose a dual fuel burner?", a: "A dual-fuel burner fires gas or light oil, so firing continues if one fuel supply is interrupted. It is available in two-stage and modulating ranges, and the fuel configuration is confirmed for the application." },
-      { q: "Can a diesel genset run on dual fuel?", a: "Yes. Gastech builds gas trains for dual-fuel genset kits (see Gas Trains)." },
-    ],
-  },
-  {
     slug: "pressure-regulators",
     route: "/products/gas-regulation/pressure-regulators/",
     navLabel: "Gas Pressure Regulators",
@@ -193,7 +107,7 @@ const ALL_PRODUCTS: Product[] = [
       { idx: "02", kicker: "Direct operated", title: "Medium / Low Pressure", img: "/images/cutouts/pf-dival-500.webp", alt: "Pietro Fiorentini DIVAL 500 direct-operated regulator", spec: 'DN 3/4" to 8"', sub: "Up to 20 bar design pressure", desc: "Plant and works regulation where a compact direct-acting regulator is enough.", list: ["DIVAL 500", "DIVAL 600", "NORVAL", "HP 100"] },
       { idx: "03", kicker: "Direct operated", title: "High / Medium Pressure - Direct", img: "/images/cutouts/pf-staflux-185.webp", alt: "STAFLUX 185 regulator", spec: 'DN 3/4" to 2"', sub: "Direct-operated regulator family", desc: "Direct-operated regulators listed for high and medium pressure. Confirm model-specific ratings when selecting a unit.", list: ["STAFLUX 185", "DIVAL 160 AP"] },
       { idx: "04", kicker: "Pilot operated", title: "Medium / Low Pressure - Pilot", img: "/images/cutouts/pf-aperval.webp", alt: "APERVAL regulator", spec: 'DN 1" to 4"', sub: "Up to 25 bar design pressure", desc: "Pilot-operated regulators listed for medium and low pressure.", list: ["APERVAL", "DIXI", "REVAL 182"] },
-      { idx: "05", kicker: "Direct operated", title: "Low Pressure & Governors", img: "/images/cutouts/pf-fe.webp", alt: "Pietro Fiorentini FE 10 low pressure regulator", spec: 'DN 1/2" to 1"', sub: "Up to 8.6 bar design pressure", desc: "Low-pressure governors for burners, appliances and meter-set applications.", list: ["FE 10 / 25 / 50 / 100"] },
+      { idx: "05", kicker: "Direct operated", title: "Low Pressure & Governors", img: "/images/cutouts/pf-fe.webp", alt: "Pietro Fiorentini FE 10 low pressure regulator", spec: 'DN 1/2" to 1"', sub: "Up to 8.6 bar design pressure", desc: "Low-pressure governors for appliances and meter-set applications.", list: ["FE 10 / 25 / 50 / 100"] },
     ],
     specTitle: "Family comparison.",
     columns: {
@@ -214,7 +128,7 @@ const ALL_PRODUCTS: Product[] = [
       { k: "Standards", v: "ASME B16.5 flange classes and PN 16 to ISO 7005" },
       { k: "Options", v: "Relief valves and slam shut-off valves for complete regulation trains" },
     ],
-    related: ["gas-trains", "flow-meters", "safety-valves", "light-oil-burners"],
+    related: ["gas-trains", "flow-meters", "safety-valves", "valves"],
     faq: [
       { q: "Which gas types do Pietro Fiorentini regulators handle?", a: "Natural gas, LPG, biogas and other non-corrosive gases." },
       { q: "Can you supply a complete regulation train?", a: "Yes. With relief and slam shut-off valves, filters and metering, built as a Gastech gas train or regulating station." },
@@ -308,7 +222,7 @@ const ALL_PRODUCTS: Product[] = [
     variants: [
       { idx: "01", kicker: "Isolation", title: "Slam Shut Off Valves", img: "/images/cutouts/pf-sbc-187.webp", alt: "Pietro Fiorentini SBC 187 slam shut-off valve", spec: "Up to 250 bar", desc: "Fast-acting valves that cut gas flow on overpressure or pressure drop, protecting downstream plant." },
       { idx: "02", kicker: "Relief", title: "Relief Valves", img: "/images/cutouts/pf-pvs-782.webp", alt: "Pietro Fiorentini PVS 782 relief valve", spec: "Up to 102 bar design", sub: "AG class 2.5 / 5 / 10", desc: "Vent on overpressure to hold downstream pressure within a safe band across BP, MP and TR duties." },
-      { idx: "03", kicker: "Governing", title: "Direct-Operated Governors", img: "/images/cutouts/pf-goval.webp", alt: "Pietro Fiorentini GOVAL direct-operated governor", spec: 'DN 1/2" to 4"', sub: "GOVAL, STD, ZERO, RATIO", desc: "Maintain a set downstream pressure for low-pressure burners, appliances and meter-set duty." },
+      { idx: "03", kicker: "Governing", title: "Direct-Operated Governors", img: "/images/cutouts/pf-goval.webp", alt: "Pietro Fiorentini GOVAL direct-operated governor", spec: 'DN 1/2" to 4"', sub: "GOVAL, STD, ZERO, RATIO", desc: "Maintain a set downstream pressure for low-pressure appliances and meter-set duty." },
     ],
     specTitle: "Device comparison.",
     columns: {
@@ -343,8 +257,8 @@ const ALL_PRODUCTS: Product[] = [
     h1: "Gas Trains: Custom, Skid-Mounted, Application-Specific",
     metaTitle: "Gas Train Manufacturer in India: Skid-Mounted | Gastech",
     metaDescription:
-      "Gastech Combustions designs and manufactures custom skid-mounted gas trains for burners, boilers and furnaces in India. Regulators, SSOV, filters, meters.",
-    lead: "Engineered and manufactured for safe, reliable and precise control of fuel-gas supply to industrial burners and combustion systems. Each train is configured to your duty and supplied as a complete skid-mounted assembly.",
+      "Gastech Combustions designs and manufactures custom skid-mounted gas trains for boilers, furnaces and combustion systems in India. Regulators, SSOV, filters, meters.",
+    lead: "Engineered and manufactured for safe, reliable and precise control of fuel-gas supply to boilers, furnaces and combustion systems. Each train is configured to your duty and supplied as a complete skid-mounted assembly.",
     specs: [
       { value: "Skid-mounted", label: "Complete assembly" },
       { value: "Application-based", label: "Configured to duty" },
@@ -356,24 +270,24 @@ const ALL_PRODUCTS: Product[] = [
       { cap: "Long-run gas train skid with filter and regulator", src: `${IMG}/gas-train/gt-skid-long.jpg`, alt: "Gastech gas train with ball valves, filter, regulator and gauge on yellow pipework" },
       { cap: "Gas train skid with control cabinet", src: `${IMG}/gas-train/gt-skid-cabinet.jpg`, alt: "Gastech gas train on a grey frame with filter, regulator and control cabinet" },
       { cap: "Flow meter bypass skid on a painted frame", src: `${IMG}/gas-train/gt-workshop-bypass.webp`, alt: "Gastech flow meter bypass skid with yellow pipework and a display, on a white frame in the workshop" },
-      { cap: "Compact gas train for monoblock and package burners", src: `${IMG}/gas-train/compact-monoblock.jpg`, alt: "Gastech compact gas train: ball valve, filter, regulator and gauges on yellow pipework" },
-      { cap: "Customised gas train for monoblock burners", src: `${IMG}/gas-train/customized-monoblock.jpg`, alt: "Gastech customised gas train with regulators and gauges on a skid" },
+      { cap: "Compact gas train for monoblock and package systems", src: `${IMG}/gas-train/compact-monoblock.jpg`, alt: "Gastech compact gas train: ball valve, filter, regulator and gauges on yellow pipework" },
+      { cap: "Customised gas train for monoblock systems", src: `${IMG}/gas-train/customized-monoblock.jpg`, alt: "Gastech customised gas train with regulators and gauges on a skid" },
       { cap: "Gas train for a textile stenter machine", src: `${IMG}/gas-train/textile-stenter.jpg`, alt: "Gastech gas train on a tubular frame for a textile stenter machine" },
       { cap: "Gas train for a steel plant", src: `${IMG}/gas-train/steel-plant.webp`, alt: "Gastech gas train with regulators and control cabinet for a steel plant" },
       { cap: "Gas train for a dual fuel kit (genset)", src: `${IMG}/gas-train/genset-dual-fuel-kit.jpg`, alt: "Gastech gas train for a dual fuel genset kit" },
       { cap: "Flow meter with bypass assembly, EVC and ISB for RS485", src: `${IMG}/gas-train/flowmeter-bypass.jpg`, alt: "Gastech flow-meter bypass skid with control cabinet" },
     ],
     modelTitle: "Three ways we build a train.",
-    modelSub: "From a compact skid for a single burner to a full application gas supply, each train is engineered around the duty.",
+    modelSub: "From a compact skid for a single line to a full application gas supply, each train is engineered around the duty.",
     grid: 3,
     variants: [
-      { idx: "01", kicker: "Compact", title: "Monoblock / Package Burners", img: "/images/gas-train/compact-monoblock.jpg", alt: "Compact monoblock gas train for package burners", desc: "Compact and customised trains that feed gas to monoblock and package burners, sized for boilers and single-burner duty." },
+      { idx: "01", kicker: "Compact", title: "Monoblock / Package Trains", img: "/images/gas-train/compact-monoblock.jpg", alt: "Compact monoblock gas train for package systems", desc: "Compact and customised trains for monoblock and package combustion systems, sized for boilers and single-point duty." },
       { idx: "02", kicker: "Application", title: "Process & Plant Trains", img: "/images/gas-train/steel-plant.webp", alt: "Gas train for a steel plant process", desc: "Dedicated gas supply for textile stenter machines, dual-fuel gensets, galvanising plants and steel-plant furnaces." },
       { idx: "03", kicker: "Turnkey", title: "Metering & Regulation Skids", img: "/images/gas-train/flowmeter-bypass.jpg", alt: "Skid with flow meter bypass and electronic volume correction", desc: "Flow-meter bypass assemblies with electronic volume correction and communication, built as a complete skid." },
     ],
     assembly: [
       { idx: "", kicker: "Isolation", title: "Shut-off valves", icon: "shield", img: "/images/cutouts/pf-sbc-187.webp", alt: "Safety shut-off valve", desc: "Manual and safety shut-off valves for positive gas isolation." },
-      { idx: "", kicker: "Conditioning", title: "Filters", icon: "manifold", img: "/images/gas-train/compact-monoblock.jpg", alt: "Gas train filter section on a compact monoblock", desc: "Gas filtration that protects regulators, meters and burners downstream." },
+      { idx: "", kicker: "Conditioning", title: "Filters", icon: "manifold", img: "/images/gas-train/compact-monoblock.jpg", alt: "Gas train filter section on a compact monoblock", desc: "Gas filtration that protects regulators, meters and equipment downstream." },
       { idx: "", kicker: "Control", title: "Pressure regulators", icon: "gauge", img: "/images/cutouts/pf-fex.webp", alt: "Gas pressure regulator", desc: "Regulators that hold downstream pressure steady across the flow range." },
       { idx: "", kicker: "Monitoring", title: "Switches & meters", icon: "flow", img: "/images/cutouts/pf-im-tm.webp", alt: "Gas turbine flow meter", desc: "Pressure switches and flow meters for supervision and measurement." },
     ],
@@ -382,7 +296,7 @@ const ALL_PRODUCTS: Product[] = [
       { k: "Supply form", v: "Complete skid-mounted assembly, engineered and manufactured by Gastech" },
       { k: "Configuration basis", v: "Gas type, flow, inlet and outlet pressure, safety requirements and applicable standards" },
     ],
-    related: ["pressure-regulators", "safety-valves", "flow-meters", "light-oil-burners"],
+    related: ["pressure-regulators", "safety-valves", "flow-meters", "valves"],
     faq: [
       { q: "Can you build a train for a dual-fuel genset?", a: "Yes. We build gas trains for dual-fuel genset kits, as well as for textile stenter machines, galvanising plants and steel-plant furnaces." },
       { q: "Can metering come with the train?", a: "Yes. We build flow-meter bypass assemblies with electronic volume correction and RS485 communication as a complete skid." },
@@ -400,8 +314,8 @@ const ALL_PRODUCTS: Product[] = [
     h1: "Electrogas Valves: Motorised, Butterfly and Port",
     metaTitle: "Electrogas Gas Valves: Motorised, Butterfly, Port | Gastech",
     metaDescription:
-      "Electrogas motorised, butterfly and port valves for gas lines, specified with regulation and burners on a Gastech gas train.",
-    lead: "Motorised, butterfly and port valves for gas lines. Gastech specifies Electrogas valves together with the regulation, metering and burners on your gas train, so isolation and control are selected as one system.",
+      "Electrogas motorised, butterfly and port valves for gas lines, specified with regulation on a Gastech gas train.",
+    lead: "Motorised, butterfly and port valves for gas lines. Gastech specifies Electrogas valves together with the regulation and metering on your gas train, so isolation and control are selected as one system.",
     specs: [
       { value: "Motorised", label: "Valves" },
       { value: "Butterfly", label: "Valves" },
@@ -423,10 +337,10 @@ const ALL_PRODUCTS: Product[] = [
       { k: "Brand", v: BRAND.electrogas.name },
       { k: "Valve types", v: "Motorised, butterfly and port valves" },
       { k: "Selection basis", v: "Gas type, line size, pressure, safety requirements and applicable standards" },
-      { k: "Typical use", v: "Together with Pietro Fiorentini regulation, burners and Gasvigil detection on a Gastech gas train" },
+      { k: "Typical use", v: "Together with Pietro Fiorentini regulation and Gasvigil detection on a Gastech gas train" },
       { k: "Datasheets", v: "Models, sizes and ratings are confirmed per application on request" },
     ],
-    related: ["gas-trains", "pressure-regulators", "safety-valves", "light-oil-burners"],
+    related: ["gas-trains", "pressure-regulators", "safety-valves", "flow-meters"],
     faq: [
       { q: "Which Electrogas valves do you supply?", a: "Motorised, butterfly and port valves for gas lines." },
       { q: "How do I choose a valve?", a: "Send us the gas type, line size, pressure and safety requirements. We specify the valve together with the rest of your gas train and send a quotation." },
@@ -480,7 +394,7 @@ const ALL_PRODUCTS: Product[] = [
             { k: "Output", v: "Alarm and automatic gas-shutoff interlock" },
       { k: "Configuration", v: "Single stand-alone point to multi-zone panelled systems" },
     ],
-    related: ["gas-trains", "pressure-regulators", "safety-valves", "light-oil-burners"],
+    related: ["gas-trains", "pressure-regulators", "safety-valves", "flow-meters"],
     faq: [
       { q: "Which gases can Gasvigil detect?", a: "Combustible gases such as LPG, LNG, methane, propane, butane and hydrogen, toxic gases such as H₂S, CO, chlorine, ammonia and SO₂, and oxygen and carbon dioxide. The GV 108 datasheet lists every gas." },
       { q: "Does it just alarm or also act?", a: "It alarms and provides an automatic gas-shutoff interlock, from a single stand-alone point to multi-zone panelled systems." },
@@ -567,9 +481,9 @@ export function getProduct(slug: string): Product | undefined {
 
 /**
  * Resolve a product from the segments a catch-all route receives, e.g.
- * ("/products/", ["burners","oil-burners"]). The prefix is required: a route
+ * ("/products/", ["gas-regulation","pressure-regulators"]). The prefix is required: a route
  * folder only ever hands over the segments beneath it, so rebuilding the path
- * without it would look up "/burners/oil-burners/" and miss every product.
+ * without it would look up "/gas-regulation/pressure-regulators/" and miss every product.
  */
 export function getProductByRoute(
   prefix: string,

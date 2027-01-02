@@ -1,4 +1,4 @@
-/* Nested product URLs under /products/ — burners, gas regulation, measurement.
+/* Nested product URLs under /products/ — gas regulation, measurement, valves.
    Owns every depth the client scheme uses. /products/ itself stays with the
    sibling page.tsx, which is why this is a required catch-all, not an optional
    one: the two can never claim the same URL. */

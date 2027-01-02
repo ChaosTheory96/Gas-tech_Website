@@ -9,7 +9,7 @@ import { SITE, absoluteUrl } from "./site";
 type Opts = {
   title: string;
   description: string;
-  path?: string; // route path on the client scheme, e.g. "/products/burners/oil-burners/"
+  path?: string; // route path on the client scheme, e.g. "/products/gas-regulation/pressure-regulators/"
   image?: string; // absolute or root-relative; defaults to logo
   type?: "website" | "article" | "profile";
   noindex?: boolean;

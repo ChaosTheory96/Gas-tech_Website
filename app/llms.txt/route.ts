@@ -12,7 +12,7 @@ export function GET() {
   lines.push("");
   lines.push(`> ${SITE.description}`);
   lines.push("");
-  lines.push("Gastech Combustions engineers and manufactures gas trains as complete skid-mounted assemblies, and supplies and integrates Pietro Fiorentini gas regulation and metering, Electrogas valves, industrial burners and Gasvigil gas-leak detection. It also converts diesel generators to run on dual fuel. We supply, size, install, commission and service complete gas systems.");
+  lines.push("Gastech Combustions engineers and manufactures gas trains as complete skid-mounted assemblies, and supplies and integrates Pietro Fiorentini gas regulation and metering, Electrogas valves and Gasvigil gas-leak detection. It also converts diesel generators to run on dual fuel. We supply, size, install, commission and service complete gas systems.");
   lines.push("");
   lines.push("## Key facts");
   lines.push(`- Legal name: ${SITE.legalName}`);

@@ -13,13 +13,13 @@ import { EnquiryButton } from "@/components/enquiry";
 
 export const metadata: Metadata = {
   title: "Page not found | Gastech",
-  description: "This page does not exist. Use the links to find gas trains, regulation, metering, burners and gas leak detection.",
+  description: "This page does not exist. Use the links to find gas trains, regulation, metering, valves and gas leak detection.",
   robots: { index: false, follow: false },
   alternates: {},
 };
 
 const WAYPOINTS = [
-  { href: "/products/", label: "Products", sub: "Burners, regulation, metering and gas safety" },
+  { href: "/products/", label: "Products", sub: "Gas trains, regulation, metering and gas safety" },
   { href: "/services/", label: "Services", sub: "Consultancy, installation and annual maintenance" },
   { href: "/brands/", label: "Brands", sub: REPRESENTED_BRAND_LIST },
   { href: "/contact-us/", label: "Contact", sub: "Talk to an engineer" },
@@ -36,8 +36,8 @@ export default function NotFound() {
             <span className="line"><em>on this line.</em></span>
           </h1>
           <p className="lede" data-reveal>
-            The page you asked for has moved or never existed. The burner,
-            regulator or gas system you want is still one click away.
+            The page you asked for has moved or never existed. The gas train,
+            regulator or valve you want is still one click away.
           </p>
 
           {/* pipe feed flowing to a closed valve; dead leg beyond it */}

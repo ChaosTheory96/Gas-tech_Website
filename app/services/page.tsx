@@ -8,11 +8,11 @@ import { PageHero } from "@/components/PageHero";
 import ServiceStation, { type ServiceData } from "@/components/ServiceStation";
 
 export const metadata = buildMetadata({
-  title: "Burner Installation, Commissioning & AMC | Gastech",
+  title: "Gas System Installation, Commissioning & AMC | Gastech",
   description:
-    "Installation, commissioning and annual maintenance contracts for industrial burners and gas systems in Pune and Maharashtra. Do it right first time.",
+    "Installation, commissioning and annual maintenance contracts for industrial gas systems in Pune and Maharashtra. Do it right first time.",
   path: "/services/",
-  keywords: ["burner services", "installation and commissioning", "annual maintenance contract", "technical consultancy", "Pune"],
+  keywords: ["gas system services", "installation and commissioning", "annual maintenance contract", "technical consultancy", "Pune"],
 });
 
 // One dedicated section per service line. Every word is carried over from the
@@ -41,7 +41,7 @@ const SERVICES: ServiceEntry[] = [
     title: "Installation & Commissioning",
     lead: "Expert installation and thorough testing and calibration, from initial setup to final activation, so your system fires up and runs efficiently.",
     points: [
-      { label: "Expert Installation", text: "skilled technicians set up your burner safely to manufacturer specifications and industry standards." },
+      { label: "Expert Installation", text: "skilled technicians set up your gas system safely to manufacturer specifications and industry standards." },
       { label: "Comprehensive Commissioning", text: "detailed testing and calibration of all parameters, configurations and connections." },
     ],
     img: "/images/editorial/pipework.webp",
@@ -51,9 +51,9 @@ const SERVICES: ServiceEntry[] = [
   },
   {
     title: "Annual Maintenance Contract",
-    lead: "Comprehensive support for your burners and gas systems, designed to ensure optimal performance and minimise downtime through proactive care.",
+    lead: "Comprehensive support for your gas systems, designed to ensure optimal performance and minimise downtime through proactive care.",
     points: [
-      { label: "Scheduled Maintenance", text: "regularly planned inspections and servicing to keep your burner running efficiently and catch issues early." },
+      { label: "Scheduled Maintenance", text: "regularly planned inspections and servicing to keep your system running efficiently and catch issues early." },
       { label: "Priority Support", text: "dedicated team with priority response for any issue or emergency, minimising disruption." },
     ],
     img: "/images/editorial/inspection.webp",
@@ -73,7 +73,7 @@ export default function ServicesPage() {
           collectionPageSchema(
             "/services/",
             "Services: Installation, Commissioning and AMC",
-            "Installation, commissioning and annual maintenance contracts for industrial burners and gas systems in Pune and Maharashtra. Do it right first time.",
+            "Installation, commissioning and annual maintenance contracts for industrial gas systems in Pune and Maharashtra. Do it right first time.",
           ),
           itemListSchema(
             "Services: Installation, Commissioning and AMC",
@@ -81,8 +81,8 @@ export default function ServicesPage() {
             SERVICES.map((s) => ({ name: s.title, desc: s.lead })),
           ),
           serviceSchema(
-            "Burner and gas system services",
-            "Technical consultancy, installation and commissioning, and annual maintenance contracts for industrial burners and gas systems in Pune.",
+            "Gas system services",
+            "Technical consultancy, installation and commissioning, and annual maintenance contracts for industrial gas systems in Pune.",
             "/services/"
           ),
         ]}

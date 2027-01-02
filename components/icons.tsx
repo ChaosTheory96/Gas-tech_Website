@@ -46,8 +46,7 @@ const SHAPES: Record<string, string> = {
 };
 
 /* Site icon name -> shape. Several site names can share one shape. The mega-menu
-   set: drop = light oil burners, dual = dual fuel (half and half), skid = gas
-   trains (equipment grouped on a skid), siren = leak detection. */
+   set: skid = gas trains (equipment grouped on a skid), siren = leak detection. */
 const GLYPHS: Record<string, string> = {
   arrow: "arrow-right",
   "arrow-dl": "arrow-up-right",

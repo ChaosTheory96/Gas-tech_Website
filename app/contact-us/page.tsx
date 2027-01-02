@@ -9,9 +9,9 @@ import { PageHero } from "@/components/PageHero";
 export const metadata = buildMetadata({
   title: "Contact Gastech Combustions | Pune Gas Train Supplier",
   description:
-    "Contact Gastech Combustions, Bavdhan Khurd, Pune. Send an enquiry or email us for gas trains, regulators, burners and leak detectors.",
+    "Contact Gastech Combustions, Bavdhan Khurd, Pune. Send an enquiry or email us for gas trains, regulators, valves and leak detectors.",
   path: "/contact-us/",
-  keywords: ["contact gastech", "burner company pune", "burner enquiry", "gas systems contact", "Pune"],
+  keywords: ["contact gastech", "gas train supplier pune", "gas system enquiry", "gas systems contact", "Pune"],
 });
 
 const C = SITE.contact;
@@ -26,7 +26,7 @@ export default function ContactPage() {
           contactPageSchema(
             "/contact-us/",
             "Contact Gastech Combustions",
-            "Contact Gastech Combustions, Bavdhan Khurd, Pune. Send an enquiry or email us for gas trains, regulators, burners and leak detectors.",
+            "Contact Gastech Combustions, Bavdhan Khurd, Pune. Send an enquiry or email us for gas trains, regulators, valves and leak detectors.",
           ),
           localBusinessSchema(),
         ]}
@@ -39,7 +39,7 @@ export default function ContactPage() {
             <span className="line">Contact{" "}</span>
             <span className="line"><em>Gastech Combustions</em></span>
           </>}
-          lede={<>Tell us your gas type, duty and site. We will come back with a quotation, a site study or technical advice on burners, gas regulation, metering, valves, leak detection or hydrogen solutions.</>}
+          lede={<>Tell us your gas type, duty and site. We will come back with a quotation, a site study or technical advice on gas regulation, metering, valves, leak detection or hydrogen solutions.</>}
           primary={<EnquiryButton className="btn btn--primary" type="sales" product="Contact">Send an enquiry</EnquiryButton>}
           center
         />

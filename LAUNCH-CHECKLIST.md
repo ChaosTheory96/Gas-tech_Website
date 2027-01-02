@@ -80,4 +80,4 @@ Run these and confirm each. Nothing should be skipped.
 
 ## 6. Still needs the client (content, not code)
 
-Phone number, social links and the map pin; logos and permission for brand images; Electrogas spelling and "port valves"; oil and dual-fuel burner power ranges; Gasvigil datasheet and the "automatic shutoff" claim; "leading manufacturer" and "importer and exporter" proof; workshop photo ownership; product numbers. Tracked in `REMINDERS.md` and the client document.
+Phone number, social links and the map pin; logos and permission for brand images; Electrogas spelling and "port valves"; Gasvigil datasheet and the "automatic shutoff" claim; "leading manufacturer" and "importer and exporter" proof; workshop photo ownership; product numbers. Tracked in `REMINDERS.md` and the client document.
