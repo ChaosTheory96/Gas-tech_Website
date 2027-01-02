@@ -1,5 +1,5 @@
 /* The photo stage shared by the product card and the product carousel: the
-   product stands on a white or brand-red surface, with its category tag and
+   product stands on a white surface, with its category tag and
    brand mark. Cut-outs come from qa/cutouts.py via lib/cutouts.ts. */
 import type { ReactNode } from "react";
 import { BrandMark } from "@/components/BrandLockup";
@@ -27,21 +27,19 @@ export function StageImage({ shot, active = true, eager }: { shot: Shot; active?
 export function Stage({
   tag,
   brand,
-  red,
   icon = "manifold",
   empty,
   children,
 }: {
   tag?: string;
   brand?: BrandId;
-  red?: boolean;
   /** shown when there is no photograph yet */
   icon?: string;
   empty?: boolean;
   children?: ReactNode;
 }) {
   return (
-    <div className={red ? "stage stage--red" : "stage"}>
+    <div className="stage">
       {tag && <span className="stage-tag">{tag}</span>}
       {brand && (
         <span className="stage-chip">

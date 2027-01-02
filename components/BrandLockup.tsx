@@ -5,6 +5,7 @@
    set on the Brands hero).
    --------------------------------------------------------------------------- */
 import { BRAND, type BrandId, type BrandLogo } from "@/lib/site";
+import { Wordmark } from "./Wordmark";
 
 export function BrandMark({ id }: { id: BrandId }) {
   const { name } = BRAND[id];
@@ -14,7 +15,7 @@ export function BrandMark({ id }: { id: BrandId }) {
     <span className={logo.emblem ? "brand-mark brand-mark--emblem" : "brand-mark"}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={logo.src} width={logo.width} height={logo.height} alt={logo.emblem ? "" : name} loading="lazy" decoding="async" />
-      {logo.emblem && <span className="brand-mark-name">{name}</span>}
+      {logo.emblem && (id === "gastech" ? <Wordmark className="brand-mark-name" /> : <span className="brand-mark-name">{name}</span>)}
     </span>
   );
 }
@@ -35,7 +36,7 @@ export function BrandLockup({ ids, label, inline }: { ids: readonly BrandId[]; l
    from the registry order and role, so a new brand only needs a registry entry. */
 const BENTO_TONE: Partial<Record<BrandId, string>> = { pf: " bb--hero", gastech: " bb--red", electrogas: " bb--ink" };
 /* Panel order: the hero brand on top, then two pairs. */
-const BENTO_ORDER: readonly BrandId[] = ["pf", "gastech", "electrogas", "riello", "gasvigil"];
+const BENTO_ORDER: readonly BrandId[] = ["pf", "gastech", "electrogas", "gasvigil"];
 
 export function BrandBento({ ids, label }: { ids: readonly BrandId[]; label: string }) {
   return (

@@ -1,3 +1,5 @@
+import { withSentryConfig } from "@sentry/nextjs/config";
+
 /** @type {import('next').NextConfig} */
 
 /* ---------------------------------------------------------------------------
@@ -39,7 +41,8 @@ const nextConfig = {
          Paths whose location genuinely changed, so the old live URL must not
          404. The slash-only moves are not listed here: trailingSlash already
          covers them. */
-      { source: "/gas-burners", destination: "/products/burners/gas-burners/", permanent: false, statusCode: 301 },
+      { source: "/gas-burners", destination: "/products/", permanent: false, statusCode: 301 },
+      { source: "/products/burners/gas-burners", destination: "/products/", permanent: false, statusCode: 301 },
       { source: "/light-oil-burners", destination: "/products/burners/oil-burners/", permanent: false, statusCode: 301 },
       { source: "/dual-fuel-burners", destination: "/products/burners/dual-fuel-burners/", permanent: false, statusCode: 301 },
       { source: "/pf-regulators", destination: "/products/gas-regulation/pressure-regulators/", permanent: false, statusCode: 301 },
@@ -61,11 +64,11 @@ const nextConfig = {
       { source: "/product-services.html", destination: "/services/", permanent: false, statusCode: 301 },
       { source: "/gasvigil.html", destination: "/brands/gasvigil/", permanent: false, statusCode: 301 },
 
-      // Gas burners — the three staged/modulating pages merged into one
-      { source: "/gas-burners.html", destination: "/products/burners/gas-burners/", permanent: false, statusCode: 301 },
-      { source: "/gas-burner-one-stage.html", destination: "/products/burners/gas-burners/", permanent: false, statusCode: 301 },
-      { source: "/gas-burner-two-stage.html", destination: "/products/burners/gas-burners/", permanent: false, statusCode: 301 },
-      { source: "/gas-burner-modulating.html", destination: "/products/burners/gas-burners/", permanent: false, statusCode: 301 },
+      // Gas burners — range withdrawn (2027-01), so the old pages land on the products page
+      { source: "/gas-burners.html", destination: "/products/", permanent: false, statusCode: 301 },
+      { source: "/gas-burner-one-stage.html", destination: "/products/", permanent: false, statusCode: 301 },
+      { source: "/gas-burner-two-stage.html", destination: "/products/", permanent: false, statusCode: 301 },
+      { source: "/gas-burner-modulating.html", destination: "/products/", permanent: false, statusCode: 301 },
 
       // Oil burners — light and heavy, all merged into one page
       { source: "/light-oil.html", destination: "/products/burners/oil-burners/", permanent: false, statusCode: 301 },
@@ -99,8 +102,6 @@ const nextConfig = {
          these stay dormant and move into the active block the day their page
          ships. One uncommented line per shipped page.
 
-         { source: "/services.html",                 destination: "/brands/riello/" }                                P11
-         { source: "/4.html",                        destination: "/brands/riello/" }                                P11
          { source: "/Energeia.html",                 destination: "/brands/energeia/" }                              unbuilt brand page
          { source: "/pietro-fiorentini.html",        destination: "/brands/pietro-fiorentini/" }                     P12
          { source: "/gasproducts.html",              destination: "/brands/pietro-fiorentini/" }                     P12
@@ -143,6 +144,13 @@ const nextConfig = {
        framework injects inline hydration scripts and style attributes. The only
        third-party resource is the Google Maps embed on /contact-us/. To remove
        the policy alone, delete this block and the `csp` entry below. */
+    /* Error reports go to Sentry's own address, so it is allowed here only when a DSN is set. */
+    let sentryOrigin = "";
+    try {
+      if (process.env.NEXT_PUBLIC_SENTRY_DSN) sentryOrigin = " " + new URL(process.env.NEXT_PUBLIC_SENTRY_DSN).origin;
+    } catch {
+      /* a malformed DSN simply leaves reporting off */
+    }
     const csp = {
       key: "Content-Security-Policy",
       value: [
@@ -151,7 +159,7 @@ const nextConfig = {
         "style-src 'self' 'unsafe-inline'",
         "img-src 'self' data: blob:",
         "font-src 'self' data:",
-        "connect-src 'self'",
+        `connect-src 'self'${sentryOrigin}`,
         "frame-src https://maps.google.com https://www.google.com",
         "worker-src 'self' blob:",
         "manifest-src 'self'",
@@ -161,8 +169,26 @@ const nextConfig = {
         "frame-ancestors 'none'",
       ].join("; "),
     };
-    return [{ source: "/:path*", headers: [...basic, csp] }];
+    /* Files in public/ keep their names when their content changes, so they cannot be
+       "immutable". One day fresh, then a week of instant-serve while the browser
+       re-checks in the background, instead of re-asking the server on every visit. */
+    const assetCache = [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }];
+    return [
+      { source: "/:path*", headers: [...basic, csp] },
+      { source: "/images/:path*", headers: assetCache },
+      { source: "/fonts/:path*", headers: assetCache },
+      { source: "/assets/:path*", headers: assetCache },
+    ];
   },
 };
 
-export default nextConfig;
+/* Sentry build step. Without SENTRY_AUTH_TOKEN it uploads nothing and stays quiet; with
+   it (plus SENTRY_ORG and SENTRY_PROJECT on Vercel) readable stack traces are uploaded. */
+export default withSentryConfig(nextConfig, {
+  org: process.env.SENTRY_ORG,
+  project: process.env.SENTRY_PROJECT,
+  silent: true,
+  telemetry: false,
+  sourcemaps: { disable: !process.env.SENTRY_AUTH_TOKEN },
+  bundleSizeOptimizations: { excludeDebugStatements: true, excludeTracing: true, excludeReplayIframe: true, excludeReplayShadowDom: true, excludeReplayWorker: true },
+});

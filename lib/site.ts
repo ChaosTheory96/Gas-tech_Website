@@ -5,15 +5,14 @@
    --------------------------------------------------------------------------- */
 
 /* Brand registry. Insertion order IS the site-wide brand order (client
-   direction, 2026-11): Pietro Fiorentini, Electrogas, Gasvigil, Gastech, Riello.
+   direction, 2026-11): Pietro Fiorentini, Electrogas, Gasvigil, Gastech.
    Every list, count and comparison on the site derives from this one object. */
 /* emblem: the file carries no readable wordmark, so the name is printed beside it. */
 export type BrandLogo = { src: string; width: number; height: number; emblem?: boolean };
 type BrandDef = { name: string; role: "represented" | "own"; logo: BrandLogo | null };
 
 /* Logos are used as supplied. Raster marks are extracted from the 2026 brochure
-   and are LOW RESOLUTION (flagged): Pietro Fiorentini 251x100, Riello 207x101,
-   Gasvigil 57x96. Replace the files in public/images/brands/ when the client
+   and are LOW RESOLUTION (flagged): Pietro Fiorentini 251x100, Gasvigil 57x96. Replace the files in public/images/brands/ when the client
    sends vector or larger originals; no code change needed. Electrogas has no
    logo file, so it renders as a text mark (logo: null). */
 export const BRAND = {
@@ -21,7 +20,6 @@ export const BRAND = {
   electrogas: { name: "Electrogas", role: "represented", logo: null },
   gasvigil: { name: "Gasvigil", role: "represented", logo: { src: "/images/brands/gasvigil.png", width: 57, height: 96, emblem: true } },
   gastech: { name: "Gastech", role: "own", logo: { src: "/assets/gc-logo.svg", width: 1480, height: 1480, emblem: true } },
-  riello: { name: "Riello", role: "represented", logo: { src: "/images/brands/riello-logo.png", width: 207, height: 101 } },
 } as const satisfies Record<string, BrandDef>;
 
 export type BrandId = keyof typeof BRAND;
@@ -31,12 +29,8 @@ export const BRAND_NAMES: string[] = BRANDS.map((b) => b.name);
 export const BRAND_COUNT = BRANDS.length;
 export const REPRESENTED_BRAND_IDS = BRAND_IDS.filter((id) => BRAND[id].role === "represented");
 export const REPRESENTED_BRAND_NAMES = REPRESENTED_BRAND_IDS.map((id) => BRAND[id].name);
-export const REPRESENTED_BRAND_COUNT = REPRESENTED_BRAND_NAMES.length;
-/* "Pietro Fiorentini, Electrogas, Riello and Gasvigil" */
+/* "Pietro Fiorentini, Electrogas and Gasvigil" */
 export const REPRESENTED_BRAND_LIST = new Intl.ListFormat("en-GB", { style: "long", type: "conjunction" }).format(REPRESENTED_BRAND_NAMES);
-
-/* Electrogas is dealt in, not authorised (client, 2026-12). */
-export const AUTHORISED_BRAND_LIST = new Intl.ListFormat("en-GB", { style: "long", type: "conjunction" }).format(REPRESENTED_BRAND_NAMES.filter((n) => n !== BRAND.electrogas.name));
 
 /* Pietro Fiorentini facts, stated once and imported wherever they appear. */
 export const PF_FACTS = {
@@ -146,9 +140,8 @@ export const NAV: NavItem[] = [
       {
         heading: "Burners",
         items: [
-          { href: "/products/burners/gas-burners/", label: "Gas Burners", sub: `${BRAND.riello.name} · Natural gas & LPG`, icon: "flame" },
-          { href: "/products/burners/oil-burners/", label: "Oil Burners", sub: `${BRAND.riello.name} · Gasoil & kerosene`, icon: "drop" },
-          { href: "/products/burners/dual-fuel-burners/", label: "Dual Fuel Burners", sub: `${BRAND.riello.name} · Gas & light oil`, icon: "dual" },
+          { href: "/products/burners/oil-burners/", label: "Oil Burners", sub: "Gasoil & kerosene", icon: "drop" },
+          { href: "/products/burners/dual-fuel-burners/", label: "Dual Fuel Burners", sub: "Gas & light oil", icon: "dual" },
         ],
       },
       {
@@ -190,7 +183,3 @@ export const FOOTER_COLUMNS: { title: string; links: { href: string; label: stri
     ],
   },
 ];
-
-export function px(n: number): string {
-  return `${n}px`;
-}

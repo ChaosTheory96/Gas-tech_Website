@@ -27,7 +27,7 @@ const CHIPS = {
 };
 
 /* Brand order: Gas Trains (the product USP) first, then Pietro Fiorentini, then
-   Electrogas and Gasvigil, then Riello. Each group is its own section so every
+   Electrogas and Gasvigil, then the burners. Each group is its own section so every
    hero anchor lands on a section that holds exactly what its label says. */
 const GROUPS: Group[] = [
   {
@@ -62,13 +62,12 @@ const GROUPS: Group[] = [
   },
   {
     id: "burners",
-    title: "Burners for every fuel.",
-    sub: "One-stage to modulating burners for gas, light oil and dual-fuel duty, sized to your boiler or process.",
-    grid: "pc-grid",
+    title: "Oil and dual-fuel burners.",
+    sub: "One-stage to modulating burners for light oil and dual-fuel duty, sized to your boiler or process.",
+    grid: "pc-grid pc-grid--2",
     cards: [
-      { slug: "gas-burners", img: `${IMG}/cutouts/riello-gas-one-stage.webp`, desc: "Natural gas and LPG burners, 11 to 4885 kW, in four firing modes." },
-      { slug: "light-oil-burners", img: `${IMG}/cutouts/riello-oil-modulating.webp`, desc: "Gasoil and kerosene burners, 14 to 5340 kW, one-stage to modulating." },
-      { slug: "dual-fuel-burners", img: `${IMG}/cutouts/riello-dual-modulating.webp`, desc: "Gas and light-oil burners, 163 to 5000 kW, for fuel-security." },
+      { slug: "light-oil-burners", img: `${IMG}/cutouts/oil-burner-modulating.webp`, desc: "Gasoil and kerosene burners, 14 to 5340 kW, one-stage to modulating." },
+      { slug: "dual-fuel-burners", img: `${IMG}/cutouts/dual-fuel-burner-modulating.webp`, desc: "Gas and light-oil burners, 163 to 5000 kW, for fuel-security." },
     ],
   },
 ];
@@ -98,7 +97,7 @@ export default function ProductsPage() {
       <JsonLd data={[itemList]} />
       <main id="main">
         <PageHero
-          backgroundSrc="/images/editorial/gas-facility.jpg"
+          backgroundSrc="/images/editorial/gas-facility.webp"
           crumbs={[{ label: "Products" }]}
           title={<>
             <span className="line">Products</span>
@@ -137,7 +136,6 @@ export default function ProductsPage() {
                       brand={prod.brandIds[0]}
                       shots={c.img ? productShots(prod, c.img) : []}
                       icon={c.icon}
-                      red={c.slug === "gas-trains"}
                       usp={!!usp}
                       chips={usp ? CHIPS[usp] : undefined}
                       fact={prod.card.fact}

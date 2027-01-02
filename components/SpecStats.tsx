@@ -1,5 +1,5 @@
 // ============================================================================
-// SpecStats — F / SPEC-STRIP BIG STATS (gas-burners hero demo).
+// SpecStats — F / SPEC-STRIP BIG STATS (product hero strip).
 // The four hero specs (p.specs, a fixed tuple of 4 {value,label}) rendered as
 // big-stat blocks: oversized value with a brand-red split, a mono label, and a
 // brand rule that draws in under each. Occupies the SAME slot as the flat

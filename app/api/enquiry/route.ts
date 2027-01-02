@@ -1,102 +1,61 @@
 import { NextResponse } from "next/server";
+import * as Sentry from "@sentry/nextjs";
 import { SITE } from "@/lib/site";
+import { createLimiter, deliver, hasTransport, isDryRun, parseEnquiry } from "@/lib/enquiry";
 
 /* ---------------------------------------------------------------------------
-   Placeholder enquiry transport.
-   - Validates required fields and honours the honeypot.
-   - Currently LOGS the enquiry server-side and returns { ok: true } so the
-     front-end "Thank you" flow works end to end with no third party wired up.
-   - The client has their own mailboxes (sales@ / technical@). When they choose
-     a transport, wire ONE of the marked TODO branches below:
-       (a) direct SMTP via a lib (nodemailer) using SMTP_* env vars,
-       (b) a transactional provider (Resend/Domains/SES) via RESEND_API_KEY,
-       (c) a Formspree-style endpoint via FORMSPREE_ID.
-     The shape of `payload` is already stable, so the wiring is isolated here.
+   Enquiry endpoint. Checking, the spam brake and delivery live in lib/enquiry.ts;
+   this file only connects them to the request. See that file for the switches
+   (ENQUIRY_WEBHOOK_URL, RESEND_API_KEY + ENQUIRY_FROM, ENQUIRY_DRY_RUN).
    --------------------------------------------------------------------------- */
 
-type EnquiryPayload = {
-  enquiry_type?: string;
-  product?: string;
-  source_url?: string;
-  full_name?: string;
-  company?: string;
-  email?: string;
-  phone?: string;
-  message?: string;
-  website?: string; // honeypot
-};
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-/* Spam limit: a handful of enquiries per address per window. Held in memory,
-   so it resets on redeploy and is per server instance: a brake, not a wall. */
-const LIMIT = 5;
-const WINDOW_MS = 10 * 60 * 1000;
-const recent = new Map<string, number[]>();
-
-function tooMany(key: string, now = Date.now()): boolean {
-  const hits = (recent.get(key) ?? []).filter((t) => now - t < WINDOW_MS);
-  hits.push(now);
-  recent.set(key, hits);
-  if (recent.size > 5000) recent.clear();
-  return hits.length > LIMIT;
-}
+const MAX_BODY = 20_000; // the form fields add up to well under 6,000 characters
+const tooMany = createLimiter();
+const fail = (status: number, error: string) => NextResponse.json({ ok: false, error }, { status });
 
 export async function POST(req: Request) {
-  const from = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
-  if (tooMany(from)) {
-    return NextResponse.json({ ok: false, error: "Too many enquiries in a short time. Please try again in a few minutes." }, { status: 429 });
-  }
-  let data: EnquiryPayload;
+  // Behind Cloudflare's proxy Vercel only sees Cloudflare's address, so prefer the visitor address it passes on.
+  // This key only feeds the small spam brake; the real limit is the Cloudflare rate-limit rule (LAUNCH-CHECKLIST.md).
+  const from = (req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for")?.split(",")[0] || "unknown").trim();
+  if (tooMany(from)) return fail(429, "Too many enquiries in a short time. Please try again in a few minutes.");
+
+  let data: unknown;
   try {
-    data = (await req.json()) as EnquiryPayload;
+    const raw = await req.text();
+    if (raw.length > MAX_BODY) return fail(413, "That message is too long.");
+    data = JSON.parse(raw);
   } catch {
-    return NextResponse.json({ ok: false, error: "Invalid request body." }, { status: 400 });
+    return fail(400, "Invalid request body.");
   }
 
+  const parsed = parseEnquiry(data, { sales: SITE.contact.salesEmail, technical: SITE.contact.technicalEmail });
   // Honeypot: pretend success so bots never learn they were filtered.
-  if (typeof data.website === "string" && data.website.length > 0) {
-    return NextResponse.json({ ok: true });
+  if (parsed.ok === "honeypot") return NextResponse.json({ ok: true });
+  if (!parsed.ok) return fail(parsed.status, parsed.error);
+  const { enquiry } = parsed;
+
+  if (!hasTransport(process.env)) {
+    if (isDryRun(process.env)) {
+      // Demo / local: nothing is sent and nothing personal is logged.
+      console.info("[enquiry] dry run, not sent:", { type: enquiry.type, product: enquiry.product });
+      return NextResponse.json({ ok: true });
+    }
+    Sentry.captureMessage("Enquiry form used but no delivery route is configured", "error");
+    return fail(503, "The enquiry form is not switched on yet.");
   }
 
-  const name = (data.full_name ?? "").trim();
-  const email = (data.email ?? "").trim();
-  if (!name || !email) {
-    return NextResponse.json({ ok: false, error: "Please add your name and email." }, { status: 400 });
+  const results = await deliver(enquiry, process.env);
+  const failed = results.filter((r) => !r.ok);
+  if (failed.length) {
+    Sentry.captureMessage(`Enquiry delivery failed: ${failed.map((f) => `${f.name} ${f.detail ?? ""}`).join(", ")}`, "error");
   }
-  if (!EMAIL_RE.test(email)) {
-    return NextResponse.json({ ok: false, error: "That email address does not look right." }, { status: 400 });
-  }
+  if (!results.some((r) => r.ok)) return fail(502, "We could not send your enquiry just now.");
 
-  const type = data.enquiry_type === "technical" ? "technical" : "sales";
-  const to = type === "technical" ? SITE.contact.technicalEmail : SITE.contact.salesEmail;
-
-  const payload = {
-    receivedAt: new Date().toISOString(),
-    to,
-    type,
-    product: (data.product ?? "General enquiry").slice(0, 160),
-    sourceUrl: (data.source_url ?? "").slice(0, 500),
-    fullName: name.slice(0, 120),
-    company: (data.company ?? "").slice(0, 160),
-    email: email.slice(0, 160),
-    phone: (data.phone ?? "").slice(0, 40),
-    message: (data.message ?? "").slice(0, 4000),
-  };
-
-  // Placeholder behaviour: log to the server console.
-  // eslint-disable-next-line no-console
-  console.log("[enquiry] new lead:", JSON.stringify(payload));
-
-  // TODO(transport): replace the block above with a real send once the client
-  // confirms their mail setup. Example (env-gated, safe to leave dormant):
-  //   if (process.env.RESEND_API_KEY) { await sendViaResend(payload); }
-  //   else if (process.env.FORMSPREE_ID) { await forwardToFormspree(payload); }
-
+  console.info("[enquiry] delivered:", { type: enquiry.type, product: enquiry.product, via: results.filter((r) => r.ok).map((r) => r.name) });
   return NextResponse.json({ ok: true });
 }
 
 // Reject other verbs explicitly.
 export function GET() {
-  return NextResponse.json({ ok: false, error: "Method not allowed." }, { status: 405 });
+  return fail(405, "Method not allowed.");
 }

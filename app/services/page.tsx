@@ -12,7 +12,7 @@ export const metadata = buildMetadata({
   description:
     "Installation, commissioning and annual maintenance contracts for industrial burners and gas systems in Pune and Maharashtra. Do it right first time.",
   path: "/services/",
-  keywords: ["gas burner services", "installation and commissioning", "annual maintenance contract", "technical consultancy", "Pune"],
+  keywords: ["burner services", "installation and commissioning", "annual maintenance contract", "technical consultancy", "Pune"],
 });
 
 // One dedicated section per service line. Every word is carried over from the
@@ -32,7 +32,7 @@ const SERVICES: ServiceEntry[] = [
       { label: "Application study", text: "we understand your process, gas, duty and site before recommending anything." },
       { label: "Selection & sizing", text: "the right equipment and configuration during your procurement stage." },
     ],
-    img: "/images/editorial/engineer.jpg",
+    img: "/images/editorial/engineer.webp",
     alt: "An industrial technician inspecting equipment",
     tone: "plain",
     flip: false,
@@ -44,7 +44,7 @@ const SERVICES: ServiceEntry[] = [
       { label: "Expert Installation", text: "skilled technicians set up your burner safely to manufacturer specifications and industry standards." },
       { label: "Comprehensive Commissioning", text: "detailed testing and calibration of all parameters, configurations and connections." },
     ],
-    img: "/images/editorial/pipework.jpg",
+    img: "/images/editorial/pipework.webp",
     alt: "A technician working on an industrial pipe assembly",
     tone: "sunken",
     flip: true,
@@ -56,7 +56,7 @@ const SERVICES: ServiceEntry[] = [
       { label: "Scheduled Maintenance", text: "regularly planned inspections and servicing to keep your burner running efficiently and catch issues early." },
       { label: "Priority Support", text: "dedicated team with priority response for any issue or emergency, minimising disruption." },
     ],
-    img: "/images/editorial/inspection.jpg",
+    img: "/images/editorial/inspection.webp",
     alt: "A worker inspecting industrial machinery",
     tone: "plain",
     flip: false,
@@ -81,7 +81,7 @@ export default function ServicesPage() {
             SERVICES.map((s) => ({ name: s.title, desc: s.lead })),
           ),
           serviceSchema(
-            "Gas burner and gas system services",
+            "Burner and gas system services",
             "Technical consultancy, installation and commissioning, and annual maintenance contracts for industrial burners and gas systems in Pune.",
             "/services/"
           ),
@@ -89,10 +89,10 @@ export default function ServicesPage() {
       />
       <main id="main">
         <PageHero
-          backgroundSrc="/images/editorial/pipework.jpg"
+          backgroundSrc="/images/editorial/pipework.webp"
           crumbs={[{ label: "Services" }]}
           title={<>
-            <span className="line">Installation, Commissioning</span>
+            <span className="line">Installation, Commissioning{" "}</span>
             <span className="line"><em>and AMC</em></span>
           </>}
           lede={<>Consultancy before you buy, installation and commissioning when you do, and maintenance contracts for the whole life of your gas system, all by our own team.</>}

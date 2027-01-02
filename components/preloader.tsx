@@ -37,7 +37,7 @@ export function Preloader() {
     // The full intro choreography. The logo wipe, wordmark rise and tagline
     // track all land inside this window (see BLOCK X in enhancements.css), so
     // holding for ANIM_MS guarantees the animation is never truncated.
-    const animMs = reduce ? 700 : 2400;
+    const animMs = reduce ? 700 : 1500;
 
     let dismissed = false;
     const dismiss = () => {
@@ -49,7 +49,7 @@ export function Preloader() {
       } catch {
         /* ignore */
       }
-      window.setTimeout(() => setRemoved(true), reduce ? 250 : 650); // unmount after the fade
+      window.setTimeout(() => setRemoved(true), reduce ? 250 : 450); // unmount after the fade
     };
 
     let ready = document.readyState === "complete";
@@ -83,7 +83,7 @@ export function Preloader() {
         <span className="pl-lock">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="pl-logo" src="/assets/gc-logo.svg" alt="" aria-hidden="true" />
-          <span className="pl-word">Gastech</span>
+          <span className="pl-word">Gas<span className="wm-t">tech</span></span>
         </span>
         <span className="pl-tag">Combustions</span>
       </div>

@@ -54,7 +54,7 @@ function useEasedScroll() {
     import("lenis").then(({ default: Scroller }) => {
       if (gone) return;
       // anchor links land below the header through html's scroll-padding-top
-      lenis = new Scroller({ lerp: 0.11, wheelMultiplier: 1, anchors: true });
+      lenis = new Scroller({ lerp: 0.18, wheelMultiplier: 1, anchors: true });
       const tick = (t: number) => {
         lenis?.raf(t);
         raf = requestAnimationFrame(tick);

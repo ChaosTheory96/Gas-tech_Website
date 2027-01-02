@@ -110,7 +110,7 @@ export function HomeHero() {
     <section ref={rootRef} className="home-hero" aria-labelledby="hero-h">
       <div className="hh-bg" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img ref={photoRef} className="hh-photo" src="/images/gas-train/gt-workshop-floor.jpg" alt="" loading="eager" decoding="async" />
+        <img ref={photoRef} className="hh-photo" src="/images/gas-train/gt-workshop-floor-hero.webp" alt="" loading="eager" decoding="async" />
         <span className="hh-shade" />
       </div>
 
@@ -118,11 +118,11 @@ export function HomeHero() {
       <div className="wrap hh-inner">
         <p className="hh-eyebrow" data-reveal>Leading gas train manufacturer in India</p>
         <h1 id="hero-h" className="split">
-          <span className="line">Gas safety and</span>
+          <span className="line">Gas safety and{" "}</span>
           <span className="line"><em>flow regulation.</em></span>
         </h1>
         <p className="hh-lede" data-reveal>
-          Powered by Pietro Fiorentini, Italian gas technology present in more than 100 countries. Gastech builds pre-assembled, pre-tested, customised gas trains and pressure regulating stations in India, with Electrogas valves, Riello burners and Gasvigil leak detection.
+          Powered by Pietro Fiorentini, Italian gas technology present in more than 100 countries. Gastech builds pre-assembled, pre-tested, customised gas trains and pressure regulating stations in India, with Electrogas valves and Gasvigil leak detection.
         </p>
         <div className="hh-cta" data-reveal>
           <Link className="btn btn--primary fx-magnetic" href="/products/">View products <Icon name="arrow" /></Link>

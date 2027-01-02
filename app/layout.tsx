@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { MotionConfig } from "framer-motion";
 import "./globals.css";
 import { SITE } from "@/lib/site";
 import { IconSprite } from "@/components/icons";
@@ -27,7 +26,7 @@ export const metadata: Metadata = {
       { url: "/assets/gc-logo.svg", type: "image/svg+xml" },
       { url: "/assets/icon-192.png", sizes: "192x192", type: "image/png" },
     ],
-    apple: [{ url: "/assets/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   manifest: "/manifest.webmanifest",
   openGraph: {
@@ -61,6 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Critical type: fetch the faces actually used in parallel with the
             giant chained stylesheet, so headings never sit on the Arial-class
             fallback (font-display:swap otherwise shows it for seconds). */}
+        <link rel="preload" href="/fonts/manrope-latin-300-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/manrope-latin-700-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/manrope-latin-600-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
@@ -68,21 +68,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preload" href="/fonts/ibmplexmono-latin-500-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body>
-        <MotionConfig reducedMotion="user">
-          <EnquiryProvider>
-            <Preloader />
-            <FxBootstrap />
-            <HashScroller />
-            <IconSprite />
-            <ScrollProgressBar />
-            <a className="skip" href="#main">Skip to content</a>
-            <Navbar />
-            <PageTransition>{children}</PageTransition>
-            <Footer />
-            <ScrollFx />
-            <CursorSmoke />
-          </EnquiryProvider>
-        </MotionConfig>
+        <EnquiryProvider>
+          <Preloader />
+          <FxBootstrap />
+          <HashScroller />
+          <IconSprite />
+          <ScrollProgressBar />
+          <a className="skip" href="#main">Skip to content</a>
+          <Navbar />
+          <PageTransition>{children}</PageTransition>
+          <Footer />
+          <ScrollFx />
+          <CursorSmoke />
+        </EnquiryProvider>
       </body>
     </html>
   );

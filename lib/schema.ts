@@ -119,12 +119,12 @@ export function productSchema(p: Product) {
     "@type": "Product",
     "@id": absoluteUrl(`${p.route}#product`),
     name: p.h1,
-    brand: { "@type": "Brand", name: p.brand },
+    ...(p.brand && { brand: { "@type": "Brand", name: p.brand } }),
     description: p.metaDescription,
     image: p.slides.map((s) => (s.src.startsWith("http") ? s.src : absoluteUrl(s.src))),
     url: absoluteUrl(p.route),
     category: p.brandline[1],
-    manufacturer: { "@type": "Organization", name: p.brand },
+    ...(p.brand && { manufacturer: { "@type": "Organization", name: p.brand } }),
   };
 }
 
@@ -284,9 +284,9 @@ export function productGraph(p: Product, crumbs: { name: string; href: string }[
     case "gas-trains": // P30: CollectionPage + Service + FAQPage + BreadcrumbList
       return [collection, serviceSchema(p.h1, p.metaDescription, p.route), faq, bc];
     case "electrogas": // brand page: CollectionPage + Brand + FAQPage + BreadcrumbList
-      return [collection, brandSchema(p.brand, p.route), faq, bc];
+      return [collection, brandSchema(p.brand ?? p.navLabel, p.route), faq, bc];
     case "gasvigil": // P24: CollectionPage + Brand + BreadcrumbList
-      return [collection, brandSchema(p.brand, p.route), bc];
+      return [collection, brandSchema(p.brand ?? p.navLabel, p.route), bc];
     default: // P42/P43/P44/P52: Product (brand, no offers) + FAQPage + BreadcrumbList
       return [productSchema(p), faq, bc];
   }

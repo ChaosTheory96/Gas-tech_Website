@@ -22,17 +22,15 @@ type Props = {
   href?: string;
   cta?: string;
   action?: ReactNode;
-  /** brand-red photo stage (gas trains) */
-  red?: boolean;
   /** brand-red highlight card (Pietro Fiorentini and Gastech) */
   usp?: boolean;
 };
 
-export function ProductCard({ title, line, tag, brand, shots, icon, fact, sub, list, chips, href, cta = "View range", action, red, usp }: Props) {
+export function ProductCard({ title, line, tag, brand, shots, icon, fact, sub, list, chips, href, cta = "View range", action, usp }: Props) {
   const [on, setOn] = useState(0);
   return (
     <article className={usp ? "pc pc--usp" : "pc"}>
-      <Stage tag={tag} brand={brand} red={red} icon={icon} empty={shots.length === 0}>
+      <Stage tag={tag} brand={brand} icon={icon} empty={shots.length === 0}>
         {shots.map((s, i) => (
           <StageImage key={s.src} shot={s} active={i === on} />
         ))}

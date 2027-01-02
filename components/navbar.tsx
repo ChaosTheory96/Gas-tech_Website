@@ -14,6 +14,7 @@ import { PRODUCTS } from "@/lib/products";
 import { Icon } from "./icons";
 import GasTrainArt from "./GasTrainArt";
 import { useEnquiry } from "./enquiry";
+import { Wordmark } from "./Wordmark";
 
 /* usePathname() returns the served URL, trailing slash included, so every
    comparison here drops the slash first. Without this "/products/" + "/" would
@@ -163,7 +164,7 @@ export function Navbar() {
               running here, so the mark was permanently clipped (invisible). The static
               modifier is the already-shipped footer treatment. */}
           <img className="gc-mark gc-mark--static" src="/assets/gc-logo.svg" alt="" aria-hidden="true" />
-          <span className="brand-word">Gastech</span>
+          <Wordmark className="brand-word" />
         </Link>
 
         <nav className={navClass} id="site-nav" aria-label="Primary" onClick={onNavClick} data-lenis-prevent={navOpen || undefined}>

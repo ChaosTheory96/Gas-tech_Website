@@ -1,161 +1,79 @@
-# Gastech Combustions — Next.js Site
+# Gastech Combustions — website
 
-Production Next.js 14 (App Router) rebuild of the Gastech Combustions website,
-carrying over the verified design system pixel-for-pixel and adding a complete
-**SEO / AEO / GEO** layer. Deploy-ready on any Node host (not Vercel-locked).
+Next.js 15 (App Router, TypeScript, plain global CSS) site for Gastech Combustions,
+with a full **SEO / AEO / GEO** layer. Every page is pre-built as static HTML; the
+only server code is the enquiry endpoint (`app/api/enquiry/route.ts`) and a tiny
+middleware that answers `410 Gone` for two retired legacy URLs.
+
+Launch steps that need the client's accounts (domain, email, Sentry, ERP):
+see **[LAUNCH-CHECKLIST.md](LAUNCH-CHECKLIST.md)**.
 
 ## Quick start
 
 ```bash
 npm install
-cp .env.example .env      # optional locally; set NEXT_PUBLIC_SITE_URL in prod
-npm run dev               # http://localhost:3000
+cp .env.example .env.local   # optional locally
+npm run dev                  # http://localhost:3000
 ```
 
-## Production build & run
+## Checks
 
 ```bash
-npm run build
-npm start                 # serves the optimized build (default port 3000)
-# or: npm run start -- -p 8080
+npm run typecheck   # tsc --noEmit
+npm run lint        # next lint
+npm test            # enquiry rules + redirect list (node:test, no extra packages)
+npm run build       # production build; prints page sizes
 ```
-
-The site renders fully static HTML (all routes are SSG), so it can also be
-hosted behind any CDN / static host that can run a Node process, or exported.
 
 ## Environment
 
-| Variable | Purpose | Required |
-| --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Canonical base URL for metadata, sitemap, JSON-LD. **Set this before building for production.** | Yes (prod) |
-| `ENQUIRY_TO_EMAIL` / `ENQUIRY_TECHNICAL_EMAIL` | Documented for future transport wiring | No |
+All variables are listed, with comments, in `.env.example`. The important ones:
 
-All defaults fall back to `https://gastechcombustions.in` in `lib/site.ts`.
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Real public address. Drives canonical links, sitemap, robots, JSON-LD, social image. **Set before building for production.** |
+| `ENQUIRY_WEBHOOK_URL` (+ `ENQUIRY_WEBHOOK_TOKEN`) | Sends each enquiry to the ERP / CRM as JSON. |
+| `RESEND_API_KEY` + `ENQUIRY_FROM` | Emails each enquiry to sales@ / technical@. |
+| `ENQUIRY_DRY_RUN=1` | Review mode: nothing is sent. Remove at launch. |
+| `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN` | Error monitoring. Off until the DSN is set. |
 
-## Routes
+With no delivery route set, production answers the form with an honest "not
+switched on yet" message instead of pretending the enquiry was received.
 
-- `/` — home
-- `/products` — range hub
-- `/[slug]` — 8 data-driven product pages: `gas-burners`, `light-oil-burners`,
-  `dual-fuel-burners`, `pf-regulators`, `flow-meters`, `safety-valves`,
-  `gas-trains`, `gasvigil`
-- `/brands`, `/delivery`, `/services`, `/contact`
-- `/_not-found` — branded 404
+## Where things are
+
+| Path | What |
+| --- | --- |
+| `app/` | Routes: home, `products/[...slug]`, `brands/[...slug]`, `services`, `about-us`, `contact-us`, `gas-trains`, `privacy-policy`, `api/enquiry`, plus `sitemap`, `robots`, `manifest`, `llms.txt`. |
+| `lib/` | Data and rules: `site.ts` (company facts), `products.ts`, `brands.ts`, `cutouts.ts`, `schema.ts` (JSON-LD), `seo.ts`, `enquiry.ts` (validation, rate limit, delivery), `monitoring.ts` and `sentry-privacy.ts`. |
+| `components/` | Page building blocks. `icons.tsx` holds the inline SVG icons (no icon font or library). |
+| `styles/` | `tokens.css` (design tokens), `fonts.css`, `site.css`, `enhancements.css`. Imported once by `app/globals.css`. |
+| `tests/` | `enquiry.test.mjs`, `redirects.test.mjs`. |
+| `qa/` | Design-audit and image-cutout helper scripts. Not part of the build. |
+| `next.config.mjs` | Redirects (legacy URLs to new ones), security headers and CSP, cache headers for `/images`, `/fonts`, `/assets`. |
 
 ## SEO / AEO / GEO
 
-- **SEO**: per-route `buildMetadata()` (title, description, canonical, Open
-  Graph, Twitter, robots, keywords), `app/sitemap.ts`, `app/robots.ts`,
-  `app/manifest.ts`.
-- **AEO**: `FAQPage` JSON-LD + a visible `<details>` FAQ accordion on every
-  product page; crisp entity facts in the Organization graph.
-- **GEO**: always-on `siteGraph()` (Organization + WebSite + LocalBusiness),
-  plus `Product`, `Service`, `CollectionPage`/`ItemList` and `BreadcrumbList`
-  per relevant route, and `/llms.txt` (`app/llms.txt/route.ts`).
+- **SEO**: per-route metadata (title, description, canonical, Open Graph, Twitter),
+  `app/sitemap.ts`, `app/robots.ts`, `app/manifest.ts`, and 301 redirects from the
+  old site's addresses.
+- **AEO**: `FAQPage` JSON-LD plus a visible FAQ accordion on product pages.
+- **GEO**: Organization, WebSite and LocalBusiness graph on every page; `Product`,
+  `Service`, `CollectionPage` / `ItemList` and `BreadcrumbList` per route; `/llms.txt`.
 
-## Design-fidelity notes
+## Notes
 
-- The original cascade (`tokens.css`, `site.css`, `enhancements.css`,
-  `fonts.css`) is imported verbatim via `app/globals.css` (`postcss-import`).
-  Tailwind runs with `preflight:false` because `site.css` ships its own reset.
-- `site.js` is not used. The client only ever adds `html.js-fx` (scroll-driven
-  CSS reveal/parallax) — it never adds `.js`, so `[data-reveal]` content can
-  never get stuck hidden. Nav behaviour, enquiry modal, carousels, scroll
-  progress and page transitions are re-implemented as React components.
-- Product photos are the live `gastechcombustions.in` images (kept as-is);
-  `next.config.mjs` sets `images.unoptimized` so the `<img>` markup stays
-  byte-faithful.
+- Images are served as-is (`images.unoptimized`): the large photos are already
+  converted to WebP at the sizes the pages need, so no image server is required. Assets under
+  `public/` are cached for a day (`next.config.mjs`); after replacing a photo under
+  the same file name, expect up to a day for returning visitors, or rename the file.
+- Motion is CSS-first. `ScrollFx` adds Lenis smooth scrolling, `framer-motion` is
+  used only by the gas-train diagram, and everything respects reduced-motion.
+- Sentry sends errors only. No tracing, replay, cookies, headers, request bodies or
+  query strings are collected (`lib/sentry-privacy.ts`), because the enquiry form
+  carries personal data.
 
-## Enquiry form (placeholder transport)
+## Deploying
 
-`app/api/enquiry/route.ts` validates required fields, honours the honeypot, and
-currently **logs the lead server-side** then returns `{ ok: true }` so the whole
-"Thank you" flow works with no third party. The client has their own mailboxes
-(`sales@` / `technical@`). When a transport is decided, wire ONE branch in the
-marked `TODO(transport)` block (SMTP / Resend / Formspree) — the payload shape
-is already stable, so no front-end changes are needed.
-
-## Dev tooling: layout inspector (dev-only)
-
-A single data engine powers two views — a **human panel** and a **machine API**
-for AI models / console / Playwright. What you SEE is exactly what you can READ.
-
-```
-components/debug/engine.ts   the ONE model: DOM → normalized node tree
-components/debug/report.ts   window.__gt machine API (dev global)
-components/DebugOverlay.tsx  the human panel (same engine output)
-styles/gt-dbg.css            panel/box styling (--gt-dbg-* custom props)
-```
-
-It can never ship: `DebugOverlay` is loaded through a compile-time-false
-`next/dynamic` ternary in `app/layout.tsx` in production, so webpack folds the
-import away entirely (verified: zero `gt-dbg` strings in prerendered HTML and
-zero engine code in production client chunks).
-
-### Human panel
-
-The resting state is deliberately quiet: **one thin colored border per
-container, no fills, no labels.** Numbers appear on hover; turn on the **Map**
-to outline everything, or **Isolate** to dim all but the hovered subtree.
-
-| Key | Action |
-| --- | --- |
-| `Ctrl+Shift+D` | Toggle overlay on/off |
-| `Ctrl+Shift+E` | Cycle level: sections → containers → everything |
-| `Ctrl+Shift+K` | Command palette |
-| `Ctrl+Shift+I` | Isolate on/off |
-| `Esc` | Turn off + unpin |
-| click a box | Pin that section |
-| `?debug=1` | Boot any route at a level (also `?debug=2`, `?debug=3`) |
-
-The panel (top-left, translucent, collapsible via `▾`) has three tabs:
-
-- **Inspect** — hovered/pinned element's full record: identity + React
-  component name, geometry, box model + gap, stacking, type, colors with
-  design-token resolution + contrast, image metadata, and the `:hover` CSS
-  rules that apply to it.
-- **Layers** — the containing section's layers in stacking order (z-index, then
-  DOM depth), including `::before`/`::after` pseudo-layers, each flagged
-  `Visible · Hidden · Covered · Off-screen · Clipped · Hover-effect`.
-  Hover a row to spotlight it; nav/header/footer are treated as sections.
-- **Page** — page health: state counts, non-token colors, low contrast,
-  red-plate risks, missing alts, small tap targets, LCP element, headings,
-  and a flagged list. **Export** mirrors `__gt.report()`.
-
-State persists in `localStorage("gt:state")`. Decorative noise
-(marquees/tickers, sub-pixel boxes) is filtered; mark any subtree
-`data-debug-skip` to exclude it.
-
-### Machine API — `window.__gt` (dev only)
-
-Every answer is a function call returning plain JSON or a Markdown string, so
-AI models can introspect a page without screenshots:
-
-```js
-__gt.help()                       // usage
-__gt.report('md'|'json'|'text')  // full page report (health table + layer dump)
-__gt.page()                       // { counts, headings, links, lcp, viewport }
-__gt.nodes(true)                  // every node, serialized (re-scan with true)
-__gt.issues()                     // flagged nodes with reasons
-__gt.find('.cap-card')            // matching nodes
-__gt.inspect(sel | nodeId)        // one node, fully detailed (incl. hoverRules)
-__gt.layers('header')             // a section's layers in stacking order
-__gt.covering(sel)                // what paints on top of an element
-__gt.toggle() / .level(1|2|3) / .isolate(sel|null)  // drive the visual overlay
-__gt.copy(text) / .download(name, text)             // export a report
-```
-
-Each node carries: `path` (re-findable selector), `kind`, `rect`/`docRect`,
-`box` (margin/padding/border/gap), `stack` (z, position, context), `state[]`,
-`type`, `color` (tokens + contrast + red-plate risk), `media`, `a11y`,
-`hover`, `component` (React name) and parent/child ids.
-
-
-
-## Deploy targets (generic)
-
-- **Node VPS / container**: `npm ci && npm run build && npm start` behind
-  nginx / Caddy. Set `NEXT_PUBLIC_SITE_URL` at build time.
-- **Any Node PaaS** (Render, Railway, Fly.io, etc.): build command
-  `npm run build`, start command `npm start`.
-- No Vercel-specific config is used; `next.config.mjs` is portable.
+Vercel builds from the `main` branch of the GitHub repository. Any Node host also
+works: `npm ci && npm run build && npm start`.

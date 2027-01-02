@@ -32,7 +32,7 @@ export default function NotFound() {
         <div className="wrap">
           <span className="nf-plate" aria-hidden="true">404</span>
           <h1 className="split">
-            <span className="line">No flow</span>
+            <span className="line">No flow{" "}</span>
             <span className="line"><em>on this line.</em></span>
           </h1>
           <p className="lede" data-reveal>

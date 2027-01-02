@@ -11,7 +11,7 @@ export const metadata = buildMetadata({
   description:
     "Contact Gastech Combustions, Bavdhan Khurd, Pune. Send an enquiry or email us for gas trains, regulators, burners and leak detectors.",
   path: "/contact-us/",
-  keywords: ["contact gastech", "gas burner company pune", "burner enquiry", "gas systems contact", "Pune"],
+  keywords: ["contact gastech", "burner company pune", "burner enquiry", "gas systems contact", "Pune"],
 });
 
 const C = SITE.contact;
@@ -33,7 +33,7 @@ export default function ContactPage() {
       />
       <main id="main">
         <PageHero
-          backgroundSrc="/images/editorial/gas-facility.jpg"
+          backgroundSrc="/images/editorial/gas-facility.webp"
           crumbs={[{ label: "Contact" }]}
           title={<>
             <span className="line">Contact{" "}</span>

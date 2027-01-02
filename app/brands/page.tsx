@@ -16,7 +16,7 @@ export const metadata = buildMetadata({
   title: `Our Brands: ${REPRESENTED_BRAND_NAMES.join(", ")}`,
   description: BRANDS_DESCRIPTION,
   path: "/brands/",
-  keywords: ["Riello burners India", "Pietro Fiorentini India", "Gasvigil gas detection India", "industrial burner brands", "gas safety brands"],
+  keywords: ["Pietro Fiorentini India", "Electrogas valves India", "Gasvigil gas detection India", "gas safety brands"],
 });
 
 const IMG = "/images";  // self-hosted copy of the catalogue images
@@ -35,7 +35,7 @@ type BrandCard = {
 };
 
 /* One card per brand, rendered in registry order (Pietro Fiorentini, Electrogas,
-   Gastech, Riello, Gasvigil). Names come from lib/site.ts. */
+   Gasvigil, Gastech). Names come from lib/site.ts. */
 const CARDS: Record<BrandId, BrandCard> = {
   pf: {
     img: `${IMG}/cutouts/pf-aperflux-101.webp`,
@@ -61,24 +61,12 @@ const CARDS: Record<BrandId, BrandCard> = {
     ],
   },
   gastech: {
-    img: `${IMG}/gas-train/gt-workshop-skid.jpg`,
+    img: `${IMG}/gas-train/gt-workshop-skid.webp`,
     alt: "Gastech gas train skid with yellow pipework, regulators and gauges in the workshop",
     desc: "Gas trains engineered and manufactured in India as complete skid-mounted assemblies: customised, reliable, safe and application-specific, assembled and tested by us before handover.",
     tagIcon: "manifold",
     tag: "Turnkey systems",
     links: [{ href: toRoute("gas-trains"), label: "Gas trains" }],
-  },
-  riello: {
-    img: `${IMG}/cutouts/riello-oil-three-stage.webp`,
-    alt: "Riello industrial burner",
-    desc: "Italian industrial burners for natural gas, LPG, light oil and dual-fuel duty, from one-stage to fully modulating, sized to your boiler or process.",
-    tagIcon: "flame",
-    tag: "Combustion",
-    links: [
-      { href: toRoute("gas-burners"), label: "Gas burners" },
-      { href: toRoute("light-oil-burners"), label: "Light oil" },
-      { href: toRoute("dual-fuel-burners"), label: "Dual fuel" },
-    ],
   },
   gasvigil: {
     img: `${IMG}/cutouts/cat-gv-108-gas-detector.webp`,
@@ -90,7 +78,7 @@ const CARDS: Record<BrandId, BrandCard> = {
   },
 };
 
-const RANGE = ["gas-trains", "pressure-regulators", "flow-meters", "safety-valves", "gas-burners", "gasvigil"];
+const RANGE = ["gas-trains", "pressure-regulators", "flow-meters", "safety-valves", "valves", "gasvigil"];
 
 export default function BrandsPage() {
   return (
@@ -114,7 +102,7 @@ export default function BrandsPage() {
       />
       <main id="main">
         <PageHero
-          backgroundSrc="/images/editorial/fabrication-india.jpg"
+          backgroundSrc="/images/editorial/fabrication-india.webp"
           crumbs={[{ label: "Brands" }]}
           title={<>
             <span className="line">Brands{" "}</span>
@@ -181,7 +169,7 @@ export default function BrandsPage() {
                 const p = getProduct(slug);
                 if (!p) return null;
                 return (
-                  <ProductCard key={slug} title={p.navLabel} line={p.card.line} tag={p.card.tag} brand={p.brandIds[0]} shots={productShots(p)} red={slug === "gas-trains"} fact={p.card.fact} href={p.route} />
+                  <ProductCard key={slug} title={p.navLabel} line={p.card.line} tag={p.card.tag} brand={p.brandIds[0]} shots={productShots(p)} fact={p.card.fact} href={p.route} />
                 );
               })}
             </div>

@@ -43,7 +43,7 @@ export function productMetadata(p: Product) {
     description: p.metaDescription,
     path: p.route,
     image: p.slides[0]?.src ?? "/assets/gc-logo-flat.png",
-    keywords: [p.brand, p.navLabel, p.h1, "Gastech Combustions", "India"],
+    keywords: [...(p.brand ? [p.brand] : []), p.navLabel, p.h1, "Gastech Combustions", "India"],
   });
 }
 
@@ -66,9 +66,9 @@ export default function ProductPage({ p }: { p: Product }) {
   const crumbs = productCrumbs(p);
   const related = p.related.map(getProduct).filter(Boolean) as Product[];
   const hasRange = p.variants.length > 0 || !!p.types;
-  const redStage = p.slug === "gas-trains"; // gas train photos stand on brand red
+  const wideRange = p.slug === "gas-trains"; // gas train range cards lay out two wide
   // enquiry-card facts: the brand plus the hero figures, equal labels merged
-  const factMap = new Map<string, string[]>([["Brand", [p.brand]]]);
+  const factMap = new Map<string, string[]>(p.brand ? [["Brand", [p.brand]]] : []);
   p.specs.forEach((s) => factMap.set(s.label, [...(factMap.get(s.label) ?? []), s.value]));
   const facts = Array.from(factMap, ([k, v]): [string, string] => [k, v.join(", ")]);
 
@@ -125,9 +125,11 @@ export default function ProductPage({ p }: { p: Product }) {
                   </span>
                 ))}
               </nav>
-              <div className="p-brandline">
-                <BrandLockup inline ids={p.brandIds} label="Brands" />
-              </div>
+              {p.brandIds.length > 0 && (
+                <div className="p-brandline">
+                  <BrandLockup inline ids={p.brandIds} label="Brands" />
+                </div>
+              )}
               <h1>{p.h1}</h1>
               <p className="p-lead">{p.lead}</p>
               <SpecStats specs={p.specs} />
@@ -136,7 +138,7 @@ export default function ProductPage({ p }: { p: Product }) {
               </div>
             </div>
 
-            <ProductCarousel slides={p.slides} tag={p.card.tag} brand={p.brandIds[0]} red={redStage} />
+            <ProductCarousel slides={p.slides} tag={p.card.tag} brand={p.brandIds[0]} />
           </div>
         </section>
 
@@ -146,7 +148,7 @@ export default function ProductPage({ p }: { p: Product }) {
             {p.variants.length > 0 && (
               <section className={`p-sec${panel("range")}`} id="range">
                 <SectionHead title={p.modelTitle} sub={p.modelSub} />
-                <div className={redStage ? "pc-grid pc-grid--wide" : "pc-grid pc-grid--2"} data-stagger>
+                <div className={wideRange ? "pc-grid pc-grid--wide" : "pc-grid pc-grid--2"} data-stagger>
                   {p.variants.map((v) => (
                     <ProductCard
                       key={v.title}
@@ -155,7 +157,6 @@ export default function ProductPage({ p }: { p: Product }) {
                       tag={v.kicker}
                       brand={p.brandIds[0]}
                       shots={v.img ? [{ src: v.img, alt: v.alt ?? v.title }] : []}
-                      red={redStage}
                       fact={v.spec}
                       sub={v.sub}
                       list={v.list}
@@ -249,7 +250,7 @@ export default function ProductPage({ p }: { p: Product }) {
               <SectionHead title={<>Related products.</>} />
               <div className="pc-grid pc-grid--4" data-stagger>
                 {related.map((r) => (
-                  <ProductCard key={r.slug} title={r.navLabel} line={r.card.line} tag={r.card.tag} brand={r.brandIds[0]} shots={productShots(r)} red={r.slug === "gas-trains"} fact={r.card.fact} href={r.route} />
+                  <ProductCard key={r.slug} title={r.navLabel} line={r.card.line} tag={r.card.tag} brand={r.brandIds[0]} shots={productShots(r)} fact={r.card.fact} href={r.route} />
                 ))}
               </div>
             </div>

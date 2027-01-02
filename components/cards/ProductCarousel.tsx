@@ -11,7 +11,7 @@ type Slide = { src: string; alt: string; cap: string };
 
 const SWIPE_PX = 40;
 
-export function ProductCarousel({ slides, tag, brand, red }: { slides: Slide[]; tag: string; brand?: BrandId; red?: boolean }) {
+export function ProductCarousel({ slides, tag, brand }: { slides: Slide[]; tag: string; brand?: BrandId }) {
   const [on, setOn] = useState(0);
   const start = useRef<number | null>(null);
   const many = slides.length > 1;
@@ -38,7 +38,7 @@ export function ProductCarousel({ slides, tag, brand, red }: { slides: Slide[]; 
   return (
     <div className="pcx" role="group" aria-roledescription="carousel" aria-label="Product photos" tabIndex={0} onKeyDown={onKey}>
       <div className="pcx-view" onPointerDown={onDown} onPointerUp={onUp} onPointerCancel={() => (start.current = null)}>
-        <Stage tag={tag} brand={brand} red={red}>
+        <Stage tag={tag} brand={brand}>
           {slides.map((s, i) => (
             <StageImage key={s.src} shot={s} active={i === on} eager={i === 0} />
           ))}

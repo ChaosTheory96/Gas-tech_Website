@@ -12,8 +12,10 @@ Steps per photo: 1) neural mask on a square, border-padded 1024 canvas;
 3) replace edge colours with the nearest solid-interior colour so no backdrop colour
 survives as a fringe; 4) crop to the object and save as webp.
 
-Photo number = position in the NEWpIC folder when sorted by the last 30 characters of the
-file name. Only the photos that separate cleanly from their backdrop are cut out; the
+Photo number = position in the original set of 19 NEWpIC photos when sorted by the last 30
+characters of the file name. Since 2027-01-02 NEWpIC holds only the 6 photos used on the site;
+the other 13 are in _archive/cleanup-2027-01-02/pictures/NEWpIC-not-on-site. To reproduce the
+numbers, point <photos_dir> at a folder holding all 19 (copy both). Only the photos that separate cleanly from their backdrop are cut out; the
 others (black frames, ghosted shots) are used as full photos instead.
 """
 import glob

@@ -184,7 +184,7 @@ function EnquiryForm({
     setStatus("sending");
     setErrorMsg("");
     try {
-      const res = await fetch("/api/enquiry", {
+      const res = await fetch("/api/enquiry/", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({

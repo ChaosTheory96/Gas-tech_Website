@@ -34,7 +34,8 @@ export type Product = {
   navLabel: string;
   /** wording on product cards: category tag, one line, one fact */
   card: { tag: string; line: string; fact: string };
-  brand: string;
+  /** the maker's brand; left out where Gastech supplies the product without naming a brand */
+  brand?: string;
   brandline: [string, string];
   /** brand marks shown in the hero, in registry order */
   brandIds: BrandId[];
@@ -74,66 +75,17 @@ const VALVE_TYPES: NonNullable<Product["types"]> = [
 
 const ALL_PRODUCTS: Product[] = [
   {
-    slug: "gas-burners",
-    route: "/products/burners/gas-burners/",
-    navLabel: "Gas Burners",
-    card: { tag: "Combustion", line: "Natural gas and LPG, in four firing modes.", fact: "11 to 4885 kW" },
-    brand: BRAND.riello.name,
-    brandline: [BRAND.riello.name, "Industrial Burners"],
-    brandIds: ["riello"],
-    h1: "Industrial Gas Burners",
-    metaTitle: "Industrial Gas Burners: One, Two Stage, Modulating",
-    metaDescription:
-      "Riello gas burners: one stage 11-220 kW, two stage 130-3,200 kW, progressive 45-2,290 kW and modulating 130-4,885 kW. Supplied across India with AMC.",
-    lead: "One-stage, two-stage, two-stage progressive and modulating gas burners fired on natural gas or LPG. Gastech supplies, sizes and services Riello gas burners for steam, hot-water and diathermic oil boilers.",
-    specs: [
-      { value: "11 to 4885 kW", label: "Output range" },
-      { value: "NG / LPG", label: "Fuel gases" },
-      { value: "4 control modes", label: "One to modulating" },
-      { value: "Boilers", label: "Steam & hot-water" },
-    ],
-    slides: [
-      { cap: "Riello 40 GS gas burner / One-stage", src: "/images/cutouts/riello-gas-one-stage.webp", alt: "Riello 40 GS one-stage gas burner" },
-      { cap: "Riello GAS/2 gas burner / Two-stage", src: "/images/cutouts/riello-gas-two-stage.webp", alt: "Riello GAS/2 two-stage gas burner" },
-      { cap: "Riello RS gas burner / Two-stage progressive", src: "/images/cutouts/riello-gas-progressive.webp", alt: "Riello RS two-stage progressive gas burner" },
-      { cap: "Riello RS/M gas burner / Modulating", src: "/images/cutouts/riello-gas-modulating.webp", alt: "Riello RS/M modulating gas burner" },
-    ],
-    modelTitle: "Four firing modes, one gas fuel.",
-    modelSub: "Capacities below are from the Gastech range. Every burner is matched to your boiler, output and duty.",
-    grid: 4,
-    variants: [
-      { idx: "01", kicker: "On / Off", title: "One-Stage", spec: "11 to 220 kW", desc: "Single-output firing for steady heat demand in small boilers and light heating duty." },
-      { idx: "02", kicker: "High / Low", title: "Two-Stage", spec: "130 to 3200 kW", desc: "Two output levels match demand more closely across mid-sized civil and industrial boilers." },
-      { idx: "03", kicker: "Stepped", title: "Two-Stage Progressive", spec: "45 to 2290 kW", desc: "Progressive two-step control for smoother capacity modulation than simple high / low firing." },
-      { idx: "04", kicker: "Continuous", title: "Modulating", spec: "130 to 4885 kW", desc: "Continuous output control for hot-water, steam and medium-temperature boilers under varying load." },
-    ],
-    specTitle: "Sized to your duty.",
-    specRows: [
-      { k: "Brand", v: BRAND.riello.name },
-      { k: "Fuel gases", v: "Natural gas, LPG (propane / butane)" },
-      { k: "Applications", v: "Steam boilers, hot-water boilers, diathermic oil boilers" },
-    ],
-    related: ["gas-trains", "pressure-regulators", "light-oil-burners", "gasvigil"],
-    faq: [
-      { q: "What fuels do Riello gas burners run on?", a: "The range fires on natural gas or LPG (propane / butane), selected to your site gas supply." },
-      { q: "How do the firing modes differ?", a: "One-stage fires at a single output; two-stage adds a second level; progressive steps between them; modulating varies output continuously with demand." },
-      { q: "Which boilers can they be fitted to?", a: "They suit steam, hot-water and diathermic oil boilers; each burner is matched to your boiler, output and duty." },
-      { q: "What does Gastech provide?", a: "Supply, sizing, installation, commissioning and annual maintenance (AMC) of the correct Riello gas burner." },
-    ],
-  },
-  {
     slug: "light-oil-burners",
     route: "/products/burners/oil-burners/",
     navLabel: "Oil Burners",
     card: { tag: "Combustion", line: "Gasoil and kerosene, one-stage to modulating.", fact: "14 to 5340 kW" },
-    brand: BRAND.riello.name,
-    brandline: [BRAND.riello.name, "Oil Burners"],
-    brandIds: ["riello"],
+    brandline: [BRAND.gastech.name, "Oil Burners"],
+    brandIds: [],
     h1: "Industrial Light Oil Burners",
     metaTitle: "Industrial Light Oil Burners | Gastech",
     metaDescription:
-      "Light oil burners from 14 kW to 5,340 kW for boilers and furnaces. Riello burners supplied across India with installation and AMC.",
-    lead: "One-stage, two-stage, three-stage and modulating light oil burners fired on gasoil or kerosene. Gastech supplies, sizes and services Riello light oil burners for steam, hot-water and process boilers across heating duty.",
+      "Light oil burners from 14 kW to 5,340 kW for boilers and furnaces. Supplied across India with installation and AMC.",
+    lead: "One-stage, two-stage, three-stage and modulating light oil burners fired on gasoil or kerosene. Gastech supplies, sizes and services light oil burners for steam, hot-water and process boilers across heating duty.",
     specs: [
       { value: "14 to 5340 kW", label: "Output range" },
       { value: "Gasoil / Kerosene", label: "Light fuels" },
@@ -141,10 +93,10 @@ const ALL_PRODUCTS: Product[] = [
       { value: "Boilers", label: "Steam & hot-water" },
     ],
     slides: [
-      { cap: "Riello 40 G light-oil burner / One-stage", src: "/images/cutouts/riello-oil-one-stage.webp", alt: "Riello 40 G one-stage light-oil burner" },
-      { cap: "Riello Gulliver RGD light-oil burner / Two-stage", src: "/images/cutouts/riello-oil-two-stage.webp", alt: "Riello Gulliver RGD two-stage light-oil burner" },
-      { cap: "Riello Press T/G light-oil burner / Three-stage", src: "/images/cutouts/riello-oil-three-stage.webp", alt: "Riello Press T/G three-stage light-oil burner" },
-      { cap: "Riello Press P/G light-oil burner / Modulating", src: "/images/cutouts/riello-oil-modulating.webp", alt: "Riello Press P/G modulating light-oil burner" },
+      { cap: "Light-oil burner / One-stage", src: "/images/cutouts/oil-burner-one-stage.webp", alt: "One-stage light-oil burner" },
+      { cap: "Light-oil burner / Two-stage", src: "/images/cutouts/oil-burner-two-stage.webp", alt: "Two-stage light-oil burner" },
+      { cap: "Light-oil burner / Three-stage", src: "/images/cutouts/oil-burner-three-stage.webp", alt: "Three-stage light-oil burner" },
+      { cap: "Light-oil burner / Modulating", src: "/images/cutouts/oil-burner-modulating.webp", alt: "Modulating light-oil burner" },
     ],
     modelTitle: "Four firing modes, one light fuel.",
     modelSub: "Capacities below are from the Gastech light oil range. Every burner is matched to your boiler, output and duty.",
@@ -157,11 +109,10 @@ const ALL_PRODUCTS: Product[] = [
     ],
     specTitle: "Sized to your duty.",
     specRows: [
-      { k: "Brand", v: BRAND.riello.name },
       { k: "Fuels", v: "Light oil" },
       { k: "Applications", v: "Steam boilers, hot-water boilers, process and diathermic heating" },
     ],
-    related: ["gas-trains", "gas-burners", "dual-fuel-burners", "pressure-regulators"],
+    related: ["gas-trains", "dual-fuel-burners", "pressure-regulators", "safety-valves"],
     faq: [
       { q: "What fuels do light oil burners use?", a: "Light oil burners fire gasoil or kerosene, depending on the model." },
       { q: "Can one boiler run on gas and oil?", a: "Yes. A dual-fuel burner runs on gas or light oil and switches between them, so the boiler keeps firing if one fuel is cut." },
@@ -173,14 +124,13 @@ const ALL_PRODUCTS: Product[] = [
     route: "/products/burners/dual-fuel-burners/",
     navLabel: "Dual Fuel Burners",
     card: { tag: "Combustion", line: "Gas and light oil, for fuel security.", fact: "163 to 5000 kW" },
-    brand: BRAND.riello.name,
-    brandline: [BRAND.riello.name, "Dual Fuel"],
-    brandIds: ["riello"],
+    brandline: [BRAND.gastech.name, "Dual Fuel"],
+    brandIds: [],
     h1: "Dual-Fuel Burners",
     metaTitle: "Dual-Fuel Burners: Gas and Oil | Gastech Combustions",
     metaDescription:
-      "Riello dual fuel burners: two stage 163-1,395 kW and modulating 407-5,000 kW. Switch between gas and oil. Supply and AMC from Gastech across India.",
-    lead: "Burners that run on gas, on light oil, or on both, so a fuel supply interruption does not stop your process. Gastech supplies, sizes and services Riello dual fuel burners for boilers and heating duty where fuel flexibility and continuity matter.",
+      "Dual fuel burners: two stage 163-1,395 kW and modulating 407-5,000 kW. Switch between gas and oil. Supply and AMC from Gastech across India.",
+    lead: "Burners that run on gas, on light oil, or on both, so a fuel supply interruption does not stop your process. Gastech supplies, sizes and services dual fuel burners for boilers and heating duty where fuel flexibility and continuity matter.",
     specs: [
       { value: "163 to 5000 kW", label: "Output range" },
       { value: "Gas + Light Oil", label: "Dual-fuel firing" },
@@ -188,8 +138,8 @@ const ALL_PRODUCTS: Product[] = [
       { value: "Fuel backup", label: "Run-through security" },
     ],
     slides: [
-      { cap: "Riello RLS dual-fuel burner / Two-stage", src: "/images/cutouts/riello-dual-two-stage.webp", alt: "Riello RLS two-stage dual-fuel burner" },
-      { cap: "Riello GI/EMME dual-fuel burner / Modulating", src: "/images/cutouts/riello-dual-modulating.webp", alt: "Riello GI/EMME modulating dual-fuel burner" },
+      { cap: "Dual-fuel burner / Two-stage", src: "/images/cutouts/dual-fuel-burner-two-stage.webp", alt: "Two-stage dual-fuel burner" },
+      { cap: "Dual-fuel burner / Modulating", src: "/images/cutouts/dual-fuel-burner-modulating.webp", alt: "Modulating dual-fuel burner" },
     ],
     modelTitle: "Two fuels, two control modes.",
     modelSub: "Capacities below are from the Gastech dual fuel range. Every burner is matched to your boiler, fuels and duty.",
@@ -201,11 +151,10 @@ const ALL_PRODUCTS: Product[] = [
     ],
     specTitle: "Sized to your duty.",
     specRows: [
-      { k: "Brand", v: BRAND.riello.name },
       { k: "Fuels", v: "Natural gas or LPG with light-oil (gasoil) backup, selected for the application" },
       { k: "Applications", v: "Steam boilers, hot-water boilers and process heating with fuel-security requirements" },
     ],
-    related: ["gas-trains", "gas-burners", "light-oil-burners", "pressure-regulators"],
+    related: ["gas-trains", "light-oil-burners", "pressure-regulators", "safety-valves"],
     faq: [
       { q: "Why choose a dual fuel burner?", a: "A dual-fuel burner fires gas or light oil, so firing continues if one fuel supply is interrupted. It is available in two-stage and modulating ranges, and the fuel configuration is confirmed for the application." },
       { q: "Can a diesel genset run on dual fuel?", a: "Yes. Gastech builds gas trains for dual-fuel genset kits (see Gas Trains)." },
@@ -265,7 +214,7 @@ const ALL_PRODUCTS: Product[] = [
       { k: "Standards", v: "ASME B16.5 flange classes and PN 16 to ISO 7005" },
       { k: "Options", v: "Relief valves and slam shut-off valves for complete regulation trains" },
     ],
-    related: ["gas-trains", "flow-meters", "safety-valves", "gas-burners"],
+    related: ["gas-trains", "flow-meters", "safety-valves", "light-oil-burners"],
     faq: [
       { q: "Which gas types do Pietro Fiorentini regulators handle?", a: "Natural gas, LPG, biogas and other non-corrosive gases." },
       { q: "Can you supply a complete regulation train?", a: "Yes. With relief and slam shut-off valves, filters and metering, built as a Gastech gas train or regulating station." },
@@ -406,11 +355,11 @@ const ALL_PRODUCTS: Product[] = [
       { cap: "Gas train skid with inlet ball valve, gas filter and pressure regulator", src: `${IMG}/gas-train/gt-skid-labelled.jpg`, alt: "Gastech gas train skid with inlet ball valve, gas filter, pressure regulator and gauges on yellow pipework" },
       { cap: "Long-run gas train skid with filter and regulator", src: `${IMG}/gas-train/gt-skid-long.jpg`, alt: "Gastech gas train with ball valves, filter, regulator and gauge on yellow pipework" },
       { cap: "Gas train skid with control cabinet", src: `${IMG}/gas-train/gt-skid-cabinet.jpg`, alt: "Gastech gas train on a grey frame with filter, regulator and control cabinet" },
-      { cap: "Flow meter bypass skid on a painted frame", src: `${IMG}/gas-train/gt-workshop-bypass.jpg`, alt: "Gastech flow meter bypass skid with yellow pipework and a display, on a white frame in the workshop" },
+      { cap: "Flow meter bypass skid on a painted frame", src: `${IMG}/gas-train/gt-workshop-bypass.webp`, alt: "Gastech flow meter bypass skid with yellow pipework and a display, on a white frame in the workshop" },
       { cap: "Compact gas train for monoblock and package burners", src: `${IMG}/gas-train/compact-monoblock.jpg`, alt: "Gastech compact gas train: ball valve, filter, regulator and gauges on yellow pipework" },
       { cap: "Customised gas train for monoblock burners", src: `${IMG}/gas-train/customized-monoblock.jpg`, alt: "Gastech customised gas train with regulators and gauges on a skid" },
       { cap: "Gas train for a textile stenter machine", src: `${IMG}/gas-train/textile-stenter.jpg`, alt: "Gastech gas train on a tubular frame for a textile stenter machine" },
-      { cap: "Gas train for a steel plant", src: `${IMG}/gas-train/steel-plant.jpg`, alt: "Gastech gas train with regulators and control cabinet for a steel plant" },
+      { cap: "Gas train for a steel plant", src: `${IMG}/gas-train/steel-plant.webp`, alt: "Gastech gas train with regulators and control cabinet for a steel plant" },
       { cap: "Gas train for a dual fuel kit (genset)", src: `${IMG}/gas-train/genset-dual-fuel-kit.jpg`, alt: "Gastech gas train for a dual fuel genset kit" },
       { cap: "Flow meter with bypass assembly, EVC and ISB for RS485", src: `${IMG}/gas-train/flowmeter-bypass.jpg`, alt: "Gastech flow-meter bypass skid with control cabinet" },
     ],
@@ -419,7 +368,7 @@ const ALL_PRODUCTS: Product[] = [
     grid: 3,
     variants: [
       { idx: "01", kicker: "Compact", title: "Monoblock / Package Burners", img: "/images/gas-train/compact-monoblock.jpg", alt: "Compact monoblock gas train for package burners", desc: "Compact and customised trains that feed gas to monoblock and package burners, sized for boilers and single-burner duty." },
-      { idx: "02", kicker: "Application", title: "Process & Plant Trains", img: "/images/gas-train/steel-plant.jpg", alt: "Gas train for a steel plant process", desc: "Dedicated gas supply for textile stenter machines, dual-fuel gensets, galvanising plants and steel-plant furnaces." },
+      { idx: "02", kicker: "Application", title: "Process & Plant Trains", img: "/images/gas-train/steel-plant.webp", alt: "Gas train for a steel plant process", desc: "Dedicated gas supply for textile stenter machines, dual-fuel gensets, galvanising plants and steel-plant furnaces." },
       { idx: "03", kicker: "Turnkey", title: "Metering & Regulation Skids", img: "/images/gas-train/flowmeter-bypass.jpg", alt: "Skid with flow meter bypass and electronic volume correction", desc: "Flow-meter bypass assemblies with electronic volume correction and communication, built as a complete skid." },
     ],
     assembly: [
@@ -433,7 +382,7 @@ const ALL_PRODUCTS: Product[] = [
       { k: "Supply form", v: "Complete skid-mounted assembly, engineered and manufactured by Gastech" },
       { k: "Configuration basis", v: "Gas type, flow, inlet and outlet pressure, safety requirements and applicable standards" },
     ],
-    related: ["pressure-regulators", "safety-valves", "flow-meters", "gas-burners"],
+    related: ["pressure-regulators", "safety-valves", "flow-meters", "light-oil-burners"],
     faq: [
       { q: "Can you build a train for a dual-fuel genset?", a: "Yes. We build gas trains for dual-fuel genset kits, as well as for textile stenter machines, galvanising plants and steel-plant furnaces." },
       { q: "Can metering come with the train?", a: "Yes. We build flow-meter bypass assemblies with electronic volume correction and RS485 communication as a complete skid." },
@@ -474,10 +423,10 @@ const ALL_PRODUCTS: Product[] = [
       { k: "Brand", v: BRAND.electrogas.name },
       { k: "Valve types", v: "Motorised, butterfly and port valves" },
       { k: "Selection basis", v: "Gas type, line size, pressure, safety requirements and applicable standards" },
-      { k: "Typical use", v: "Together with Pietro Fiorentini regulation, Riello burners and Gasvigil detection on a Gastech gas train" },
+      { k: "Typical use", v: "Together with Pietro Fiorentini regulation, burners and Gasvigil detection on a Gastech gas train" },
       { k: "Datasheets", v: "Models, sizes and ratings are confirmed per application on request" },
     ],
-    related: ["gas-trains", "pressure-regulators", "safety-valves", "gas-burners"],
+    related: ["gas-trains", "pressure-regulators", "safety-valves", "light-oil-burners"],
     faq: [
       { q: "Which Electrogas valves do you supply?", a: "Motorised, butterfly and port valves for gas lines." },
       { q: "How do I choose a valve?", a: "Send us the gas type, line size, pressure and safety requirements. We specify the valve together with the rest of your gas train and send a quotation." },
@@ -531,7 +480,7 @@ const ALL_PRODUCTS: Product[] = [
             { k: "Output", v: "Alarm and automatic gas-shutoff interlock" },
       { k: "Configuration", v: "Single stand-alone point to multi-zone panelled systems" },
     ],
-    related: ["gas-trains", "pressure-regulators", "safety-valves", "gas-burners"],
+    related: ["gas-trains", "pressure-regulators", "safety-valves", "light-oil-burners"],
     faq: [
       { q: "Which gases can Gasvigil detect?", a: "Combustible gases such as LPG, LNG, methane, propane, butane and hydrogen, toxic gases such as H₂S, CO, chlorine, ammonia and SO₂, and oxygen and carbon dioxide. The GV 108 datasheet lists every gas." },
       { q: "Does it just alarm or also act?", a: "It alarms and provides an automatic gas-shutoff interlock, from a single stand-alone point to multi-zone panelled systems." },
@@ -618,9 +567,9 @@ export function getProduct(slug: string): Product | undefined {
 
 /**
  * Resolve a product from the segments a catch-all route receives, e.g.
- * ("/products/", ["burners","gas-burners"]). The prefix is required: a route
+ * ("/products/", ["burners","oil-burners"]). The prefix is required: a route
  * folder only ever hands over the segments beneath it, so rebuilding the path
- * without it would look up "/burners/gas-burners/" and miss every product.
+ * without it would look up "/burners/oil-burners/" and miss every product.
  */
 export function getProductByRoute(
   prefix: string,

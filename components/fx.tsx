@@ -9,14 +9,23 @@
      continuous (View-Transitions equivalent, no WebGL, respects reduced-motion
      via MotionConfig in the layout).
    --------------------------------------------------------------------------- */
-import { motion, useReducedMotion } from "framer-motion";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { getLenis } from "./ScrollFx";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
-/* Route-change fade, seconds. */
-const PAGE_FADE_DUR = 0.4;
+/* True when the visitor asks for reduced motion. False until the browser reports, like
+   the old library hook. Replaces framer-motion here so the library is not in every page. */
+function useReducedMotion(): boolean {
+  const [reduce, setReduce] = useState(false);
+  useEffect(() => {
+    const q = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduce(q.matches);
+    sync();
+    q.addEventListener("change", sync);
+    return () => q.removeEventListener("change", sync);
+  }, []);
+  return reduce;
+}
 
 export function FxBootstrap() {
   useEffect(() => {
@@ -55,9 +64,9 @@ export function ScrollProgressBar() {
    scroll-locked until the panel has left. Only plain same-site link clicks are
    taken over; hash-only links, new tabs, downloads, modified clicks and browser
    back/forward keep their native behaviour (they get the short fade below). */
-const WIPE_IN = 560; // ms, must match .gt-wipe in enhancements.css
-const WIPE_OUT = 620;
-const MIN_HOLD = 380; // the panel is never a flash: it stays at least this long
+const WIPE_IN = 320; // ms, must match .gt-wipe in enhancements.css
+const WIPE_OUT = 360;
+const MIN_HOLD = 180; // the panel is never a flash: it stays at least this long
 const MAX_HOLD = 6000; // safety: never trap the user behind the panel
 
 type WipePhase = "idle" | "in" | "hold" | "out";
@@ -134,14 +143,9 @@ export function PageTransition({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <motion.div
-        key={pathname}
-        initial={reduce || !moved.current ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: PAGE_FADE_DUR, ease: EASE }}
-      >
+      <div key={pathname} className={reduce || !moved.current ? undefined : "gt-page-in"}>
         {children}
-      </motion.div>
+      </div>
       <div className="gt-wipe" data-phase={phase} aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/assets/gc-logo.svg" alt="" />

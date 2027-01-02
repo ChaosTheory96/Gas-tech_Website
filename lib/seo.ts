@@ -9,7 +9,7 @@ import { SITE, absoluteUrl } from "./site";
 type Opts = {
   title: string;
   description: string;
-  path?: string; // route path on the client scheme, e.g. "/products/burners/gas-burners/"
+  path?: string; // route path on the client scheme, e.g. "/products/burners/oil-burners/"
   image?: string; // absolute or root-relative; defaults to logo
   type?: "website" | "article" | "profile";
   noindex?: boolean;
@@ -55,5 +55,3 @@ export function buildMetadata({
   };
 }
 
-/** Append the brand to titles declared in page-level metadata objects. */
-export const TITLE_SUFFIX = `${SITE.name}`;

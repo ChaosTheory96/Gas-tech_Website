@@ -9,7 +9,6 @@ import { Icon } from "./icons";
 
 export type SpotlightItem = {
   short: string;
-  brand: string;
   title: string;
   desc: string;
   specs: string[];

@@ -34,7 +34,7 @@ export const metadata = buildMetadata({
   path: "/about-us/",
   keywords: [
     "gas train manufacturer pune", "gastech combustions", "industrial burners supplier pune",
-    "riello burners india", "pietro Fiorentini india", "gas leak detection india",
+    "light oil burners india", "pietro Fiorentini india", "gas leak detection india",
   ],
 });
 
@@ -42,13 +42,12 @@ const IMG = "/images";  // self-hosted copy of the catalogue images
 
 /* What we do, as five doors into the site. Every tile is a real, built route
    and every line is catalogue wording already published by Gastech. */
-type Work = { href: string; usp?: boolean; red?: boolean; img: string; alt: string; title: string; tag: string; brand: BrandId; desc: string };
+type Work = { href: string; usp?: boolean; img: string; alt: string; title: string; tag: string; brand?: BrandId; desc: string };
 
 const WORK: Work[] = [
   {
     href: "/gas-trains/",
     usp: true,
-    red: true,
     img: `${IMG}/gas-train/gt-skid-cabinet.jpg`,
     alt: "Gas train skid engineered and manufactured by Gastech, with filter, regulator and control cabinet",
     title: "We engineer and build gas trains",
@@ -57,13 +56,12 @@ const WORK: Work[] = [
     desc: "Skid-mounted assemblies with shut-off valves, filters, regulators, safety valves, pressure switches and flow meters, configured to your duty.",
   },
   {
-    href: "/products/burners/gas-burners/",
-    img: `${IMG}/cutouts/riello-gas-two-stage.webp`,
-    alt: "Riello gas burner",
+    href: "/products/burners/oil-burners/",
+    img: `${IMG}/cutouts/oil-burner-two-stage.webp`,
+    alt: "Light oil burner",
     title: "We size and supply burners",
-    tag: "Gas, oil and dual fuel",
-    brand: "riello",
-    desc: "One-stage, two-stage, progressive, three-stage and modulating burners, matched to your boiler, output and fuel.",
+    tag: "Oil and dual fuel",
+    desc: "One-stage, two-stage, three-stage and modulating burners, matched to your boiler, output and fuel.",
   },
   {
     href: "/products/gas-regulation/pressure-regulators/",
@@ -165,15 +163,6 @@ const BRAND_CARDS: Record<BrandId, { k: string; points: string[]; href: string; 
     href: "/gas-trains/",
     cta: "Gas trains",
   },
-  riello: {
-    k: "Combustion",
-    points: [
-      "Industrial burners, from one-stage to fully modulating, sized to your boiler or process.",
-      "Supplied, commissioned and serviced by our own team.",
-    ],
-    href: "/products/burners/gas-burners/",
-    cta: "Gas burners",
-  },
   gasvigil: {
     k: "Gas safety",
     points: [
@@ -209,7 +198,7 @@ const FAQS = [
   },
   {
     q: "Which brands does Gastech represent?",
-    a: `Pietro Fiorentini for gas pressure regulation, safety valves and flow metering with electronic volume correction, Electrogas for motorised, butterfly and port valves, Riello for industrial gas, oil and dual fuel burners, and Gasvigil for gas leak detection with automatic shutoff. Gastech itself builds the complete gas trains.`,
+    a: `Pietro Fiorentini for gas pressure regulation, safety valves and flow metering with electronic volume correction, Electrogas for motorised, butterfly and port valves, and Gasvigil for gas leak detection with automatic shutoff. Gastech itself builds the complete gas trains.`,
   },
   {
     q: "Do you install and service what you supply?",
@@ -231,7 +220,7 @@ export default function AboutUsPage() {
       <main id="main">
         {/* 1 / MASTHEAD. The headline is the client's own About page line. */}
         <PageHero
-          backgroundSrc="/images/editorial/workshop.jpg"
+          backgroundSrc="/images/editorial/workshop.webp"
           crumbs={[{ label: "About Us" }]}
           title={<>
             <span className="line">About{" "}</span>
@@ -259,7 +248,7 @@ export default function AboutUsPage() {
             </p>
             <figure className="statement-fig" data-reveal>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/gas-train/gt-workshop-floor.jpg" alt="Gas train skids under assembly on the Gastech workshop floor" loading="lazy" decoding="async" />
+              <img src="/images/gas-train/gt-workshop-floor.webp" alt="Gas train skids under assembly on the Gastech workshop floor" loading="lazy" decoding="async" />
             </figure>
           </div>
         </section>
@@ -292,7 +281,7 @@ export default function AboutUsPage() {
             />
             <div className="pc-grid pc-grid--wide" data-stagger>
               {WORK.map((w) => (
-                <ProductCard key={w.href} title={w.title} line={w.desc} tag={w.tag} brand={w.brand} shots={[{ src: w.img, alt: w.alt }]} red={w.red} usp={w.usp} href={w.href} />
+                <ProductCard key={w.href} title={w.title} line={w.desc} tag={w.tag} brand={w.brand} shots={[{ src: w.img, alt: w.alt }]} usp={w.usp} href={w.href} />
               ))}
             </div>
             <div className="ind-foot" data-reveal>
@@ -308,7 +297,7 @@ export default function AboutUsPage() {
               title={<>The brands behind <u>our systems.</u></>}
               sub={`Our own gas trains, built with equipment from ${REPRESENTED_BRAND_LIST}.`}
             />
-            <div className="var-grid var-grid--5" data-stagger>
+            <div className="var-grid var-grid--4" data-stagger>
               {BRAND_ORDER.map((id) => {
                 const b = BRAND_CARDS[id];
                 return (

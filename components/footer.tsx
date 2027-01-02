@@ -5,6 +5,7 @@
 import Link from "next/link";
 import { SITE, FOOTER_COLUMNS } from "@/lib/site";
 import { Icon } from "./icons";
+import { Wordmark } from "./Wordmark";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -16,7 +17,7 @@ export function Footer() {
           <Link className="brand" href="/" aria-label="Gastech Combustions">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="gc-mark gc-mark--static" src="/assets/gc-logo.svg" alt="" aria-hidden="true" />
-            <span className="brand-word">Gastech</span>
+            <Wordmark className="brand-word" />
           </Link>
           <p className="foot-tag">{SITE.tagline}</p>
         </div>

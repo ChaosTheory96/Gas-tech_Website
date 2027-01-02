@@ -68,20 +68,7 @@ def grab(img, seed, share, holes=None):
     return cv2.GaussianBlur((cv2.erode(fg, k) * 255).astype(np.uint8), (3, 3), 0)
 
 
-# 1. Burners share one studio backdrop, so the empty backdrop can be reconstructed.
-burners = sorted(glob.glob(IMAGES + "burner/riello-burner/*.jpg") + glob.glob(IMAGES + "burner/riello-burner/light-oil-product/*.jpg"))
-shots = [read(f) for f in burners]
-labs = [cv2.cvtColor(i, cv2.COLOR_BGR2LAB).astype(float) for i in shots]
-width = shots[0].shape[1]
-row = np.median(np.concatenate([L[:, : int(width * 0.36)] for L in labs], axis=1), axis=1)
-col = ndimage.median_filter(np.median(np.concatenate([L[:45] - row[:45, None, :] for L in labs], axis=0), axis=0), size=(9, 1))
-backdrop = row[:, None, :] + col[None, :, :]
-for path, img, lab in zip(burners, shots, labs):
-    path = path.replace("\\", "/")
-    dist = np.sqrt((((lab - backdrop) * np.array([0.75, 1.4, 1.4])) ** 2).sum(2))
-    save(path[len(IMAGES) :], "burner-" + os.path.splitext(os.path.basename(path))[0].lower(), img, grab(img, dist > 14, 0.02))
-
-# 2. Gas trains: a vertical blue gradient, estimated row by row from the side margins.
+# 1. Gas trains: a vertical blue gradient, estimated row by row from the side margins.
 for name in ["compact-monoblock", "customized-monoblock", "flowmeter-bypass", "genset-dual-fuel-kit", "textile-stenter"]:
     img = read(f"{IMAGES}gas-train/{name}.jpg")
     margin = 14 if name == "textile-stenter" else 6
@@ -97,7 +84,7 @@ for name in ["compact-monoblock", "customized-monoblock", "flowmeter-bypass", "g
         cv2.circle(alpha, (427, 47), 53, 255, -1, cv2.LINE_AA)
     save(f"gas-train/{name}.jpg", "train-" + name, img, alpha)
 
-# 3. Catalogue shots on white: remove only the white that touches the border.
+# 2. Catalogue shots on white: remove only the white that touches the border.
 WHITE = [
     "PF/Aperflux 851.jpg", "PF/Staflux 187.jpg", "PF/gas/low-pressure-regulator/fex.jpg",
     "PF/gas/medium-low-pressure-regulator/direct-operated/dival-500.jpg", "PF/gas/shut-off-valves/dilock.jpg",
@@ -118,17 +105,6 @@ for source in WHITE:
     slug = "cat-" + os.path.splitext(os.path.basename(source))[0].lower().replace(" ", "-")
     save(source, slug, img, cv2.GaussianBlur((fg * 255).astype(np.uint8), (3, 3), 0))
 
-# A transparent PNG with a pale decorative blob behind the product: clear the blob.
-source = "burner/gas-burner.png"
-rgba = np.array(Image.open(IMAGES + source).convert("RGBA"))
-rgb, alpha = rgba[:, :, :3].astype(int), rgba[:, :, 3]
-pale = (alpha < 128) | ((rgb.min(axis=2) >= 222) & (rgb.max(axis=2) - rgb.min(axis=2) < 9))
-labels, _ = ndimage.label(pale)
-border = np.unique(np.concatenate([labels[0], labels[-1], labels[:, 0], labels[:, -1]]))
-fg = keep_large(ndimage.binary_opening(~np.isin(labels, border[border > 0])), 0.05)
-soft = cv2.GaussianBlur((fg * 255).astype(np.uint8), (3, 3), 0)
-save(source, "burner-gas-burner", cv2.cvtColor(rgba[:, :, :3], cv2.COLOR_RGB2BGR), soft)
-
 # Gastech workshop skids: cut out offline with qa/cutouts_workshop.py (neural mask), registered here so a re-run keeps them.
 for name in ["gt-skid-cabinet", "gt-skid-labelled", "gt-skid-long"]:
     if os.path.exists(OUT + "train-" + name + ".webp"):
@@ -138,10 +114,10 @@ for name in ["gt-skid-cabinet", "gt-skid-labelled", "gt-skid-long"]:
 for source in ["Gasvigil/Stand Alone.png", "Gasvigil/Untitled design (1).png"]:
     manifest[source] = urllib.parse.quote(source, safe="/()")
 
-# Official brand images (Pietro Fiorentini, Riello, Elektrogas, Gasvigil) cut out offline from the makers' own photos
+# Official brand images (Pietro Fiorentini, Elektrogas, Gasvigil) and the burner cut-outs cut out offline from the makers' own photos
 # (same method as qa/cutouts_workshop.py): already transparent, shown as cut-outs as they are.
 for name in sorted(os.listdir(OUT)):
-    if name.startswith(("pf-", "riello-", "eg-", "gv-")) and name.endswith(".webp"):
+    if name.startswith(("pf-", "eg-", "gv-", "oil-burner-", "dual-fuel-burner-")) and name.endswith(".webp"):
         manifest["cutouts/" + name] = "cutouts/" + name
 
 lines = [

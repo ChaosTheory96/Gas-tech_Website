@@ -72,7 +72,7 @@ export default function PrivacyDoc() {
       <div className="glance-grid">
         {GLANCE.map((g) => (
           <div className="glance-card" key={g.k}>
-            <h3>{g.k}</h3>
+            <p className="glance-k">{g.k}</p>
             <p>{g.t}</p>
           </div>
         ))}
@@ -166,7 +166,7 @@ export default function PrivacyDoc() {
               engineering staff who handle your enquiry. We do not sell or
               rent data. Our website hosting provider handles submissions on
               our behalf while they are sent to us. If a manufacturer whose equipment
-              you asked about (Pietro Fiorentini, Riello or Gasvigil) needs
+              you asked about (Pietro Fiorentini, Electrogas or Gasvigil) needs
               your details to answer a technical or warranty question, we pass
               on only what is necessary and we tell you first.
             </p>
