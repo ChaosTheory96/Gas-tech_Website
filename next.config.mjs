@@ -173,7 +173,7 @@ const nextConfig = {
 };
 
 /* Sentry build step. Without SENTRY_AUTH_TOKEN it uploads nothing and stays quiet; with
-   it (plus SENTRY_ORG and SENTRY_PROJECT on Vercel) readable stack traces are uploaded. */
+   it (plus SENTRY_ORG and SENTRY_PROJECT in the build environment) readable stack traces are uploaded. */
 export default withSentryConfig(nextConfig, {
   org: process.env.SENTRY_ORG,
   project: process.env.SENTRY_PROJECT,

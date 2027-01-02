@@ -75,5 +75,7 @@ switched on yet" message instead of pretending the enquiry was received.
 
 ## Deploying
 
-Vercel builds from the `main` branch of the GitHub repository. Any Node host also
-works: `npm ci && npm run build && npm start`.
+The live host is not decided yet. The Vercel copy built from the `main` branch of the
+GitHub repository is for internal review only. The site needs a host that runs a Node
+server (the enquiry form is a server route): `npm ci && npm run build && npm start`,
+with the environment variables in `.env.example` set on that server.

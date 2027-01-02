@@ -6,7 +6,7 @@ import { createLimiter, deliver, hasTransport, isDryRun, parseEnquiry } from "@/
 /* ---------------------------------------------------------------------------
    Enquiry endpoint. Checking, the spam brake and delivery live in lib/enquiry.ts;
    this file only connects them to the request. See that file for the switches
-   (ENQUIRY_WEBHOOK_URL, RESEND_API_KEY + ENQUIRY_FROM, ENQUIRY_DRY_RUN).
+   (ENQUIRY_WEBHOOK_URL, SMTP_*, RESEND_API_KEY + ENQUIRY_FROM, ENQUIRY_DRY_RUN).
    --------------------------------------------------------------------------- */
 
 const MAX_BODY = 20_000; // the form fields add up to well under 6,000 characters
@@ -14,7 +14,7 @@ const tooMany = createLimiter();
 const fail = (status: number, error: string) => NextResponse.json({ ok: false, error }, { status });
 
 export async function POST(req: Request) {
-  // Behind Cloudflare's proxy Vercel only sees Cloudflare's address, so prefer the visitor address it passes on.
+  // Behind Cloudflare's proxy the server only sees Cloudflare's address, so prefer the visitor address it passes on.
   // This key only feeds the small spam brake; the real limit is the Cloudflare rate-limit rule (LAUNCH-CHECKLIST.md).
   const from = (req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for")?.split(",")[0] || "unknown").trim();
   if (tooMany(from)) return fail(429, "Too many enquiries in a short time. Please try again in a few minutes.");

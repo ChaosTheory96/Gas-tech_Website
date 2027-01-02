@@ -1,7 +1,7 @@
 // Run with: npm test   (Node's built-in test runner; Node 22.18 or newer runs the .ts file directly)
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseEnquiry, createLimiter, deliver, hasTransport, isDryRun } from "../lib/enquiry.ts";
+import { parseEnquiry, createLimiter, deliver, hasTransport, isDryRun, smtpSettings } from "../lib/enquiry.ts";
 
 const mailboxes = { sales: "sales@example.test", technical: "technical@example.test" };
 const good = { full_name: "  Asha Rao ", email: "asha@example.test", message: "Need a gas train", enquiry_type: "technical", product: "Gas trains" };
@@ -64,4 +64,38 @@ test("dry run applies outside production or when switched on", () => {
   assert.equal(isDryRun({ NODE_ENV: "development" }), true);
   assert.equal(isDryRun({ NODE_ENV: "production" }), false);
   assert.equal(isDryRun({ NODE_ENV: "production", ENQUIRY_DRY_RUN: "1" }), true);
+});
+
+test("smtp settings: port 587 needs STARTTLS, 465 is TLS from the start, 25 on the same machine can skip TLS", () => {
+  const base = { SMTP_HOST: "mail.test", SMTP_USER: "u@example.test", SMTP_PASS: "p" };
+  assert.deepEqual(smtpSettings(base), { host: "mail.test", port: 587, secure: false, requireTLS: true, user: "u@example.test", pass: "p" });
+  assert.equal(smtpSettings({ ...base, SMTP_PORT: "465" }).secure, true);
+  assert.equal(smtpSettings({ ...base, SMTP_PORT: "465" }).requireTLS, false);
+  assert.equal(smtpSettings({ ...base, SMTP_PORT: "25", SMTP_REQUIRE_TLS: "0" }).requireTLS, false);
+  assert.equal(smtpSettings({ ...base, SMTP_PORT: "oops" }).port, 587);
+});
+
+test("smtp delivery: needs host, user and password; sends from the mailbox to sales@ or technical@", async () => {
+  assert.equal(hasTransport({ SMTP_HOST: "mail.test", SMTP_USER: "u@example.test" }), false);
+  const env = { SMTP_HOST: "mail.test", SMTP_USER: "site@example.test", SMTP_PASS: "p" };
+  assert.equal(hasTransport(env), true);
+  const sent = [];
+  const mailer = async (smtp, mail) => { sent.push({ smtp, mail }); };
+  const results = await deliver({ ...enquiry, fullName: "Asha\r\nBcc: x@evil.test" }, env, reply(200), mailer);
+  assert.deepEqual(results, [{ name: "smtp", ok: true }]);
+  const { mail } = sent[0];
+  assert.equal(mail.from, "site@example.test");
+  assert.equal(mail.to, "technical@example.test");
+  assert.equal(mail.replyTo, "asha@example.test");
+  assert.equal(mail.subject.includes("\n"), false);
+  assert.match(mail.text, /Need a gas train/);
+  assert.equal((await deliver(enquiry, { ...env, ENQUIRY_FROM: "Gastech <web@example.test>" }, reply(200), async (s, m) => { sent.push({ m }); }))[0].ok, true);
+  assert.equal(sent[1].m.from, "Gastech <web@example.test>");
+});
+
+test("smtp delivery: a failure is reported by its code, not thrown, and the webhook can still carry the enquiry", async () => {
+  const env = { SMTP_HOST: "mail.test", SMTP_USER: "u@example.test", SMTP_PASS: "p", ENQUIRY_WEBHOOK_URL: "https://erp.test/leads" };
+  const broken = async () => { throw Object.assign(new Error("Invalid login"), { code: "EAUTH" }); };
+  const results = await deliver(enquiry, env, reply(200), broken);
+  assert.deepEqual(results.map((r) => [r.name, r.ok, r.detail]), [["webhook", true, undefined], ["smtp", false, "EAUTH"]]);
 });
